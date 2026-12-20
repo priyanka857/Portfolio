@@ -128,8 +128,11 @@ export default function CinemaProjects({ lenisRef }) {
                 <div className="lg:col-span-7 overflow-hidden bg-[#0E0E12] aspect-[16/9]">
                   <img
                     src={proj.image}
-                    alt={proj.title}
+                    alt={`${proj.title} application screenshot`}
+                    width={proj.width}
+                    height={proj.height}
                     loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                 </div>
@@ -162,23 +165,26 @@ export default function CinemaProjects({ lenisRef }) {
                       href={proj.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={`Open live demo for ${proj.title}`}
                       data-cursor="LIVE ↗"
                       className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-amber hover:text-bone transition-colors"
                     >
-                      Live Demo <ArrowUpRight size={14} />
+                      Live Demo <ArrowUpRight size={14} aria-hidden="true" />
                     </a>
                     <a
                       href={proj.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={`View source code for ${proj.title} on GitHub`}
                       data-cursor="CODE ↗"
                       className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-bone/80 hover:text-amber transition-colors"
                     >
-                      <Github size={13} /> Source
+                      <Github size={13} aria-hidden="true" /> Source
                     </a>
                     <button
                       type="button"
                       onClick={(e) => openProject(proj, e.currentTarget)}
+                      aria-label={`Open architecture deep-dive drawer for ${proj.title}`}
                       data-cursor="OPEN ↗"
                       className="ml-auto font-mono text-[10px] uppercase tracking-[0.16em] text-stone hover:text-bone border-b border-hairline hover:border-amber pb-0.5 transition-colors"
                     >
@@ -211,6 +217,7 @@ export default function CinemaProjects({ lenisRef }) {
                 href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`Launch ${item.title} live demo`}
                 data-cursor="LAUNCH ↗"
                 className="group grid grid-cols-[44px_1fr_auto] md:grid-cols-[80px_1fr_180px_120px] items-center gap-4 py-6 transition-colors hover:bg-bone/[0.02] px-1 md:px-3"
               >
@@ -284,7 +291,10 @@ export default function CinemaProjects({ lenisRef }) {
               <div className="aspect-[16/9] overflow-hidden bg-velvet border border-hairline">
                 <img
                   src={selected.image}
-                  alt={selected.title}
+                  alt={`${selected.title} screenshot`}
+                  width={selected.width}
+                  height={selected.height}
+                  decoding="async"
                   className="h-full w-full object-cover"
                 />
               </div>

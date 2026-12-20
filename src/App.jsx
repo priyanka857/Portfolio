@@ -71,12 +71,18 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-velvet text-bone">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[250] focus:bg-amber focus:text-velvet focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:uppercase focus:tracking-[0.14em]"
+      >
+        Skip to main content
+      </a>
       <Preloader onComplete={handlePreloaderComplete} />
       <GrainAndSpotlight />
       <CustomCursor />
       <Navbar onNavigate={handleNavigate} scrollProgress={scrollProgress} />
 
-      <main>
+      <main id="main-content">
         <ShaderHero
           ready={ready}
           velocityRef={velocityRef}

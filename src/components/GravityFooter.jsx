@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motio
 import { ArrowUp, ArrowUpRight, Check, Copy } from "lucide-react";
 import { IDENTITY } from "../data/portfolioData";
 
-function MagneticButton({ children, className = "", onClick, href, dataCursor }) {
+function MagneticButton({ children, className = "", onClick, href, dataCursor, ariaLabel }) {
   const ref = useRef(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -28,6 +28,7 @@ function MagneticButton({ children, className = "", onClick, href, dataCursor })
     onPointerLeave: onLeave,
     style: { x: sx, y: sy },
     "data-cursor": dataCursor,
+    "aria-label": ariaLabel,
     className,
   };
 
@@ -133,11 +134,12 @@ export default function GravityFooter({ onNavigate }) {
 
           <MagneticButton
             href={`mailto:${IDENTITY.email}`}
+            ariaLabel={`Send email to ${IDENTITY.email}`}
             dataCursor="MAIL ↗"
             className="h-32 w-32 md:h-40 md:w-40 rounded-full bg-amber text-velvet font-mono text-[11px] font-semibold uppercase tracking-[0.14em] flex flex-col items-center justify-center gap-1 shrink-0 hover:bg-bone transition-colors"
           >
             <span>Say Hello</span>
-            <ArrowUpRight size={18} />
+            <ArrowUpRight size={18} aria-hidden="true" />
           </MagneticButton>
         </div>
 
@@ -184,19 +186,21 @@ export default function GravityFooter({ onNavigate }) {
                 href={IDENTITY.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Priyanka Pandiyan on LinkedIn"
                 className="flex items-center justify-between py-4 text-bone/80 hover:text-amber transition-colors"
               >
                 <span>LinkedIn</span>
-                <ArrowUpRight size={14} />
+                <ArrowUpRight size={14} aria-hidden="true" />
               </a>
               <a
                 href={IDENTITY.github}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Priyanka Pandiyan on GitHub"
                 className="flex items-center justify-between py-4 text-bone/80 hover:text-amber transition-colors"
               >
                 <span>GitHub</span>
-                <ArrowUpRight size={14} />
+                <ArrowUpRight size={14} aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -301,10 +305,11 @@ export default function GravityFooter({ onNavigate }) {
         <button
           type="button"
           onClick={() => onNavigate?.("#hero")}
+          aria-label="Scroll back to top"
           data-cursor="TOP ↑"
           className="inline-flex items-center gap-1.5 text-bone hover:text-amber transition-colors"
         >
-          Back to top <ArrowUp size={13} />
+          Back to top <ArrowUp size={13} aria-hidden="true" />
         </button>
       </div>
 

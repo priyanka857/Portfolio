@@ -32,6 +32,8 @@ export const CORE_PROJECTS = [
     title: "DDoS Attack Detection App",
     subtitle: "CNN + LSTM Deep Ensemble",
     image: "/assets/Ddos.png",
+    width: 1918,
+    height: 903,
     tags: ["Python", "CNN", "LSTM", "Streamlit"],
     summary:
       "Published Deep Ensemble IoT Security Research (ISBN: 978-93-90084-81-4), paired with an interactive Streamlit detection application.",
@@ -56,6 +58,8 @@ export const CORE_PROJECTS = [
     title: "GoTrip Car Booking System",
     subtitle: "Auth, Fleet & Admin Workflows",
     image: "/assets/Car.png",
+    width: 1917,
+    height: 906,
     tags: ["MERN Stack", "Authentication", "REST API"],
     summary:
       "End-to-end car booking web application unifying user authentication, vehicle management, and admin workflow orchestration.",
@@ -80,6 +84,8 @@ export const CORE_PROJECTS = [
     title: "Full-Stack E-Commerce Platform",
     subtitle: "Responsive Storefront & REST APIs",
     image: "/assets/ecommerce.png",
+    width: 1899,
+    height: 904,
     tags: ["React.js", "Node.js", "Express.js", "MongoDB"],
     summary:
       "Full-stack e-commerce web application engineered with a responsive storefront, cart flows, backend APIs, and MongoDB data handling.",
@@ -104,6 +110,8 @@ export const CORE_PROJECTS = [
     title: "Social Media Platform",
     subtitle: "Profiles, Feeds & Backend APIs",
     image: "/assets/Socialmedia.png",
+    width: 1919,
+    height: 908,
     tags: ["React.js", "Node.js", "Express.js", "MongoDB"],
     summary:
       "Full-stack social media web application combining user-facing profile and feed experiences with Express.js and MongoDB backend integration.",

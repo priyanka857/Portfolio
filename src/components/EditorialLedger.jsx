@@ -28,8 +28,11 @@ export default function EditorialLedger() {
             <div className="chromatic-img-wrap aspect-[4/5] max-w-[340px] bg-[#0E0E12]">
               <img
                 src={IDENTITY.aboutPhoto}
-                alt="Priyanka Pandiyan"
+                alt="Priyanka Pandiyan portrait in Coimbatore"
+                width="1884"
+                height="4096"
                 loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover object-[50%_40%]"
               />
             </div>

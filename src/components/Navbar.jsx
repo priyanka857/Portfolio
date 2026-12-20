@@ -57,12 +57,16 @@ export default function Navbar({ onNavigate, scrollProgress }) {
           <a
             href="#hero"
             onClick={(e) => handleLink(e, "#hero")}
+            aria-label="Priyanka Pandiyan — back to top"
             data-cursor="TOP ↑"
             className="flex items-center gap-3 group"
           >
             <img
               src={IDENTITY.logo}
-              alt="Priyanka Pandiyan"
+              alt="Priyanka Pandiyan logo"
+              width="32"
+              height="32"
+              decoding="async"
               className="h-8 w-8 rounded-full border border-hairline object-contain bg-velvet"
             />
             <span className="font-display text-sm font-extrabold tracking-[0.08em] text-bone">
@@ -89,6 +93,7 @@ export default function Navbar({ onNavigate, scrollProgress }) {
               href={IDENTITY.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Open Priyanka Pandiyan's resume PDF in a new tab"
               data-cursor="PDF ↗"
               className="font-mono text-[11px] uppercase tracking-[0.16em] text-bone border-b border-amber pb-0.5 hover:text-amber transition-colors"
             >
