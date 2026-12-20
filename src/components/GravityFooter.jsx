@@ -47,10 +47,12 @@ function MagneticButton({ children, className = "", onClick, href, dataCursor })
 
 export default function GravityFooter({ onNavigate }) {
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState(false);
   const [status, setStatus] = useState({ type: "", msg: "" });
   const [sending, setSending] = useState(false);
 
   const handleCopy = async () => {
+    setCopyError(false);
     try {
       if (navigator.clipboard && window.isSecureContext) {
         await navigator.clipboard.writeText(IDENTITY.email);
@@ -61,14 +63,15 @@ export default function GravityFooter({ onNavigate }) {
         ta.style.opacity = "0";
         document.body.appendChild(ta);
         ta.select();
-        document.execCommand("copy");
+        const ok = document.execCommand("copy");
         ta.remove();
+        if (!ok) throw new Error("copy failed");
       }
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2400);
     } catch {
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2400);
+      setCopyError(true);
+      window.setTimeout(() => setCopyError(false), 3000);
     }
   };
 
@@ -305,19 +308,27 @@ export default function GravityFooter({ onNavigate }) {
         </button>
       </div>
 
-      {/* Copied! Toast Alert */}
+      {/* Copied / Error Toast Alert */}
       <AnimatePresence>
-        {copied && (
+        {(copied || copyError) && (
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 24 }}
             transition={{ duration: 0.25 }}
             role="status"
-            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[160] flex items-center gap-2.5 bg-amber text-velvet px-5 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.12em]"
+            className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-[160] flex items-center gap-2.5 px-5 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] ${
+              copyError ? "bg-bone text-velvet" : "bg-amber text-velvet"
+            }`}
           >
-            <Check size={14} />
-            Copied! {IDENTITY.email}
+            {copyError ? (
+              <span>Copy blocked &mdash; {IDENTITY.email}</span>
+            ) : (
+              <>
+                <Check size={14} />
+                Copied! {IDENTITY.email}
+              </>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

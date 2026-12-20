@@ -10,13 +10,15 @@ gsap.registerPlugin(ScrollTrigger);
 export default function CinemaProjects({ lenisRef }) {
   const sectionRef = useRef(null);
   const trackRef = useRef(null);
+  const closeBtnRef = useRef(null);
+  const lastTriggerRef = useRef(null);
   const [selected, setSelected] = useState(null);
 
   // Horizontal pinned widescreen cinema gallery on desktop (>= 1024px)
   useEffect(() => {
-    const mm = gsap.matchMedia();
     const ctx = gsap.context(() => {
-      mm.add("(min-width: 1024px)", () => {
+      const mm = gsap.matchMedia();
+      mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
         const track = trackRef.current;
         const container = sectionRef.current;
         if (!track || !container) return;
@@ -36,30 +38,39 @@ export default function CinemaProjects({ lenisRef }) {
           },
         });
       });
+
+      return () => mm.revert();
     }, sectionRef);
 
     return () => {
-      mm.revert();
       ctx.revert();
     };
   }, []);
 
-  // Lock Lenis + keyboard Esc while deep-dive drawer is open
+  // Lock Lenis, focus drawer close button, and restore focus on Escape/close
   useEffect(() => {
     if (!selected) return;
     document.body.style.overflow = "hidden";
     lenisRef?.current?.stop();
 
+    const focusTimer = window.setTimeout(() => closeBtnRef.current?.focus(), 60);
     const onKey = (e) => {
       if (e.key === "Escape") setSelected(null);
     };
     window.addEventListener("keydown", onKey);
     return () => {
+      window.clearTimeout(focusTimer);
       document.body.style.overflow = "";
       lenisRef?.current?.start();
       window.removeEventListener("keydown", onKey);
+      lastTriggerRef.current?.focus?.();
     };
   }, [selected, lenisRef]);
+
+  const openProject = (proj, triggerEl) => {
+    lastTriggerRef.current = triggerEl || document.activeElement;
+    setSelected(proj);
+  };
 
   return (
     <>
@@ -92,7 +103,15 @@ export default function CinemaProjects({ lenisRef }) {
           {CORE_PROJECTS.map((proj) => (
             <article
               key={proj.id}
-              onClick={() => setSelected(proj)}
+              onClick={(e) => openProject(proj, e.currentTarget)}
+              onKeyDown={(e) => {
+                if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
+                  e.preventDefault();
+                  openProject(proj, e.currentTarget);
+                }
+              }}
+              tabIndex={0}
+              aria-label={`Open architecture deep-dive for ${proj.title}`}
               data-cursor="CASE ↗"
               className="group relative lg:w-[82vw] xl:w-[74vw] lg:pl-16 lg:pr-12 shrink-0 flex flex-col justify-center cursor-pointer"
             >
@@ -159,7 +178,7 @@ export default function CinemaProjects({ lenisRef }) {
                     </a>
                     <button
                       type="button"
-                      onClick={() => setSelected(proj)}
+                      onClick={(e) => openProject(proj, e.currentTarget)}
                       data-cursor="OPEN ↗"
                       className="ml-auto font-mono text-[10px] uppercase tracking-[0.16em] text-stone hover:text-bone border-b border-hairline hover:border-amber pb-0.5 transition-colors"
                     >
@@ -251,6 +270,7 @@ export default function CinemaProjects({ lenisRef }) {
                   </h3>
                 </div>
                 <button
+                  ref={closeBtnRef}
                   type="button"
                   onClick={() => setSelected(null)}
                   aria-label="Close drawer"

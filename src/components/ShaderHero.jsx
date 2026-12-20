@@ -130,9 +130,14 @@ export default function ShaderHero({ ready, velocityRef, onNavigate }) {
 
     const onResize = () => {
       if (!host) return;
-      camera.aspect = host.clientWidth / host.clientHeight;
+      const w = Math.max(host.clientWidth, 1);
+      const h = Math.max(host.clientHeight, 1);
+      camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      renderer.setSize(host.clientWidth, host.clientHeight);
+      renderer.setSize(w, h);
+      if (reduced) {
+        renderer.render(scene, camera);
+      }
     };
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });
@@ -160,9 +165,11 @@ export default function ShaderHero({ ready, velocityRef, onNavigate }) {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("resize", onResize);
+      scene.remove(mesh);
       geometry.dispose();
       material.dispose();
       renderer.dispose();
+      renderer.forceContextLoss();
       if (renderer.domElement.parentNode === host) {
         host.removeChild(renderer.domElement);
       }

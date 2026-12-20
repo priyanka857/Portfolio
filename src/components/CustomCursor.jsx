@@ -67,6 +67,7 @@ export default function CustomCursor() {
     window.addEventListener("pointermove", onMove, { passive: true });
     document.addEventListener("pointerover", onOver, { passive: true });
     document.addEventListener("pointerleave", onLeave);
+    window.addEventListener("blur", onLeave);
     rafId = window.requestAnimationFrame(tick);
 
     return () => {
@@ -74,6 +75,7 @@ export default function CustomCursor() {
       window.removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerover", onOver);
       document.removeEventListener("pointerleave", onLeave);
+      window.removeEventListener("blur", onLeave);
       window.cancelAnimationFrame(rafId);
     };
   }, []);
