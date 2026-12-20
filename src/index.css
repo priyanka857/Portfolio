@@ -6,7 +6,7 @@
   color-scheme: dark;
   --velvet: #070709;
   --bone: #F2EFE9;
-  --stone: #9A958C;
+  --stone: #A39E95;
   --amber: #FF3B00;
   --hairline: rgba(242, 239, 233, 0.09);
 }
@@ -72,6 +72,13 @@ body {
   z-index: 90;
   opacity: 0.03;
   animation: grainShift 0.9s steps(2) infinite;
+}
+
+/* Skip continuous SVG feTurbulence filter rasterization on mobile GPUs */
+@media (max-width: 767px) {
+  .film-grain {
+    display: none;
+  }
 }
 
 /* Hide native cursor on fine pointers when custom cursor is active */

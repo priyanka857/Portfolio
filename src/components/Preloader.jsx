@@ -14,7 +14,7 @@ export default function Preloader({ onComplete }) {
       return;
     }
 
-    const duration = 800;
+    const duration = 350;
     const start = performance.now();
     let rafId = 0;
     let doneTimer = 0;
@@ -31,7 +31,7 @@ export default function Preloader({ onComplete }) {
 
       setPhase("splitting");
       onComplete?.();
-      doneTimer = window.setTimeout(() => setPhase("done"), 780);
+      doneTimer = window.setTimeout(() => setPhase("done"), 540);
     };
 
     rafId = window.requestAnimationFrame(tick);
@@ -56,7 +56,7 @@ export default function Preloader({ onComplete }) {
       <motion.div
         initial={{ y: "0%" }}
         animate={{ y: isSplitting ? "-100%" : "0%" }}
-        transition={{ duration: 0.78, ease: [0.76, 0, 0.24, 1] }}
+        transition={{ duration: 0.52, ease: [0.76, 0, 0.24, 1] }}
         className="absolute top-0 left-0 right-0 h-1/2 bg-velvet flex items-end justify-between px-6 md:px-12 pb-5"
       >
         <div className="flex flex-col gap-1">
@@ -78,7 +78,7 @@ export default function Preloader({ onComplete }) {
       <motion.div
         initial={{ y: "0%" }}
         animate={{ y: isSplitting ? "100%" : "0%" }}
-        transition={{ duration: 0.78, ease: [0.76, 0, 0.24, 1] }}
+        transition={{ duration: 0.52, ease: [0.76, 0, 0.24, 1] }}
         className="absolute bottom-0 left-0 right-0 h-1/2 bg-velvet flex items-start justify-between px-6 md:px-12 pt-5"
       >
         <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-stone">

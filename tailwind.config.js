@@ -6,7 +6,7 @@ export default {
       colors: {
         velvet: "#070709",
         bone: "#F2EFE9",
-        stone: "#9A958C",
+        stone: "#A39E95",
         amber: "#FF3B00",
         hairline: "rgba(242, 239, 233, 0.09)",
       },

@@ -1,11 +1,37 @@
-import React, { Suspense, lazy } from "react";
+import React, { Suspense, lazy, useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { IDENTITY } from "../data/portfolioData";
 
-// Lazy-load Three.js WebGL shader off the critical LCP bundle
+// Lazy-load Three.js WebGL shader ONLY on desktop idle (never blocks mobile LCP)
 const SilkShaderCanvas = lazy(() => import("./SilkShaderCanvas"));
 
 export default function ShaderHero({ ready, velocityRef, onNavigate }) {
+  const [mountShader, setMountShader] = useState(false);
+
+  useEffect(() => {
+    const isDesktop = window.innerWidth >= 768;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!isDesktop || reduced) return;
+
+    let idleId;
+    let timeoutId;
+
+    if (typeof window.requestIdleCallback === "function") {
+      idleId = window.requestIdleCallback(() => setMountShader(true), { timeout: 1200 });
+    } else {
+      timeoutId = window.setTimeout(() => setMountShader(true), 250);
+    }
+
+    return () => {
+      if (idleId && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timeoutId) {
+        window.clearTimeout(timeoutId);
+      }
+    };
+  }, []);
+
   // 3D mouse-tilt parallax for editorial portrait
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -41,10 +67,22 @@ export default function ShaderHero({ ready, velocityRef, onNavigate }) {
       id="hero"
       className="relative min-h-screen flex flex-col justify-between overflow-hidden pt-[104px] pb-10 md:pb-14 border-b border-hairline"
     >
-      {/* Lazy-loaded Three.js custom GLSL undulating silk shader */}
-      <Suspense fallback={null}>
-        <SilkShaderCanvas velocityRef={velocityRef} />
-      </Suspense>
+      {/* Lightweight CSS ambient silk backdrop (instant on mobile & pre-WebGL desktop) */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 z-0 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(ellipse 70% 55% at 72% 38%, rgba(255,59,0,0.16), transparent 62%), radial-gradient(ellipse 65% 60% at 24% 62%, rgba(242,239,233,0.06), transparent 60%), linear-gradient(180deg, #070709 0%, #0D0B0C 52%, #070709 100%)",
+        }}
+      />
+
+      {/* Full Three.js GLSL wave shader — desktop (>=768px) idle-deferred only */}
+      {mountShader && (
+        <Suspense fallback={null}>
+          <SilkShaderCanvas velocityRef={velocityRef} />
+        </Suspense>
+      )}
 
       {/* Top status bar */}
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 md:px-12 flex flex-wrap items-center justify-between gap-4">
@@ -179,9 +217,10 @@ export default function ShaderHero({ ready, velocityRef, onNavigate }) {
                 <img
                   src={IDENTITY.portrait}
                   alt="Portrait of Priyanka Pandiyan, Full-Stack MERN & Deep Learning Engineer"
-                  width="1122"
-                  height="1402"
+                  width="720"
+                  height="900"
                   fetchPriority="high"
+                  decoding="async"
                   className="h-full w-full object-cover grayscale contrast-[1.08] hover:grayscale-0"
                 />
               </div>

@@ -29,8 +29,8 @@ export default function EditorialLedger() {
               <img
                 src={IDENTITY.aboutPhoto}
                 alt="Priyanka Pandiyan portrait in Coimbatore"
-                width="1884"
-                height="4096"
+                width="720"
+                height="1565"
                 loading="lazy"
                 decoding="async"
                 className="h-full w-full object-cover object-[50%_40%]"
