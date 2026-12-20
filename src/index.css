@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --velvet: #070709;
+  --bone: #F2EFE9;
+  --stone: #7A766E;
+  --amber: #FF3B00;
+  --hairline: rgba(242, 239, 233, 0.09);
+}
+
+html {
+  background-color: var(--velvet);
+  color: var(--bone);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  scroll-padding-top: 84px;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  background-color: var(--velvet);
+  color: var(--bone);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom hairline scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--velvet);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(242, 239, 233, 0.16);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--amber);
+}
+
+/* Subtle 35mm animated SVG film grain */
+@keyframes grainShift {
+  0%, 100% { transform: translate(0, 0); }
+  15% { transform: translate(-2%, 2%); }
+  30% { transform: translate(2%, -1%); }
+  45% { transform: translate(-1%, -2%); }
+  60% { transform: translate(3%, 1%); }
+  75% { transform: translate(-2%, -1%); }
+  90% { transform: translate(1%, 2%); }
+}
+
+.film-grain {
+  position: fixed;
+  inset: -10%;
+  width: 120%;
+  height: 120%;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.03;
+  animation: grainShift 0.9s steps(2) infinite;
+}
+
+/* Hide native cursor on fine pointers when custom cursor is active */
+@media (pointer: fine) {
+  body.has-atelier-cursor,
+  body.has-atelier-cursor a,
+  body.has-atelier-cursor button {
+    cursor: none;
+  }
+
+  body.has-atelier-cursor input,
+  body.has-atelier-cursor textarea {
+    cursor: text;
+  }
+}
+
+/* Chromatic editorial portrait hover shift */
+.chromatic-img-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.chromatic-img-wrap img {
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+}
+
+.chromatic-img-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 59, 0, 0.22) 0%,
+    transparent 45%,
+    rgba(242, 239, 233, 0.14) 100%
+  );
+  transition: opacity 0.5s ease;
+}
+
+.chromatic-img-wrap:hover::after {
+  opacity: 1;
+}
+
+.chromatic-img-wrap:hover img {
+  transform: scale(1.035);
+  filter: contrast(1.06) saturate(1.1);
+}
+
+/* Accessible focus outline in molten amber */
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-grain {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
