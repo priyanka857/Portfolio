@@ -6,10 +6,12 @@ export default defineConfig({
   build: {
     outDir: "dist",
     sourcemap: false,
+    chunkSizeWarningLimit: 900,
     rollupOptions: {
       output: {
         manualChunks: {
-          motion: ["framer-motion"],
+          three: ["three"],
+          motion: ["framer-motion", "gsap", "lenis"],
         },
       },
     },
