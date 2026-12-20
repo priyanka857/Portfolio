@@ -235,7 +235,7 @@ export default function GravityFooter({ onNavigate }) {
                   type="text"
                   required
                   placeholder="Your name"
-                  className="w-full bg-transparent border-b border-bone/20 focus:border-amber py-3 text-sm text-bone placeholder:text-stone/60 focus:outline-none transition-colors"
+                  className="w-full bg-transparent border-b border-bone/20 focus:border-amber py-3 text-sm text-bone placeholder:text-stone focus:outline-none transition-colors"
                 />
               </div>
 
@@ -252,7 +252,7 @@ export default function GravityFooter({ onNavigate }) {
                   type="email"
                   required
                   placeholder="you@example.com"
-                  className="w-full bg-transparent border-b border-bone/20 focus:border-amber py-3 text-sm text-bone placeholder:text-stone/60 focus:outline-none transition-colors"
+                  className="w-full bg-transparent border-b border-bone/20 focus:border-amber py-3 text-sm text-bone placeholder:text-stone focus:outline-none transition-colors"
                 />
               </div>
             </div>
@@ -270,7 +270,7 @@ export default function GravityFooter({ onNavigate }) {
                 rows={4}
                 required
                 placeholder="Tell me about the role or project..."
-                className="w-full bg-transparent border-b border-bone/20 focus:border-amber py-3 text-sm text-bone placeholder:text-stone/60 focus:outline-none resize-none transition-colors"
+                className="w-full bg-transparent border-b border-bone/20 focus:border-amber py-3 text-sm text-bone placeholder:text-stone focus:outline-none resize-none transition-colors"
               />
             </div>
 

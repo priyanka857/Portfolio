@@ -1,36 +1,193 @@
-import React, { Suspense, lazy, useEffect, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { IDENTITY } from "../data/portfolioData";
 
-// Lazy-load Three.js WebGL shader ONLY on desktop idle (never blocks mobile LCP)
-const SilkShaderCanvas = lazy(() => import("./SilkShaderCanvas"));
+const VERTEX_SHADER = `
+  varying vec2 vUv;
+  uniform float uTime;
+  uniform vec2 uMouse;
+  uniform float uVelocity;
+
+  void main() {
+    vUv = uv;
+    vec3 pos = position;
+    float dist = distance(uv, uMouse);
+    float ripple = sin(dist * 10.0 - uTime * 2.2) * exp(-dist * 3.0) * 0.28;
+    float wave1 = sin(pos.x * 1.45 + uTime * 0.55) * cos(pos.y * 1.1 + uTime * 0.4) * 0.34;
+    float wave2 = sin((pos.x * 0.8 - pos.y * 1.3) + uTime * 0.35 + uVelocity * 0.015) * 0.22;
+    pos.z += wave1 + wave2 + ripple;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+  }
+`;
+
+const FRAGMENT_SHADER = `
+  varying vec2 vUv;
+  uniform float uTime;
+  uniform vec2 uMouse;
+  uniform float uVelocity;
+
+  float silkFold(vec2 uv, float t) {
+    float f = sin(uv.x * 5.2 + t * 0.35 + sin(uv.y * 3.8 - t * 0.28) * 1.4);
+    f += 0.5 * cos(uv.y * 6.5 - t * 0.4 + sin(uv.x * 4.1 + t * 0.25) * 1.2);
+    return f * 0.5;
+  }
+
+  void main() {
+    vec2 uv = vUv;
+    float t = uTime * 0.8 + clamp(abs(uVelocity) * 0.008, 0.0, 1.2);
+    float n1 = silkFold(uv, t);
+    float n2 = silkFold(uv + vec2(0.18, -0.12), t * 1.15);
+    float ridge = smoothstep(0.1, 0.95, abs(n1 - n2));
+    float sheen = pow(max(0.0, 1.0 - abs(n1)), 4.0);
+
+    float mDist = distance(uv, uMouse);
+    float glow = exp(-mDist * 3.2);
+
+    vec3 velvet = vec3(0.027, 0.027, 0.035);
+    vec3 charcoal = vec3(0.075, 0.070, 0.078);
+    vec3 amber = vec3(1.0, 0.231, 0.0);
+    vec3 bone = vec3(0.949, 0.937, 0.914);
+
+    vec3 col = mix(velvet, charcoal, ridge * 0.9);
+    col += amber * sheen * (0.09 + glow * 0.24);
+    col += bone * pow(ridge, 5.0) * 0.06;
+
+    float vig = smoothstep(1.25, 0.2, distance(uv, vec2(0.5, 0.45)));
+    col = mix(velvet, col, vig);
+
+    gl_FragColor = vec4(col, 1.0);
+  }
+`;
 
 export default function ShaderHero({ ready, velocityRef, onNavigate }) {
-  const [mountShader, setMountShader] = useState(false);
+  const canvasHostRef = useRef(null);
 
+  // Dynamically import Three.js after requestIdleCallback on desktop (>= 768px) only
   useEffect(() => {
-    const isDesktop = window.innerWidth >= 768;
+    const host = canvasHostRef.current;
+    if (!host) return;
+    if (window.innerWidth < 768) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!isDesktop || reduced) return;
+    if (reduced) return;
 
+    let cancelled = false;
     let idleId;
     let timeoutId;
+    let cleanupShader = null;
+
+    const initShader = async () => {
+      try {
+        const THREE = await import("three");
+        if (cancelled || !canvasHostRef.current) return;
+
+        const targetHost = canvasHostRef.current;
+        const renderer = new THREE.WebGLRenderer({
+          antialias: true,
+          alpha: false,
+          powerPreference: "high-performance",
+        });
+
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        renderer.setSize(Math.max(targetHost.clientWidth, 1), Math.max(targetHost.clientHeight, 1));
+        renderer.setClearColor(0x070709, 1);
+        targetHost.appendChild(renderer.domElement);
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(
+          42,
+          Math.max(targetHost.clientWidth, 1) / Math.max(targetHost.clientHeight, 1),
+          0.1,
+          100
+        );
+        camera.position.z = 5.2;
+
+        const uniforms = {
+          uTime: { value: 0 },
+          uMouse: { value: new THREE.Vector2(0.5, 0.5) },
+          uVelocity: { value: 0 },
+        };
+
+        const geometry = new THREE.PlaneGeometry(14, 9, 88, 56);
+        const material = new THREE.ShaderMaterial({
+          vertexShader: VERTEX_SHADER,
+          fragmentShader: FRAGMENT_SHADER,
+          uniforms,
+          wireframe: false,
+        });
+
+        const mesh = new THREE.Mesh(geometry, material);
+        mesh.rotation.x = -0.22;
+        scene.add(mesh);
+
+        const targetMouse = new THREE.Vector2(0.5, 0.5);
+
+        const onPointerMove = (e) => {
+          targetMouse.x = e.clientX / window.innerWidth;
+          targetMouse.y = 1 - e.clientY / window.innerHeight;
+        };
+
+        const onResize = () => {
+          if (!canvasHostRef.current) return;
+          const w = Math.max(canvasHostRef.current.clientWidth, 1);
+          const h = Math.max(canvasHostRef.current.clientHeight, 1);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
+        };
+
+        window.addEventListener("pointermove", onPointerMove, { passive: true });
+        window.addEventListener("resize", onResize, { passive: true });
+
+        let rafId = 0;
+        const clock = new THREE.Clock();
+
+        const animate = () => {
+          if (cancelled) return;
+          uniforms.uTime.value = clock.getElapsedTime();
+          uniforms.uMouse.value.lerp(targetMouse, 0.05);
+          const vel = velocityRef?.current || 0;
+          uniforms.uVelocity.value += (vel - uniforms.uVelocity.value) * 0.08;
+          renderer.render(scene, camera);
+          rafId = window.requestAnimationFrame(animate);
+        };
+
+        animate();
+
+        cleanupShader = () => {
+          window.cancelAnimationFrame(rafId);
+          window.removeEventListener("pointermove", onPointerMove);
+          window.removeEventListener("resize", onResize);
+          scene.remove(mesh);
+          geometry.dispose();
+          material.dispose();
+          renderer.dispose();
+          renderer.forceContextLoss();
+          if (renderer.domElement.parentNode === targetHost) {
+            targetHost.removeChild(renderer.domElement);
+          }
+        };
+      } catch {
+        // Graceful fallback: CSS ambient gradient remains visible
+      }
+    };
 
     if (typeof window.requestIdleCallback === "function") {
-      idleId = window.requestIdleCallback(() => setMountShader(true), { timeout: 1200 });
+      idleId = window.requestIdleCallback(initShader, { timeout: 1200 });
     } else {
-      timeoutId = window.setTimeout(() => setMountShader(true), 250);
+      timeoutId = window.setTimeout(initShader, 250);
     }
 
     return () => {
+      cancelled = true;
       if (idleId && typeof window.cancelIdleCallback === "function") {
         window.cancelIdleCallback(idleId);
       }
       if (timeoutId) {
         window.clearTimeout(timeoutId);
       }
+      cleanupShader?.();
     };
-  }, []);
+  }, [velocityRef]);
 
   // 3D mouse-tilt parallax for editorial portrait
   const mx = useMotionValue(0);
@@ -77,12 +234,12 @@ export default function ShaderHero({ ready, velocityRef, onNavigate }) {
         }}
       />
 
-      {/* Full Three.js GLSL wave shader — desktop (>=768px) idle-deferred only */}
-      {mountShader && (
-        <Suspense fallback={null}>
-          <SilkShaderCanvas velocityRef={velocityRef} />
-        </Suspense>
-      )}
+      {/* Dynamically mounted Three.js WebGL shader host (desktop >=768px only) */}
+      <div
+        ref={canvasHostRef}
+        aria-hidden="true"
+        className="absolute inset-0 z-0 pointer-events-none"
+      />
 
       {/* Top status bar */}
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 md:px-12 flex flex-wrap items-center justify-between gap-4">

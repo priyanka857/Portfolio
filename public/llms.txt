@@ -1,0 +1,59 @@
+# Priyanka Pandiyan
+
+> Full-Stack MERN Stack Developer, C++ Tutor, MCA Student (2025–2027), and published Deep Learning Researcher based in Coimbatore, Tamil Nadu, India. Available for SDE / Full-Stack engineering roles, freelance web development, and technical collaboration (Coimbatore / Remote).
+
+## Key Links
+
+- [Portfolio](https://priyankadev.netlify.app/): Main portfolio showcase built with React, Vite, Tailwind CSS, Three.js, GSAP, Framer Motion, and Lenis.
+- [Resume PDF](https://priyankadev.netlify.app/assets/Priyanka_CV.pdf): Official downloadable resume for Priyanka Pandiyan.
+- [GitHub](https://github.com/priyanka857): Source code repositories for all projects.
+- [LinkedIn](https://linkedin.com/in/priyanka-s-a830a4301): Professional profile and contact.
+
+## Experience & Education
+
+- **C++ Tutor** — Cybernaut Ed Tech, Karur (March 2026 – Present): Teaches C++ programming fundamentals, OOP, logic building, coding practice, debugging, and problem-solving to school and college students.
+- **Master of Computer Applications (MCA)** — RVS College of Engineering and Technology, Coimbatore (2025–2027, Pursuing).
+- **Bachelor of Computer Applications (BCA)** — Madurai Kamaraj University (2022–2025, CGPA: 8.5/10).
+- **Full Stack Development Bootcamp** — GUVI Geeks Network (2025).
+
+## Technical Stack
+
+- **Languages:** C, C++, Java, Python, JavaScript, PHP, SQL
+- **Frontend:** React.js, HTML5, CSS3, Bootstrap
+- **Backend & Databases:** Node.js, Express.js, REST APIs, MongoDB, MySQL
+- **Tools & Cloud:** Git, GitHub, VS Code, Netlify, Render
+
+## Featured Research Publication
+
+- **DDoS Detection in IoT using Deep Ensemble Learning** — Published Deep Ensemble IoT Security Research (`ISBN: 978-93-90084-81-4`) combining CNN and LSTM architectures with an interactive Streamlit detection application.
+  - [Live Demo](https://ddos-project-9ssg.onrender.com)
+  - [Source Code](https://github.com/priyanka857/DDos-Project)
+
+## Core Live Projects
+
+- [DDoS Attack Detection App](https://ddos-project-9ssg.onrender.com): Deep ensemble CNN + LSTM IoT security detection app built with Python and Streamlit. ([Source](https://github.com/priyanka857/DDos-Project))
+- [GoTrip Car Booking System](https://carfsd1.onrender.com/): MERN stack car booking platform with authentication, vehicle management, and admin workflows. ([Source](https://github.com/priyanka857/CarFSD.git))
+- [Full-Stack E-Commerce Platform](https://major-project-1-1-wpcw.onrender.com/): Responsive React storefront with Node.js, Express.js, and MongoDB backend APIs. ([Source](https://github.com/priyanka857/Major-Project-1.git))
+- [Social Media Platform](https://socialmedia-frontend-jkwq.onrender.com/): Full-stack social media web application with React, Node.js, Express.js, and MongoDB integration. ([Source](https://github.com/priyanka857/Major-Project-2))
+
+## Mini Projects (Hosted on Render)
+
+- [Bookstore CRUD](https://bookstore-kk1x.onrender.com/)
+- [Weather App](https://weather-app-cnl9.onrender.com/)
+- [Gym Website](https://gym-pfvh.onrender.com/)
+- [To-do App](https://mini-project-5-dkn9.onrender.com/)
+- [News App](https://news-rpqk.onrender.com/)
+- [Movie Search](https://movie-app-ql1l.onrender.com/)
+
+## Certifications & Achievements
+
+- Full Stack Developer Certification — GUVI Geeks Network
+- State Level Intercollegiate Meet — Debug Winner
+- NCC 'C' Certificate — National Cadet Corps
+
+## Contact
+
+- Email: priyankasuresh857@gmail.com
+- Phone: +91 8807906395
+- Location: Coimbatore, Tamil Nadu, India
+- Website: https://priyankadev.netlify.app/

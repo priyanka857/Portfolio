@@ -63,7 +63,7 @@ export default function Preloader({ onComplete }) {
           <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-stone">
             PRIYANKA PANDIYAN
           </span>
-          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-stone/70">
+          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-stone">
             ED. 2027
           </span>
         </div>

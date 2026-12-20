@@ -83,7 +83,7 @@ export default function Navbar({ onNavigate, scrollProgress }) {
                 onClick={(e) => handleLink(e, item.href)}
                 className="group flex items-baseline gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-stone hover:text-bone transition-colors"
               >
-                <span className="text-amber/80 group-hover:text-amber transition-colors">
+                <span className="text-amber transition-colors">
                   {item.num}
                 </span>
                 <span>{item.label}</span>
