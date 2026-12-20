@@ -11,6 +11,7 @@ import VelocityTicker from "./components/VelocityTicker";
 import CinemaProjects from "./components/CinemaProjects";
 import EditorialLedger from "./components/EditorialLedger";
 import GravityFooter from "./components/GravityFooter";
+import { playClick, playHover } from "./utils/soundEngine";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -53,13 +54,46 @@ export default function App() {
     };
   }, []);
 
+  // Delegated tactile hover & click micro-sounds for links and buttons
+  useEffect(() => {
+    let lastTarget = null;
+    const onPointerOver = (e) => {
+      const el = e.target?.closest?.("a, button, [data-cursor]");
+      if (!el || el === lastTarget) return;
+      lastTarget = el;
+      playHover();
+    };
+    const onPointerOut = (e) => {
+      if (!e.relatedTarget || !lastTarget?.contains?.(e.relatedTarget)) {
+        lastTarget = null;
+      }
+    };
+    const onPointerDown = (e) => {
+      if (e.target?.closest?.("a, button")) {
+        playClick();
+      }
+    };
+    document.addEventListener("pointerover", onPointerOver, { passive: true });
+    document.addEventListener("pointerout", onPointerOut, { passive: true });
+    document.addEventListener("pointerdown", onPointerDown, { passive: true });
+    return () => {
+      document.removeEventListener("pointerover", onPointerOver);
+      document.removeEventListener("pointerout", onPointerOut);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, []);
+
   const handleNavigate = useCallback((href) => {
     const target = document.querySelector(href);
     if (!target) return;
+    // Target GSAP's pin-spacer when jumping to a pinned section so it lands at card 01
+    const scrollTarget = target.parentElement?.classList?.contains("pin-spacer")
+      ? target.parentElement
+      : target;
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { offset: 0 });
+      lenisRef.current.scrollTo(scrollTarget, { offset: 0 });
     } else {
-      target.scrollIntoView({ behavior: "smooth" });
+      scrollTarget.scrollIntoView({ behavior: "smooth" });
     }
   }, []);
 
