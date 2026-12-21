@@ -1,6 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Play, RotateCcw, Terminal } from "lucide-react";
+import {
+  ArrowUpRight,
+  BookOpen,
+  CheckSquare,
+  CloudSun,
+  Dumbbell,
+  Film,
+  Newspaper,
+  Play,
+  RotateCcw,
+  Terminal,
+} from "lucide-react";
 import { MINI_PROJECTS } from "../data/portfolioData";
 import { GeometricDivider } from "./GeometricMarks";
 import ScrambleEyebrow from "./ScrambleEyebrow";
@@ -15,6 +26,15 @@ interface LabSnippet {
   readonly lines: readonly string[];
   readonly output: readonly string[];
 }
+
+const MINI_ICONS = [
+  BookOpen,
+  CloudSun,
+  Dumbbell,
+  CheckSquare,
+  Newspaper,
+  Film,
+] as const;
 
 const SNIPPETS: Record<LabTabId, LabSnippet> = {
   mern: {
@@ -104,20 +124,20 @@ export default function InteractiveLab() {
   const active = SNIPPETS[tab];
 
   return (
-    <section id="lab" className="px-6 sm:px-9 lg:px-12 py-12">
+    <section id="lab" className="px-4 sm:px-9 lg:px-12 py-12 overflow-x-hidden">
       <GeometricDivider className="mb-12" />
 
       <div className="mb-8 velocity-skew will-change-transform">
         <ScrambleEyebrow text="02 / INTERACTIVE PLAYGROUND" />
-        <h2 className="font-serif font-semibold text-[clamp(2rem,3.4vw,3rem)] leading-[1.04] tracking-[-0.03em] text-forest">
+        <h2 className="font-serif font-semibold text-[clamp(1.95rem,3.4vw,3rem)] leading-[1.04] tracking-[-0.03em] text-forest">
           Live <em className="italic font-normal text-coralDeep">MERN &amp; C++</em> Sandbox
         </h2>
       </div>
 
       {/* Interactive Tabbed Terminal Card with Luminous Border Beam */}
       <div className="border-beam-card rounded-2xl border border-forest/20 bg-forestDeep text-cream shadow-[0_24px_60px_-28px_rgba(27,46,36,0.55)]">
-        <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-t-2xl border-b border-cream/15 bg-forest/70 px-4 py-3">
-          <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-t-2xl border-b border-cream/15 bg-forest/70 px-3.5 sm:px-4 py-3">
+          <div className="flex flex-wrap gap-2 min-w-0">
             {(Object.values(SNIPPETS) as LabSnippet[]).map((item) => {
               const isActive = tab === item.id;
               return (
@@ -132,7 +152,7 @@ export default function InteractiveLab() {
                   }`}
                 >
                   <Terminal size={12} aria-hidden="true" />
-                  {item.label}
+                  <span className="truncate max-w-[210px] sm:max-w-none">{item.label}</span>
                 </button>
               );
             })}
@@ -143,7 +163,7 @@ export default function InteractiveLab() {
             onClick={() => execute(tab)}
             disabled={running}
             data-cursor="RUN ↗"
-            className="inline-flex items-center gap-1.5 rounded-full border border-coral/60 bg-coral/15 px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.1em] text-coral hover:bg-coral hover:text-coralInk transition-colors disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-full border border-coral/60 bg-coral/15 px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.1em] text-coral hover:bg-coral hover:text-coralInk transition-colors disabled:opacity-60 shrink-0"
           >
             {running ? (
               <RotateCcw size={12} className="animate-spin" aria-hidden="true" />
@@ -161,28 +181,28 @@ export default function InteractiveLab() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.22 }}
-            className="p-5 sm:p-6 space-y-5"
+            className="p-4 sm:p-6 space-y-5"
           >
             <div>
-              <div className="mb-3 flex items-center justify-between gap-2 font-mono text-[10.5px] text-cream/65">
-                <span>{active.file}</span>
-                <span className="text-coral">{active.badge}</span>
+              <div className="mb-3 flex items-center justify-between gap-2 font-mono text-[10px] sm:text-[10.5px] text-cream/65">
+                <span className="truncate">{active.file}</span>
+                <span className="text-coral shrink-0">{active.badge}</span>
               </div>
-              <pre className="overflow-x-auto font-mono text-[12px] leading-[1.7] text-cream/95">
+              <pre className="overflow-x-auto font-mono text-[11px] sm:text-[12px] leading-[1.7] text-cream/95">
                 <code>
                   {active.lines.map((line, i) => (
-                    <div key={i} className="flex gap-3.5">
-                      <span className="select-none w-4 text-right text-cream/35 tabular-nums">
+                    <div key={i} className="flex gap-3">
+                      <span className="select-none w-4 text-right text-cream/35 tabular-nums shrink-0">
                         {i + 1}
                       </span>
-                      <span>{line}</span>
+                      <span className="whitespace-pre">{line}</span>
                     </div>
                   ))}
                 </code>
               </pre>
             </div>
 
-            <div className="rounded-xl border border-cream/10 bg-[#14221B] p-4 font-mono text-[11.5px] leading-relaxed space-y-1.5">
+            <div className="rounded-xl border border-cream/10 bg-[#14221B] p-4 font-mono text-[11px] sm:text-[11.5px] leading-relaxed space-y-1.5 overflow-x-auto">
               <span className="block text-[10px] uppercase tracking-[0.14em] text-cream/55 mb-2">
                 Simulated Output
               </span>
@@ -205,44 +225,55 @@ export default function InteractiveLab() {
         </AnimatePresence>
       </div>
 
-      {/* 06 Mini Experiments — Always opacity-100 hover-preview rows */}
+      {/* 06 Mini Experiments — Crisp Category Icons & Animated Coral Arrow Slide-In */}
       <div className="mt-12 opacity-100">
         <div className="flex flex-wrap items-end justify-between gap-2 mb-5">
           <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-forest">
             06 Mini Experiments
           </h3>
           <span className="font-mono text-[10.5px] text-forestMuted">
-            Hosted on Render free tier (~30s first load)
+            Free Render hosting (~30s first load)
           </span>
         </div>
 
         <div className="divide-y divide-hairline border-y border-hairline opacity-100">
-          {MINI_PROJECTS.map((item) => (
-            <a
-              key={item.index}
-              href={item.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group opacity-100 flex items-center justify-between gap-4 py-4 px-2 -mx-2 rounded-xl hover:bg-alabaster hover:px-4 transition-all duration-200"
-            >
-              <div className="flex items-center gap-3.5 min-w-0">
-                <span className="font-mono text-xs font-semibold text-coralDeep">
-                  {item.index}
+          {MINI_PROJECTS.map((item, idx) => {
+            const Icon = MINI_ICONS[idx % MINI_ICONS.length];
+            return (
+              <motion.a
+                key={item.index}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ x: 4 }}
+                transition={{ type: "spring", stiffness: 380, damping: 26 }}
+                className="group opacity-100 flex items-center justify-between gap-3 py-4 px-2.5 -mx-2.5 rounded-xl hover:bg-alabaster hover:shadow-[0_10px_28px_-16px_rgba(45,73,59,0.22)] transition-all duration-200"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-hairline bg-cream text-forest group-hover:bg-coral group-hover:border-coral group-hover:text-coralInk transition-colors">
+                    <Icon size={15} aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <span className="block font-sans text-[15px] font-semibold text-forest truncate">
+                      {item.title}
+                    </span>
+                    <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-forestMuted">
+                      {item.index} &bull; {item.type}
+                    </span>
+                  </div>
+                </div>
+
+                <span className="inline-flex items-center gap-1 rounded-full bg-cream border border-hairline px-3 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-forest group-hover:bg-coral group-hover:border-coral group-hover:text-coralInk transition-colors shrink-0">
+                  <span>Open</span>
+                  <ArrowUpRight
+                    size={12}
+                    aria-hidden="true"
+                    className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
                 </span>
-                <span className="font-sans text-[15.5px] font-semibold text-forest truncate group-hover:text-forestDeep">
-                  {item.title}
-                </span>
-              </div>
-              <div className="flex items-center gap-4 shrink-0">
-                <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-[0.1em] text-forestMuted">
-                  {item.type}
-                </span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-cream border border-hairline px-3 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-forest group-hover:bg-coral group-hover:border-coral group-hover:text-coralInk transition-colors">
-                  Launch <ArrowUpRight size={12} aria-hidden="true" />
-                </span>
-              </div>
-            </a>
-          ))}
+              </motion.a>
+            );
+          })}
         </div>
       </div>
     </section>

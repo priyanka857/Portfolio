@@ -174,13 +174,13 @@ export const TECH_STACK: readonly TechGroup[] = [
     key: "languages",
     index: "01",
     group: "Languages",
-    items: ["C", "C++", "Java", "Python", "JavaScript", "PHP", "SQL"],
+    items: ["C", "C++", "Java", "Python", "JavaScript", "TypeScript", "PHP", "SQL"],
   },
   {
     key: "frontend",
     index: "02",
     group: "Frontend",
-    items: ["React.js", "TypeScript", "HTML5", "CSS3", "Bootstrap"],
+    items: ["React.js", "HTML5", "CSS3", "Tailwind"],
   },
   {
     key: "backend",
@@ -192,7 +192,7 @@ export const TECH_STACK: readonly TechGroup[] = [
     key: "tools",
     index: "04",
     group: "Tools & Cloud",
-    items: ["Git", "GitHub", "VS Code", "Netlify", "Render"],
+    items: ["Git", "GitHub", "Netlify", "Render"],
   },
 ];
 

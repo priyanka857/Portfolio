@@ -54,7 +54,7 @@ export default function StickyStage({
   };
 
   return (
-    <aside className="relative lg:w-[42%] lg:sticky lg:top-0 lg:h-screen bg-cream editorial-dot-bg border-b lg:border-b-0 lg:border-r border-hairline flex flex-col justify-between px-6 sm:px-9 lg:px-10 xl:px-12 py-7 lg:py-8 overflow-hidden">
+    <aside className="relative lg:w-[42%] lg:sticky lg:top-0 lg:h-screen bg-cream editorial-dot-bg border-b lg:border-b-0 lg:border-r border-hairline flex flex-col justify-between px-4 sm:px-9 lg:px-10 xl:px-12 py-6 lg:py-8 overflow-hidden">
       {/* Subtle sunlit Coral ambient corner wash */}
       <div
         aria-hidden="true"
@@ -130,11 +130,11 @@ export default function StickyStage({
             my.set(0);
           }}
           style={{ perspective: 900 }}
-          className="relative flex items-center gap-5"
+          className="relative flex flex-wrap sm:flex-nowrap items-center gap-4 sm:gap-5"
         >
           <motion.div
             style={{ rotateX: rotX, rotateY: rotY, transformStyle: "preserve-3d" }}
-            className="relative h-[168px] w-[168px] sm:h-[210px] sm:w-[210px] xl:h-[235px] xl:w-[235px] shrink-0"
+            className="relative h-[142px] w-[142px] sm:h-[205px] sm:w-[205px] xl:h-[235px] xl:w-[235px] shrink-0"
           >
             {/* Outer subtle Coral ring */}
             <div

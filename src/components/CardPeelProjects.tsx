@@ -76,7 +76,7 @@ export default function CardPeelProjects({ onLockScroll }: CardPeelProjectsProps
   };
 
   return (
-    <section id="work" className="px-6 sm:px-9 lg:px-12 pt-16 pb-16">
+    <section id="work" className="px-4 sm:px-9 lg:px-12 pt-14 lg:pt-16 pb-14 lg:pb-16 overflow-x-clip">
       <div className="mb-10 velocity-skew will-change-transform">
         <ScrambleEyebrow text="01 / SELECTED DECK" />
         <h2 className="font-serif font-semibold text-[clamp(2.2rem,3.8vw,3.35rem)] leading-[1.02] tracking-[-0.03em] text-forest">
@@ -112,7 +112,7 @@ export default function CardPeelProjects({ onLockScroll }: CardPeelProjectsProps
               zIndex: idx + 1,
               transformOrigin: "center top",
             }}
-            className="peel-card velocity-skew border-beam-card group lg:sticky relative rounded-3xl border border-hairline bg-alabaster p-5 sm:p-6 shadow-[0_24px_60px_-24px_rgba(45,73,59,0.28)] hover:border-coral transition-colors cursor-pointer will-change-transform"
+            className="peel-card velocity-skew border-beam-card group lg:sticky relative rounded-3xl border border-hairline bg-alabaster p-4 sm:p-6 shadow-[0_24px_60px_-24px_rgba(45,73,59,0.28)] hover:border-coral transition-colors cursor-pointer will-change-transform"
           >
             <CornerBrackets
               color={idx % 2 === 0 ? "#FF7F50" : "#2D493B"}

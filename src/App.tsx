@@ -11,6 +11,7 @@ import GravityFooter from "./components/GravityFooter";
 import Preloader from "./components/Preloader";
 import AmbientAuras from "./components/AmbientAuras";
 import CustomCursor from "./components/CustomCursor";
+import MobileBottomDock from "./components/MobileBottomDock";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -122,7 +123,7 @@ export default function App() {
         <CustomCursor />
 
         {/* Asymmetric Kinetic Split-Screen: 42% Sticky Left Stage / 58% Lenis Right Stream */}
-        <div className="relative z-10 flex flex-col lg:flex-row">
+        <div className="relative z-10 flex flex-col lg:flex-row overflow-x-clip">
           <StickyStage
             activeSection={activeSection}
             scrollProgress={scrollProgress}
@@ -136,6 +137,11 @@ export default function App() {
             <GravityFooter onNavigate={handleNavigate} />
           </main>
         </div>
+
+        <MobileBottomDock
+          activeSection={activeSection}
+          onNavigate={handleNavigate}
+        />
       </div>
     </MotionConfig>
   );
