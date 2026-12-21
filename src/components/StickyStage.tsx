@@ -70,7 +70,7 @@ export default function StickyStage({
           }}
           className="group inline-flex items-center gap-2.5"
         >
-          <BrandLogo className="h-9 w-9" />
+          <BrandLogo className="h-11 w-11" />
           <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-forest">
             ED. 2027
           </span>
