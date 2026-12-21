@@ -241,14 +241,14 @@ export default function EditorialLedger() {
         ))}
 
         {/* Education + Compact Portrait */}
-        <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-stretch">
+        <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
           <div className="sm:col-span-5 overflow-hidden rounded-2xl border border-hairline bg-alabaster p-2">
             <img
               src={IDENTITY.aboutPhoto}
               alt="Priyanka Pandiyan in Coimbatore"
               loading="lazy"
               decoding="async"
-              className="h-full min-h-[220px] w-full rounded-xl object-cover object-[50%_35%]"
+              className="h-44 sm:h-52 w-full rounded-xl object-cover object-[50%_30%]"
             />
           </div>
           <div className="sm:col-span-7 flex flex-col gap-4">

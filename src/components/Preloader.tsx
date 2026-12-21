@@ -88,17 +88,6 @@ export default function Preloader({ onComplete }: PreloaderProps) {
           }}
         >
           <svg viewBox="0 0 120 120" fill="none" className="h-full w-full">
-            <rect
-              x="6"
-              y="6"
-              width="108"
-              height="108"
-              rx="28"
-              stroke="rgba(243,234,219,0.22)"
-              strokeWidth="1.5"
-              fill="rgba(27,48,38,0.65)"
-            />
-
             {/* Brushed Warm Cream chevron > drawn via stroke-dashoffset */}
             <motion.path
               d="M24 38L44 60L24 82"

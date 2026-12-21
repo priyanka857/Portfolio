@@ -10,9 +10,9 @@ interface MobileBottomDockProps {
 const ITEMS = [
   { id: "work", label: "Work", href: "#work" },
   { id: "lab", label: "Lab", href: "#lab" },
-  { id: "research", label: "Paper", href: "#research" },
-  { id: "journey", label: "Bio", href: "#journey" },
-  { id: "contact", label: "Talk", href: "#contact" },
+  { id: "research", label: "Research", href: "#research" },
+  { id: "journey", label: "Journey", href: "#journey" },
+  { id: "contact", label: "Contact", href: "#contact" },
 ] as const;
 
 export default function MobileBottomDock({
@@ -22,7 +22,7 @@ export default function MobileBottomDock({
   return (
     <nav
       aria-label="Mobile navigation dock"
-      className="lg:hidden fixed bottom-3.5 inset-x-3 z-[120] mx-auto max-w-[460px] flex items-center justify-between gap-1 rounded-2xl border border-forest/20 bg-alabaster/92 backdrop-blur-xl p-1.5 shadow-[0_14px_38px_-12px_rgba(27,46,36,0.38)]"
+      className="lg:hidden fixed bottom-3 inset-x-0 z-[120] mx-auto w-fit max-w-[94vw] flex items-center gap-1 overflow-x-auto isolate rounded-2xl border border-forest/20 bg-alabaster/95 backdrop-blur-xl px-2 py-1.5 shadow-[0_14px_38px_-12px_rgba(27,46,36,0.38)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
     >
       {ITEMS.map((item) => {
         const active = activeSection === item.id;
@@ -34,7 +34,7 @@ export default function MobileBottomDock({
               e.preventDefault();
               onNavigate(item.href);
             }}
-            className={`relative flex-1 text-center rounded-xl py-2 px-1 font-mono text-[10px] font-medium uppercase tracking-[0.04em] whitespace-nowrap transition-colors ${
+            className={`relative shrink-0 rounded-xl px-2.5 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.04em] whitespace-nowrap transition-colors ${
               active ? "text-coralInk font-semibold" : "text-forestMuted"
             }`}
           >
@@ -54,9 +54,9 @@ export default function MobileBottomDock({
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Open Resume PDF"
-        className="inline-flex items-center justify-center gap-0.5 rounded-xl bg-forest px-2.5 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.04em] text-cream whitespace-nowrap shrink-0"
+        className="inline-flex shrink-0 items-center justify-center gap-0.5 rounded-xl bg-forest px-2.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.04em] text-cream whitespace-nowrap hover:bg-coral hover:text-coralInk transition-colors"
       >
-        CV <ArrowUpRight size={11} className="text-coral" aria-hidden="true" />
+        Resume <ArrowUpRight size={11} className="text-coral" aria-hidden="true" />
       </a>
     </nav>
   );

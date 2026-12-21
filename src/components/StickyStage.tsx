@@ -54,7 +54,7 @@ export default function StickyStage({
   };
 
   return (
-    <aside className="relative lg:w-[42%] lg:sticky lg:top-0 lg:h-screen bg-cream editorial-dot-bg border-b lg:border-b-0 lg:border-r border-hairline flex flex-col justify-between px-4 sm:px-9 lg:px-10 xl:px-12 py-6 lg:py-8 overflow-hidden">
+    <aside className="relative lg:w-[44%] xl:w-[40%] lg:sticky lg:top-0 lg:h-screen bg-cream editorial-dot-bg border-b lg:border-b-0 lg:border-r border-hairline flex flex-col justify-between px-4 sm:px-8 lg:px-7 xl:px-10 py-5 overflow-hidden">
       {/* Subtle sunlit Coral ambient corner wash (pure gradient, zero blur repaint) */}
       <div
         aria-hidden="true"
@@ -93,17 +93,17 @@ export default function StickyStage({
       </div>
 
       {/* Center Stage: Fraunces Kinetic Headline + Liquid-Morphing Portrait */}
-      <div className="relative z-10 my-6 lg:my-auto flex flex-col gap-5">
+      <div className="relative z-10 my-5 lg:my-auto flex flex-col gap-4">
         <div>
-          <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-forestMuted mb-2">
+          <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-forestMuted mb-1.5">
             Available for Full-Stack Roles &amp; Freelance
           </p>
-          <h1 className="font-serif font-semibold tracking-[-0.03em] leading-[0.98] text-[clamp(2.6rem,4.6vw,4.35rem)] text-forest">
+          <h1 className="font-serif font-semibold tracking-[-0.03em] leading-[0.98] text-[clamp(2.35rem,4vw,3.95rem)] text-forest">
             {IDENTITY.name}
           </h1>
 
           {/* Smooth Italic Coral Role Switcher */}
-          <div className="mt-2.5 h-10 sm:h-11 overflow-hidden flex items-center">
+          <div className="mt-2 h-9 sm:h-10 overflow-hidden flex items-center">
             <AnimatePresence mode="wait">
               <motion.span
                 key={CYCLING_ROLES[roleIdx]}
@@ -111,14 +111,14 @@ export default function StickyStage({
                 animate={{ y: 0, opacity: 1 }}
                 exit={{ y: -22, opacity: 0 }}
                 transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-                className="font-serif italic font-medium text-[clamp(1.35rem,2.3vw,1.95rem)] text-coralDeep leading-tight"
+                className="font-serif italic font-medium text-[clamp(1.25rem,2.1vw,1.8rem)] text-coralDeep leading-tight"
               >
                 {CYCLING_ROLES[roleIdx]}
               </motion.span>
             </AnimatePresence>
           </div>
 
-          <p className="mt-3 max-w-[44ch] text-[14.5px] leading-[1.65] text-bodyInk/85">
+          <p className="mt-2.5 max-w-[44ch] text-[14px] leading-[1.6] text-bodyInk/85">
             MCA student (2025&ndash;2027), C++ Tutor at Cybernaut Ed Tech, and
             ISBN-published Deep Learning researcher engineering resilient web
             products from Coimbatore.
@@ -137,7 +137,7 @@ export default function StickyStage({
         >
           <motion.div
             style={{ rotateX: rotX, rotateY: rotY, transformStyle: "preserve-3d" }}
-            className="relative h-[142px] w-[142px] sm:h-[205px] sm:w-[205px] xl:h-[235px] xl:w-[235px] shrink-0"
+            className="relative h-28 w-28 xl:h-36 xl:w-36 shrink-0"
           >
             {/* Outer subtle Coral ring */}
             <div
@@ -184,13 +184,13 @@ export default function StickyStage({
         <nav
           aria-label="Quick stage dock"
           onPointerLeave={() => setHoveredDockIdx(null)}
-          className="flex flex-wrap items-center gap-1 rounded-2xl border border-hairline bg-alabaster/95 backdrop-blur-md p-1.5 shadow-[0_14px_34px_-16px_rgba(45,73,59,0.28)]"
+          className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-hairline bg-alabaster/95 backdrop-blur-md p-1.5 shadow-[0_14px_34px_-16px_rgba(45,73,59,0.28)]"
         >
           {DOCK_LINKS.map((item, idx) => {
             const isActive = activeSection === item.id;
             const distance = hoveredDockIdx === null ? 99 : Math.abs(hoveredDockIdx - idx);
-            const scale = distance === 0 ? 1.18 : distance === 1 ? 1.07 : 1;
-            const liftY = distance === 0 ? -4 : distance === 1 ? -2 : 0;
+            const scale = distance === 0 ? 1.14 : distance === 1 ? 1.05 : 1;
+            const liftY = distance === 0 ? -3 : distance === 1 ? -1.5 : 0;
 
             return (
               <motion.a
@@ -203,7 +203,7 @@ export default function StickyStage({
                 }}
                 animate={{ scale, y: liftY }}
                 transition={{ type: "spring", stiffness: 380, damping: 22 }}
-                className={`relative rounded-xl px-3 py-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.06em] whitespace-nowrap ${
+                className={`relative rounded-xl px-2.5 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.04em] whitespace-nowrap shrink-0 ${
                   isActive ? "text-coralInk font-semibold" : "text-forestMuted hover:text-forest"
                 }`}
               >
@@ -222,9 +222,9 @@ export default function StickyStage({
             href={IDENTITY.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-auto inline-flex items-center gap-1 rounded-xl bg-forest px-3 py-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] text-cream hover:bg-coral hover:text-coralInk whitespace-nowrap"
+            className="ml-auto inline-flex items-center gap-1 rounded-xl bg-forest px-2.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.04em] text-cream hover:bg-coral hover:text-coralInk whitespace-nowrap shrink-0"
           >
-            Resume <ArrowUpRight size={12} aria-hidden="true" />
+            Resume <ArrowUpRight size={11} aria-hidden="true" />
           </MagneticCta>
         </nav>
 

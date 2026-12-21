@@ -152,7 +152,7 @@ export default function GravityFooter({ onNavigate }: GravityFooterProps) {
         <span className="text-coral tabular-nums">{istTime || "--:--:--"} IST</span>
       </div>
 
-      <div className="velocity-skew will-change-transform flex flex-wrap items-end justify-between gap-6 mb-7">
+      <div className="velocity-skew will-change-transform flex flex-wrap items-start sm:items-end justify-between gap-6 mb-7">
         <div>
           <ScrambleEyebrow text="05 / CONTACT" className="text-coral" />
           <h2 className="font-serif font-semibold text-[clamp(2.15rem,4vw,3.4rem)] leading-[1] text-cream">
@@ -176,9 +176,9 @@ export default function GravityFooter({ onNavigate }: GravityFooterProps) {
             : "border-cream/25 bg-forestDeep/50 text-cream hover:border-coral"
         }`}
       >
-        <span className="inline-flex items-center gap-2.5 min-w-0 truncate">
+        <span className="inline-flex items-center gap-2.5 min-w-0">
           <Mail size={15} className={copied ? "text-coralInk shrink-0" : "text-coral shrink-0"} aria-hidden="true" />
-          <span className="truncate">{IDENTITY.email}</span>
+          <span className="break-all text-xs sm:text-sm">{IDENTITY.email}</span>
         </span>
         <span className="inline-flex items-center gap-1.5 text-[11px] uppercase shrink-0">
           {copied ? (

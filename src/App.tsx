@@ -172,7 +172,7 @@ export default function App() {
             onNavigate={handleNavigate}
           />
 
-          <main id="main-stream" className="w-full lg:w-[58%] min-w-0 bg-cream">
+          <main id="main-stream" className="w-full lg:w-[56%] xl:w-[60%] min-w-0 bg-cream">
             <CardPeelProjects onLockScroll={handleLockScroll} />
             <InteractiveLab />
             <EditorialLedger />
