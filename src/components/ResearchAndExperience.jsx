@@ -1,6 +1,4 @@
-import React, { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import React, { useRef } from "react";
 import { ArrowUpRight, Award, BookOpen, Briefcase, GraduationCap } from "lucide-react";
 import {
   CREDENTIALS,
@@ -11,58 +9,8 @@ import {
 } from "../data/portfolioData";
 import SpotlightCard from "./SpotlightCard";
 
-gsap.registerPlugin(ScrollTrigger);
-
 export default function ResearchAndExperience() {
   const rootRef = useRef(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduced) return;
-
-      gsap.from(".aurora-stagger-card", {
-        y: 30,
-        opacity: 0,
-        duration: 0.72,
-        stagger: 0.09,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".experience-stagger-grid",
-          start: "top 82%",
-          once: true,
-        },
-      });
-
-      gsap.from(".stack-stagger-card", {
-        y: 26,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.08,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".stack-stagger-grid",
-          start: "top 84%",
-          once: true,
-        },
-      });
-
-      gsap.from(".cred-stagger-card", {
-        y: 24,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.08,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".creds-stagger-grid",
-          start: "top 86%",
-          once: true,
-        },
-      });
-    }, rootRef);
-
-    return () => ctx.revert();
-  }, []);
 
   return (
     <div ref={rootRef} className="relative z-10">

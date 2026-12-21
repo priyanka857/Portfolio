@@ -6,7 +6,7 @@ export const IDENTITY = {
   phone: "+91 8807906395",
   phoneHref: "tel:+918807906395",
   location: "Coimbatore, Tamil Nadu",
-  status: "Available for SDE & Full-Stack Roles • Coimbatore, India",
+  status: "Available for Full-Stack Roles & Freelance Projects • Coimbatore / Remote",
   github: "https://github.com/priyanka857",
   linkedin: "https://linkedin.com/in/priyanka-s-a830a4301",
   resumeUrl: "/assets/Priyanka_CV.pdf",

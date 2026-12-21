@@ -6,11 +6,11 @@ export default defineConfig({
   build: {
     outDir: "dist",
     sourcemap: false,
-    chunkSizeWarningLimit: 900,
+    chunkSizeWarningLimit: 1200,
     rollupOptions: {
       output: {
         manualChunks: {
-          three: ["three"],
+          three: ["three", "@react-three/fiber", "@react-three/drei"],
           motion: ["framer-motion", "gsap", "lenis"],
         },
       },

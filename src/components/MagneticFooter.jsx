@@ -129,12 +129,23 @@ export default function MagneticFooter({ onNavigate }) {
           </MagneticButton>
         </div>
 
+        {/* Direct Coordinates */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Direct Coordinates */}
           <div className="lg:col-span-5 space-y-6">
+            <div className="flex flex-wrap gap-2">
+              <span className="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-cyan-200">
+                Full-Time SDE / Full-Stack Roles
+              </span>
+              <span className="rounded-full border border-indigo-400/30 bg-indigo-500/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-indigo-200">
+                Freelance Web Development
+              </span>
+            </div>
+
             <p className="text-[15.5px] leading-relaxed text-muted max-w-md">
-              Available for SDE &amp; Full-Stack roles, freelance web builds,
-              and deep-learning collaborations from Coimbatore or remote.
+              Available for <strong className="text-[#F4F5FA] font-medium">Full-Time SDE / Full-Stack Roles</strong>{" "}
+              and <strong className="text-[#F4F5FA] font-medium">Freelance Web Development</strong>{" "}
+              (MERN web apps, responsive business sites, dashboards, and REST APIs)
+              from Coimbatore or remote.
             </p>
 
             <SpotlightCard

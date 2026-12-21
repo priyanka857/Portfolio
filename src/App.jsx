@@ -3,6 +3,7 @@ import { MotionConfig } from "framer-motion";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Preloader from "./components/Preloader";
 import AuroraBackdrop from "./components/AuroraBackdrop";
 import CustomCursor from "./components/CustomCursor";
 import Navbar from "./components/Navbar";
@@ -14,6 +15,7 @@ import MagneticFooter from "./components/MagneticFooter";
 gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
+  const [ready, setReady] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const lenisRef = useRef(null);
   const velocityRef = useRef(0);
@@ -53,11 +55,20 @@ export default function App() {
   const handleNavigate = useCallback((href) => {
     const target = document.querySelector(href);
     if (!target) return;
+    // Target GSAP pin-spacer when jumping to the pinned #work gallery so it lands at 01 / 04
+    const scrollTarget = target.parentElement?.classList?.contains("pin-spacer")
+      ? target.parentElement
+      : target;
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { offset: 0 });
+      lenisRef.current.scrollTo(scrollTarget, { offset: 0 });
     } else {
-      target.scrollIntoView({ behavior: "smooth" });
+      scrollTarget.scrollIntoView({ behavior: "smooth" });
     }
+  }, []);
+
+  const handlePreloaderComplete = useCallback(() => {
+    setReady(true);
+    window.setTimeout(() => ScrollTrigger.refresh(), 220);
   }, []);
 
   return (
@@ -65,17 +76,22 @@ export default function App() {
       <div className="relative min-h-screen bg-obsidian text-[#F4F5FA]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[260] focus:rounded-full focus:bg-cyan-400 focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-[#050508]"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[320] focus:rounded-full focus:bg-cyan-400 focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-[#050508]"
         >
           Skip to main content
         </a>
 
+        <Preloader onComplete={handlePreloaderComplete} />
         <AuroraBackdrop />
         <CustomCursor />
         <Navbar onNavigate={handleNavigate} scrollProgress={scrollProgress} />
 
         <main id="main-content" className="relative z-10">
-          <ShaderHero velocityRef={velocityRef} onNavigate={handleNavigate} />
+          <ShaderHero
+            ready={ready}
+            velocityRef={velocityRef}
+            onNavigate={handleNavigate}
+          />
           <ProjectsShowcase lenisRef={lenisRef} />
           <ResearchAndExperience />
         </main>
