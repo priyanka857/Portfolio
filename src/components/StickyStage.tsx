@@ -7,7 +7,7 @@ import MagneticCta from "./MagneticCta";
 
 interface StickyStageProps {
   activeSection: string;
-  scrollProgress: number;
+  progressBarRef: React.RefObject<HTMLDivElement | null>;
   onNavigate: (href: string) => void;
 }
 
@@ -28,7 +28,7 @@ const DOCK_LINKS = [
 
 export default function StickyStage({
   activeSection,
-  scrollProgress,
+  progressBarRef,
   onNavigate,
 }: StickyStageProps) {
   const [roleIdx, setRoleIdx] = useState(0);
@@ -55,11 +55,14 @@ export default function StickyStage({
 
   return (
     <aside className="relative lg:w-[42%] lg:sticky lg:top-0 lg:h-screen bg-cream editorial-dot-bg border-b lg:border-b-0 lg:border-r border-hairline flex flex-col justify-between px-4 sm:px-9 lg:px-10 xl:px-12 py-6 lg:py-8 overflow-hidden">
-      {/* Subtle sunlit Coral ambient corner wash */}
+      {/* Subtle sunlit Coral ambient corner wash (pure gradient, zero blur repaint) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full blur-3xl opacity-35"
-        style={{ background: "radial-gradient(circle, #FF7F50 0%, transparent 70%)" }}
+        className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(255, 127, 80, 0.22) 0%, rgba(255, 127, 80, 0.05) 45%, rgba(255, 127, 80, 0) 70%)",
+        }}
       />
 
       {/* Top Brand Logo + Live Coral Status Pill */}
@@ -90,7 +93,7 @@ export default function StickyStage({
       </div>
 
       {/* Center Stage: Fraunces Kinetic Headline + Liquid-Morphing Portrait */}
-      <div className="relative z-10 my-8 lg:my-auto flex flex-col gap-6">
+      <div className="relative z-10 my-6 lg:my-auto flex flex-col gap-5">
         <div>
           <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-forestMuted mb-2">
             Available for Full-Stack Roles &amp; Freelance
@@ -230,8 +233,9 @@ export default function StickyStage({
           className="h-[2px] w-full overflow-hidden rounded-full bg-forest/10"
         >
           <div
+            ref={progressBarRef}
             className="h-full w-full origin-left bg-coral will-change-transform"
-            style={{ transform: `scaleX(${Math.max(scrollProgress, 0.03)})` }}
+            style={{ transform: "scaleX(0.03)" }}
           />
         </div>
       </div>

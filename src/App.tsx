@@ -18,42 +18,58 @@ gsap.registerPlugin(ScrollTrigger);
 const SECTION_IDS = ["work", "lab", "research", "journey", "contact"] as const;
 
 export default function App() {
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [activeSection, setActiveSection] = useState("work");
   const lenisRef = useRef<Lenis | null>(null);
+  const progressBarRef = useRef<HTMLDivElement | null>(null);
+  const activeSectionRef = useRef("work");
+  const clickLockUntilRef = useRef(0);
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const lenis = new Lenis({
-      duration: reduced ? 0.01 : 1.08,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: reduced ? 1 : 0.11,
       smoothWheel: !reduced,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.4,
     });
     lenisRef.current = lenis;
 
-    const updateNav = (scrollY: number) => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(max > 0 ? Math.min(Math.max(scrollY / max, 0), 1) : 0);
-
-      for (const id of SECTION_IDS) {
-        const el = document.getElementById(id);
-        if (!el) continue;
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= 240 && rect.bottom >= 160) {
-          setActiveSection(id);
-          break;
-        }
+    const setSection = (next: string) => {
+      if (activeSectionRef.current !== next) {
+        activeSectionRef.current = next;
+        setActiveSection(next);
       }
     };
 
-    lenis.on("scroll", (e: { scroll: number; velocity?: number }) => {
-      updateNav(e.scroll);
-      ScrollTrigger.update();
-      velocityTarget = Math.max(-3.2, Math.min(3.2, (e.velocity || 0) * 0.08));
-    });
+    const updateNav = (scrollY: number) => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(Math.max(scrollY / max, 0), 1) : 0;
 
-    // Lenis scroll velocity -> GSAP quickSetter skewY with smooth spring decay
+      if (progressBarRef.current) {
+        progressBarRef.current.style.transform = `scaleX(${Math.max(ratio, 0.03)})`;
+      }
+
+      if (performance.now() < clickLockUntilRef.current) return;
+
+      if (max > 0 && scrollY >= max - 56) {
+        setSection("contact");
+        return;
+      }
+
+      const threshold = Math.min(220, window.innerHeight * 0.35);
+      let current: string = SECTION_IDS[0];
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= threshold) {
+          current = id;
+        }
+      }
+      setSection(current);
+    };
+
+    // Subtle Lenis scroll velocity -> GSAP quickSetter skewY (only updates while moving)
     let velocityTarget = 0;
     let currentSkew = 0;
     const skewTargets = reduced
@@ -61,21 +77,36 @@ export default function App() {
       : Array.from(document.querySelectorAll<HTMLElement>(".velocity-skew"));
     const setters = skewTargets.map((el) => gsap.quickSetter(el, "skewY", "deg"));
 
+    lenis.on("scroll", (e: { scroll: number; velocity?: number }) => {
+      updateNav(e.scroll);
+      ScrollTrigger.update();
+      if (!reduced) {
+        velocityTarget = Math.max(-2.4, Math.min(2.4, (e.velocity || 0) * 0.06));
+      }
+    });
+
     const onTick = (time: number) => {
       lenis.raf(time * 1000);
       if (!reduced && setters.length > 0) {
-        currentSkew += (velocityTarget - currentSkew) * 0.14;
-        velocityTarget *= 0.86;
-        const val = Math.abs(currentSkew) < 0.01 ? 0 : currentSkew;
-        setters.forEach((set) => set(val));
+        if (Math.abs(velocityTarget) > 0.01 || Math.abs(currentSkew) > 0.01) {
+          currentSkew += (velocityTarget - currentSkew) * 0.16;
+          velocityTarget *= 0.84;
+          const val = Math.abs(currentSkew) < 0.01 ? 0 : currentSkew;
+          for (let i = 0; i < setters.length; i++) {
+            setters[i](val);
+          }
+        }
       }
     };
     gsap.ticker.add(onTick);
     gsap.ticker.lagSmoothing(0);
 
+    const onLoad = () => ScrollTrigger.refresh();
+    window.addEventListener("load", onLoad);
     updateNav(window.scrollY);
 
     return () => {
+      window.removeEventListener("load", onLoad);
       gsap.ticker.remove(onTick);
       lenis.destroy();
       lenisRef.current = null;
@@ -84,19 +115,30 @@ export default function App() {
 
   const handleNavigate = useCallback((href: string) => {
     if (href === "#top") {
+      activeSectionRef.current = "work";
+      setActiveSection("work");
+      clickLockUntilRef.current = performance.now() + 700;
       if (lenisRef.current) {
-        lenisRef.current.scrollTo(0);
+        lenisRef.current.scrollTo(0, { duration: 0.75 });
       } else {
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
       return;
     }
-    const target = document.querySelector<HTMLElement>(href);
+
+    const id = href.replace(/^#/, "");
+    const target = document.getElementById(id);
     if (!target) return;
+
+    activeSectionRef.current = id;
+    setActiveSection(id);
+    clickLockUntilRef.current = performance.now() + 800;
+
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { offset: -20 });
+      lenisRef.current.scrollTo(target, { offset: -24, duration: 0.75 });
     } else {
-      target.scrollIntoView({ behavior: "smooth" });
+      const top = target.getBoundingClientRect().top + window.scrollY - 24;
+      window.scrollTo({ top, behavior: "smooth" });
     }
   }, []);
 
@@ -126,7 +168,7 @@ export default function App() {
         <div className="relative z-10 flex flex-col lg:flex-row overflow-x-clip">
           <StickyStage
             activeSection={activeSection}
-            scrollProgress={scrollProgress}
+            progressBarRef={progressBarRef}
             onNavigate={handleNavigate}
           />
 

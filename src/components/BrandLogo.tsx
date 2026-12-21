@@ -6,19 +6,52 @@ interface BrandLogoProps {
 
 export const BrandLogo: React.FC<BrandLogoProps> = ({ className = "h-11 w-11" }) => (
   <span
-    className={`brand-emblem relative inline-flex items-center justify-center rounded-2xl overflow-hidden border border-forest/30 bg-[#1B3328] ring-1 ring-coral/25 shrink-0 transition-transform duration-300 group-hover:scale-105 group-hover:ring-coral/60 ${className}`}
+    aria-label=">_P Priyanka Pandiyan developer logo"
+    role="img"
+    className={`brand-emblem relative inline-flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105 ${className}`}
   >
-    <img
-      src="/assets/brand-logo.png"
-      alt=">_P Priyanka Pandiyan developer logo"
-      width={512}
-      height={512}
-      className="h-full w-full object-cover"
-    />
-    {/* Subtle luminous Coral pulse indicator corner */}
-    <span
+    <svg
+      viewBox="0 0 120 120"
+      fill="none"
+      className="h-full w-full"
       aria-hidden="true"
-      className="brand-cursor-blink pointer-events-none absolute bottom-1 right-1 h-1.5 w-1.5 rounded-full bg-coral shadow-[0_0_6px_#FF7F50]"
-    />
+    >
+      {/* Deep Forest Green rounded badge matching Preloader.tsx */}
+      <rect
+        x="4"
+        y="4"
+        width="112"
+        height="112"
+        rx="28"
+        fill="#2D493B"
+        stroke="rgba(243,234,219,0.22)"
+        strokeWidth="2.5"
+      />
+      {/* Warm Cream terminal chevron > */}
+      <path
+        d="M24 38L44 60L24 82"
+        stroke="#F3EADB"
+        strokeWidth="9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Glowing Coral underscore _ */}
+      <path
+        d="M46 82H64"
+        stroke="#FF7F50"
+        strokeWidth="8.5"
+        strokeLinecap="round"
+        className="coral-glow-shape brand-cursor-blink"
+      />
+      {/* Glowing Coral geometric P */}
+      <path
+        d="M72 82V38H88C96 38 101 43 101 51C101 59 96 64 88 64H72"
+        stroke="#FF7F50"
+        strokeWidth="9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="coral-glow-shape"
+      />
+    </svg>
   </span>
 );

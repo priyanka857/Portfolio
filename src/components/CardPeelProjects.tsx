@@ -8,9 +8,81 @@ import type { Project } from "../types/portfolio";
 import { CornerBrackets } from "./GeometricMarks";
 import ScrambleEyebrow from "./ScrambleEyebrow";
 import MagneticCta from "./MagneticCta";
-import LiquidRipplePlane from "./LiquidRipplePlane";
 
 gsap.registerPlugin(ScrollTrigger);
+
+interface TiltPreviewProps {
+  src: string;
+  alt: string;
+  className?: string;
+}
+
+/** GPU-composited 3D pointer-tilt preview with Coral specular glare sweep (zero WebGL overhead). */
+function TiltPreview({ src, alt, className = "" }: TiltPreviewProps) {
+  const frameRef = useRef<HTMLDivElement | null>(null);
+  const glareRef = useRef<HTMLDivElement | null>(null);
+  const rafRef = useRef(0);
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
+
+  const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "touch") return;
+    const el = frameRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    const rx = (0.5 - py) * 7;
+    const ry = (px - 0.5) * 7;
+
+    if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
+    rafRef.current = window.requestAnimationFrame(() => {
+      el.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale3d(1.015, 1.015, 1)`;
+      if (glareRef.current) {
+        glareRef.current.style.opacity = "1";
+        glareRef.current.style.background = `radial-gradient(circle at ${(px * 100).toFixed(1)}% ${(py * 100).toFixed(1)}%, rgba(255, 127, 80, 0.28) 0%, rgba(255, 224, 198, 0.14) 30%, rgba(255, 127, 80, 0) 65%)`;
+      }
+    });
+  };
+
+  const handleLeave = () => {
+    const el = frameRef.current;
+    if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
+    if (el) {
+      el.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)";
+    }
+    if (glareRef.current) {
+      glareRef.current.style.opacity = "0";
+    }
+  };
+
+  return (
+    <div
+      ref={frameRef}
+      onPointerMove={handleMove}
+      onPointerLeave={handleLeave}
+      className={`specular-img-wrap relative overflow-hidden bg-cream will-change-transform transition-transform duration-300 ease-out ${className}`}
+      style={{ transform: "perspective(1000px) rotateX(0deg) rotateY(0deg)" }}
+    >
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+      />
+      <div
+        ref={glareRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300"
+      />
+    </div>
+  );
+}
 
 interface CardPeelProjectsProps {
   onLockScroll: (locked: boolean) => void;
@@ -33,15 +105,14 @@ export default function CardPeelProjects({ onLockScroll }: CardPeelProjectsProps
           if (!next) return;
 
           gsap.to(card, {
-            scale: 0.92 + i * 0.015,
-            rotateX: 4,
-            filter: "brightness(0.92)",
+            scale: 0.94 + i * 0.012,
+            rotateX: 2.5,
             ease: "none",
             scrollTrigger: {
               trigger: next,
-              start: "top 82%",
-              end: "top 24%",
-              scrub: 0.6,
+              start: "top 80%",
+              end: "top 26%",
+              scrub: true,
             },
           });
         });
@@ -76,13 +147,13 @@ export default function CardPeelProjects({ onLockScroll }: CardPeelProjectsProps
   };
 
   return (
-    <section id="work" className="px-4 sm:px-9 lg:px-12 pt-14 lg:pt-16 pb-14 lg:pb-16 overflow-x-clip">
-      <div className="mb-10 velocity-skew will-change-transform">
+    <section id="work" className="px-4 sm:px-9 lg:px-12 py-10 lg:py-12 overflow-x-clip">
+      <div className="mb-7 velocity-skew will-change-transform">
         <ScrambleEyebrow text="01 / SELECTED DECK" />
         <h2 className="font-serif font-semibold text-[clamp(2.2rem,3.8vw,3.35rem)] leading-[1.02] tracking-[-0.03em] text-forest">
           Physical <em className="italic font-normal text-coralDeep">Card-Peel</em> Works
         </h2>
-        <p className="mt-2.5 max-w-[52ch] text-[14.5px] leading-relaxed text-forestMuted">
+        <p className="mt-2 max-w-[52ch] text-[14.5px] leading-relaxed text-forestMuted">
           Scroll to peel through the 04 core builds. Click any card to inspect
           its architecture in the spring Case Study drawer.
         </p>
@@ -91,7 +162,7 @@ export default function CardPeelProjects({ onLockScroll }: CardPeelProjectsProps
       {/* 3D Physical Stacking Deck */}
       <div
         ref={deckRef}
-        className="relative flex flex-col gap-7 lg:gap-10 pb-8"
+        className="relative flex flex-col gap-6 lg:gap-7 pb-2"
         style={{ perspective: "1400px" }}
       >
         {CORE_PROJECTS.map((project, idx) => (
@@ -132,8 +203,8 @@ export default function CardPeelProjects({ onLockScroll }: CardPeelProjectsProps
               </span>
             </div>
 
-            {/* Custom GLSL Liquid-Ripple WebGL Plane (desktop) + crisp img fallback */}
-            <LiquidRipplePlane
+            {/* GPU-composited 3D Pointer-Tilt Preview with Coral Specular Glare */}
+            <TiltPreview
               src={project.image}
               alt={`${project.title} preview`}
               className="rounded-2xl border border-hairline aspect-[16/9]"

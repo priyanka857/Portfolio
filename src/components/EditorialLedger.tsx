@@ -108,11 +108,11 @@ export default function EditorialLedger() {
   const selectedPillInfo = RESEARCH_PILLS.find((p) => p.id === activePill);
 
   return (
-    <div className="px-4 sm:px-9 lg:px-12 pb-16 overflow-x-hidden">
-      <GeometricDivider className="mb-12" />
+    <div className="px-4 sm:px-9 lg:px-12 pb-12 overflow-x-hidden">
+      <GeometricDivider className="mb-8" />
 
       {/* Deep Forest Green & Coral Research Spotlight with Expandable Metric Pills */}
-      <section id="research" className="mb-16">
+      <section id="research" className="mb-10">
         <ScrambleEyebrow text="03 / RESEARCH SPOTLIGHT" />
 
         <article className="border-beam-card relative rounded-3xl bg-forest text-cream p-6 sm:p-9 shadow-[0_24px_60px_-28px_rgba(27,46,36,0.52)]">
@@ -199,10 +199,10 @@ export default function EditorialLedger() {
         </article>
       </section>
 
-      <GeometricDivider className="mb-12" />
+      <GeometricDivider className="mb-8" />
 
       {/* Experience, Education & Filterable Tech Stack */}
-      <section id="journey" className="space-y-10">
+      <section id="journey" className="space-y-7">
         <div className="velocity-skew will-change-transform">
           <ScrambleEyebrow text="04 / EXPERIENCE & EDUCATION" />
           <h2 className="font-serif font-semibold text-[clamp(1.95rem,3.4vw,3rem)] leading-[1.04] tracking-[-0.03em] text-forest">

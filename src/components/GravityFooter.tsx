@@ -139,10 +139,10 @@ export default function GravityFooter({ onNavigate }: GravityFooterProps) {
   return (
     <footer
       id="contact"
-      className="bg-forest text-cream px-4 sm:px-9 lg:px-12 pt-16 pb-28 lg:pb-10 rounded-t-[28px] lg:rounded-tl-[36px] lg:rounded-tr-none overflow-x-hidden"
+      className="bg-forest text-cream px-4 sm:px-9 lg:px-12 pt-12 pb-24 lg:pb-10 rounded-t-[28px] lg:rounded-tl-[36px] lg:rounded-tr-none overflow-x-hidden"
     >
       {/* Live IST Clock Status Strip */}
-      <div className="mb-8 inline-flex flex-wrap items-center gap-2.5 rounded-full border border-cream/20 bg-forestDeep/60 px-3.5 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-cream">
+      <div className="mb-6 inline-flex flex-wrap items-center gap-2.5 rounded-full border border-cream/20 bg-forestDeep/60 px-3.5 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-cream">
         <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
           <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
@@ -152,7 +152,7 @@ export default function GravityFooter({ onNavigate }: GravityFooterProps) {
         <span className="text-coral tabular-nums">{istTime || "--:--:--"} IST</span>
       </div>
 
-      <div className="velocity-skew will-change-transform flex flex-wrap items-end justify-between gap-6 mb-10">
+      <div className="velocity-skew will-change-transform flex flex-wrap items-end justify-between gap-6 mb-7">
         <div>
           <ScrambleEyebrow text="05 / CONTACT" className="text-coral" />
           <h2 className="font-serif font-semibold text-[clamp(2.15rem,4vw,3.4rem)] leading-[1] text-cream">
@@ -392,7 +392,7 @@ export default function GravityFooter({ onNavigate }: GravityFooterProps) {
         </AnimatePresence>
       </div>
 
-      <div className="mt-10 pt-5 border-t border-cream/15 flex flex-wrap items-center justify-between gap-3 font-mono text-[10.5px] text-cream/70">
+      <div className="mt-8 pt-5 border-t border-cream/15 flex flex-wrap items-center justify-between gap-3 font-mono text-[10.5px] text-cream/70">
         <span>&copy; {new Date().getFullYear()} {IDENTITY.name}</span>
         <button
           type="button"

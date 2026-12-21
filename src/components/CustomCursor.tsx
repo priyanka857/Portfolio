@@ -20,23 +20,46 @@ export default function CustomCursor() {
     setEnabled(true);
     document.body.classList.add("has-coral-cursor");
 
+    let lastLabel = "";
+    let lastHovered = false;
+    let lastVisible = false;
+
     const onMove = (e: PointerEvent) => {
       rawX.set(e.clientX);
       rawY.set(e.clientY);
-      setVisible(true);
+      if (!lastVisible) {
+        lastVisible = true;
+        setVisible(true);
+      }
 
       const target = (e.target as HTMLElement | null)?.closest?.("[data-cursor]");
       if (target) {
-        setLabel(target.getAttribute("data-cursor") || "");
-        setHovered(true);
+        const nextLabel = target.getAttribute("data-cursor") || "";
+        if (nextLabel !== lastLabel) {
+          lastLabel = nextLabel;
+          setLabel(nextLabel);
+        }
+        if (!lastHovered) {
+          lastHovered = true;
+          setHovered(true);
+        }
       } else {
-        const interactive = (e.target as HTMLElement | null)?.closest?.("a, button");
-        setLabel("");
-        setHovered(Boolean(interactive));
+        const interactive = Boolean((e.target as HTMLElement | null)?.closest?.("a, button"));
+        if (lastLabel !== "") {
+          lastLabel = "";
+          setLabel("");
+        }
+        if (interactive !== lastHovered) {
+          lastHovered = interactive;
+          setHovered(interactive);
+        }
       }
     };
 
-    const hide = () => setVisible(false);
+    const hide = () => {
+      lastVisible = false;
+      setVisible(false);
+    };
 
     window.addEventListener("pointermove", onMove, { passive: true });
     document.addEventListener("pointerleave", hide);

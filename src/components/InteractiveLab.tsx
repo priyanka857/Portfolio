@@ -124,10 +124,10 @@ export default function InteractiveLab() {
   const active = SNIPPETS[tab];
 
   return (
-    <section id="lab" className="px-4 sm:px-9 lg:px-12 py-12 overflow-x-hidden">
-      <GeometricDivider className="mb-12" />
+    <section id="lab" className="px-4 sm:px-9 lg:px-12 py-10 lg:py-12 overflow-x-hidden">
+      <GeometricDivider className="mb-8" />
 
-      <div className="mb-8 velocity-skew will-change-transform">
+      <div className="mb-6 velocity-skew will-change-transform">
         <ScrambleEyebrow text="02 / INTERACTIVE PLAYGROUND" />
         <h2 className="font-serif font-semibold text-[clamp(1.95rem,3.4vw,3rem)] leading-[1.04] tracking-[-0.03em] text-forest">
           Live <em className="italic font-normal text-coralDeep">MERN &amp; C++</em> Sandbox
@@ -226,7 +226,7 @@ export default function InteractiveLab() {
       </div>
 
       {/* 06 Mini Experiments — Crisp Category Icons & Animated Coral Arrow Slide-In */}
-      <div className="mt-12 opacity-100">
+      <div className="mt-9 opacity-100">
         <div className="flex flex-wrap items-end justify-between gap-2 mb-5">
           <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-forest">
             06 Mini Experiments
