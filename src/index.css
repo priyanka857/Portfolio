@@ -126,6 +126,20 @@ body {
   animation: brandPulse 1.6s ease-in-out infinite;
 }
 
+/* Hide native cursor on fine pointers when Coral magnetic cursor is active */
+@media (pointer: fine) {
+  body.has-coral-cursor,
+  body.has-coral-cursor a,
+  body.has-coral-cursor button {
+    cursor: none;
+  }
+
+  body.has-coral-cursor input,
+  body.has-coral-cursor textarea {
+    cursor: text;
+  }
+}
+
 /* Accessible Coral focus outline */
 :focus-visible {
   outline: 2px solid var(--coral);

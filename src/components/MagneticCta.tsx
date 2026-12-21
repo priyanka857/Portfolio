@@ -8,6 +8,7 @@ interface MagneticCtaProps {
   rel?: string;
   className?: string;
   strength?: number;
+  "data-cursor"?: string;
   onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
 }
 
@@ -18,6 +19,7 @@ export default function MagneticCta({
   rel,
   className = "",
   strength = 0.24,
+  "data-cursor": dataCursor,
   onClick,
 }: MagneticCtaProps) {
   const ref = useRef<HTMLAnchorElement | null>(null);
@@ -40,6 +42,7 @@ export default function MagneticCta({
       target={target}
       rel={rel}
       onClick={onClick}
+      data-cursor={dataCursor}
       onPointerMove={onMove}
       onPointerLeave={() => {
         x.set(0);

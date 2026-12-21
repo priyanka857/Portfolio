@@ -32,6 +32,7 @@ export default function StickyStage({
   onNavigate,
 }: StickyStageProps) {
   const [roleIdx, setRoleIdx] = useState(0);
+  const [hoveredDockIdx, setHoveredDockIdx] = useState<number | null>(null);
 
   useEffect(() => {
     const id = window.setInterval(() => {
@@ -175,37 +176,50 @@ export default function StickyStage({
         </div>
       </div>
 
-      {/* Quick Floating Dock Pills + Stream Progress Hairline */}
+      {/* Apple-Style Spring Magnifying Dock + Stream Progress Hairline */}
       <div className="relative z-10 space-y-3">
         <nav
           aria-label="Quick stage dock"
-          className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-hairline bg-alabaster/95 backdrop-blur-md p-1.5 shadow-[0_12px_32px_-16px_rgba(45,73,59,0.28)]"
+          onPointerLeave={() => setHoveredDockIdx(null)}
+          className="flex flex-wrap items-center gap-1 rounded-2xl border border-hairline bg-alabaster/95 backdrop-blur-md p-1.5 shadow-[0_14px_34px_-16px_rgba(45,73,59,0.28)]"
         >
-          {DOCK_LINKS.map((item) => {
+          {DOCK_LINKS.map((item, idx) => {
             const isActive = activeSection === item.id;
+            const distance = hoveredDockIdx === null ? 99 : Math.abs(hoveredDockIdx - idx);
+            const scale = distance === 0 ? 1.18 : distance === 1 ? 1.07 : 1;
+            const liftY = distance === 0 ? -4 : distance === 1 ? -2 : 0;
+
             return (
-              <a
+              <motion.a
                 key={item.id}
                 href={item.href}
+                onPointerEnter={() => setHoveredDockIdx(idx)}
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate(item.href);
                 }}
-                className={`rounded-xl px-3 py-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.06em] transition-colors whitespace-nowrap ${
-                  isActive
-                    ? "bg-forest text-cream"
-                    : "text-forestMuted hover:text-forest hover:bg-cream"
+                animate={{ scale, y: liftY }}
+                transition={{ type: "spring", stiffness: 380, damping: 22 }}
+                className={`relative rounded-xl px-3 py-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.06em] whitespace-nowrap ${
+                  isActive ? "text-coralInk font-semibold" : "text-forestMuted hover:text-forest"
                 }`}
               >
+                {isActive && (
+                  <motion.span
+                    layoutId="apple-dock-pill"
+                    transition={{ type: "spring", stiffness: 380, damping: 28 }}
+                    className="absolute inset-0 rounded-xl bg-coral shadow-[0_0_18px_rgba(255,127,80,0.48)] -z-10"
+                  />
+                )}
                 {item.label}
-              </a>
+              </motion.a>
             );
           })}
           <MagneticCta
             href={IDENTITY.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-auto inline-flex items-center gap-1 rounded-xl bg-coral px-3 py-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] text-coralInk hover:bg-forest hover:text-cream whitespace-nowrap"
+            className="ml-auto inline-flex items-center gap-1 rounded-xl bg-forest px-3 py-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] text-cream hover:bg-coral hover:text-coralInk whitespace-nowrap"
           >
             Resume <ArrowUpRight size={12} aria-hidden="true" />
           </MagneticCta>

@@ -8,6 +8,7 @@ import type { Project } from "../types/portfolio";
 import { CornerBrackets } from "./GeometricMarks";
 import ScrambleEyebrow from "./ScrambleEyebrow";
 import MagneticCta from "./MagneticCta";
+import LiquidRipplePlane from "./LiquidRipplePlane";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -76,7 +77,7 @@ export default function CardPeelProjects({ onLockScroll }: CardPeelProjectsProps
 
   return (
     <section id="work" className="px-6 sm:px-9 lg:px-12 pt-16 pb-16">
-      <div className="mb-10">
+      <div className="mb-10 velocity-skew will-change-transform">
         <ScrambleEyebrow text="01 / SELECTED DECK" />
         <h2 className="font-serif font-semibold text-[clamp(2.2rem,3.8vw,3.35rem)] leading-[1.02] tracking-[-0.03em] text-forest">
           Physical <em className="italic font-normal text-coralDeep">Card-Peel</em> Works
@@ -105,12 +106,13 @@ export default function CardPeelProjects({ onLockScroll }: CardPeelProjectsProps
               }
             }}
             aria-label={`Open case study drawer for ${project.title}`}
+            data-cursor="CASE ↗"
             style={{
               top: `${28 + idx * 18}px`,
               zIndex: idx + 1,
               transformOrigin: "center top",
             }}
-            className="peel-card border-beam-card group lg:sticky relative rounded-3xl border border-hairline bg-alabaster p-5 sm:p-6 shadow-[0_24px_60px_-24px_rgba(45,73,59,0.28)] hover:border-coral transition-colors cursor-pointer will-change-transform"
+            className="peel-card velocity-skew border-beam-card group lg:sticky relative rounded-3xl border border-hairline bg-alabaster p-5 sm:p-6 shadow-[0_24px_60px_-24px_rgba(45,73,59,0.28)] hover:border-coral transition-colors cursor-pointer will-change-transform"
           >
             <CornerBrackets
               color={idx % 2 === 0 ? "#FF7F50" : "#2D493B"}
@@ -130,16 +132,12 @@ export default function CardPeelProjects({ onLockScroll }: CardPeelProjectsProps
               </span>
             </div>
 
-            {/* Artwork with inner specular light-reflection sweep */}
-            <div className="specular-img-wrap overflow-hidden rounded-2xl border border-hairline bg-cream aspect-[16/9]">
-              <img
-                src={project.image}
-                alt={`${project.title} preview`}
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-              />
-            </div>
+            {/* Custom GLSL Liquid-Ripple WebGL Plane (desktop) + crisp img fallback */}
+            <LiquidRipplePlane
+              src={project.image}
+              alt={`${project.title} preview`}
+              className="rounded-2xl border border-hairline aspect-[16/9]"
+            />
 
             {/* Details */}
             <div className="mt-5">
@@ -171,6 +169,7 @@ export default function CardPeelProjects({ onLockScroll }: CardPeelProjectsProps
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    data-cursor="DEMO ↗"
                     className="inline-flex items-center gap-1.5 rounded-full bg-coral px-4 py-2 font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-coralInk hover:bg-forest hover:text-cream"
                   >
                     Live Demo <ArrowUpRight size={13} aria-hidden="true" />

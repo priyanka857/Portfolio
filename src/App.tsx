@@ -10,6 +10,7 @@ import EditorialLedger from "./components/EditorialLedger";
 import GravityFooter from "./components/GravityFooter";
 import Preloader from "./components/Preloader";
 import AmbientAuras from "./components/AmbientAuras";
+import CustomCursor from "./components/CustomCursor";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -45,12 +46,29 @@ export default function App() {
       }
     };
 
-    lenis.on("scroll", (e: { scroll: number }) => {
+    lenis.on("scroll", (e: { scroll: number; velocity?: number }) => {
       updateNav(e.scroll);
       ScrollTrigger.update();
+      velocityTarget = Math.max(-3.2, Math.min(3.2, (e.velocity || 0) * 0.08));
     });
 
-    const onTick = (time: number) => lenis.raf(time * 1000);
+    // Lenis scroll velocity -> GSAP quickSetter skewY with smooth spring decay
+    let velocityTarget = 0;
+    let currentSkew = 0;
+    const skewTargets = reduced
+      ? []
+      : Array.from(document.querySelectorAll<HTMLElement>(".velocity-skew"));
+    const setters = skewTargets.map((el) => gsap.quickSetter(el, "skewY", "deg"));
+
+    const onTick = (time: number) => {
+      lenis.raf(time * 1000);
+      if (!reduced && setters.length > 0) {
+        currentSkew += (velocityTarget - currentSkew) * 0.14;
+        velocityTarget *= 0.86;
+        const val = Math.abs(currentSkew) < 0.01 ? 0 : currentSkew;
+        setters.forEach((set) => set(val));
+      }
+    };
     gsap.ticker.add(onTick);
     gsap.ticker.lagSmoothing(0);
 
@@ -101,6 +119,7 @@ export default function App() {
 
         <Preloader />
         <AmbientAuras />
+        <CustomCursor />
 
         {/* Asymmetric Kinetic Split-Screen: 42% Sticky Left Stage / 58% Lenis Right Stream */}
         <div className="relative z-10 flex flex-col lg:flex-row">

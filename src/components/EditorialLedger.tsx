@@ -83,7 +83,7 @@ export default function EditorialLedger() {
 
       {/* Kinetic Journey Timeline */}
       <section id="journey" className="space-y-10">
-        <div>
+        <div className="velocity-skew will-change-transform">
           <ScrambleEyebrow text="04 / EXPERIENCE & EDUCATION" />
           <h2 className="font-serif font-semibold text-[clamp(2rem,3.4vw,3rem)] leading-[1.04] tracking-[-0.03em] text-forest">
             Journey &amp; <em className="italic font-normal text-coralDeep">Stack</em>

@@ -105,7 +105,7 @@ export default function GravityFooter({ onNavigate }: GravityFooterProps) {
       id="contact"
       className="bg-forest text-cream px-6 sm:px-9 lg:px-12 pt-16 pb-10 rounded-t-[28px] lg:rounded-tl-[36px] lg:rounded-tr-none"
     >
-      <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
+      <div className="velocity-skew will-change-transform flex flex-wrap items-end justify-between gap-6 mb-10">
         <div>
           <ScrambleEyebrow text="05 / CONTACT" className="text-coral" />
           <h2 className="font-serif font-semibold text-[clamp(2.2rem,4vw,3.4rem)] leading-[1] text-cream">
@@ -122,6 +122,7 @@ export default function GravityFooter({ onNavigate }: GravityFooterProps) {
       <button
         type="button"
         onClick={handleCopy}
+        data-cursor="COPY ⎘"
         className={`w-full flex items-center justify-between gap-3 rounded-xl border px-4 py-3.5 text-left font-mono text-xs sm:text-sm transition-colors mb-6 ${
           copied
             ? "border-coral bg-coral text-coralInk font-semibold"

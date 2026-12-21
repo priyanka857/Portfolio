@@ -107,7 +107,7 @@ export default function InteractiveLab() {
     <section id="lab" className="px-6 sm:px-9 lg:px-12 py-12">
       <GeometricDivider className="mb-12" />
 
-      <div className="mb-8">
+      <div className="mb-8 velocity-skew will-change-transform">
         <ScrambleEyebrow text="02 / INTERACTIVE PLAYGROUND" />
         <h2 className="font-serif font-semibold text-[clamp(2rem,3.4vw,3rem)] leading-[1.04] tracking-[-0.03em] text-forest">
           Live <em className="italic font-normal text-coralDeep">MERN &amp; C++</em> Sandbox
@@ -142,6 +142,7 @@ export default function InteractiveLab() {
             type="button"
             onClick={() => execute(tab)}
             disabled={running}
+            data-cursor="RUN ↗"
             className="inline-flex items-center gap-1.5 rounded-full border border-coral/60 bg-coral/15 px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.1em] text-coral hover:bg-coral hover:text-coralInk transition-colors disabled:opacity-60"
           >
             {running ? (
