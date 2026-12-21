@@ -1,0 +1,192 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg: #070913;
+  --panel: #0D1222;
+  --blue: #254EDB;
+  --aqua: #4ECDC4;
+  --text: #F8FAFC;
+  --muted: #94A3B8;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  scroll-padding-top: 84px;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(78, 205, 196, 0.28);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--aqua);
+}
+
+.lux-gradient-text {
+  background: linear-gradient(135deg, #4f7cff 0%, #4ecdc4 55%, #254edb 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradShift 7s ease infinite;
+}
+
+.lux-btn-primary {
+  background: linear-gradient(135deg, #254edb 0%, #4ecdc4 100%);
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(7, 9, 19, 0.35);
+}
+
+/* Architectural grid lines */
+.lux-grid-mesh {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Breathing radial mesh glows */
+@keyframes orbDriftA {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(4vw, 4vh, 0) scale(1.1); }
+}
+
+@keyframes orbDriftB {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-4vw, -3vh, 0) scale(1.08); }
+}
+
+.orb-luminous {
+  animation: orbDriftA 16s ease-in-out infinite;
+}
+
+.orb-aqua {
+  animation: orbDriftB 19s ease-in-out infinite;
+}
+
+/* Dual-direction infinite marquee */
+@keyframes marqueeLeft {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes marqueeRight {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+.marquee-track-left {
+  animation: marqueeLeft 26s linear infinite;
+}
+
+.marquee-track-right {
+  animation: marqueeRight 28s linear infinite;
+}
+
+.marquee-row:hover .marquee-track-left,
+.marquee-row:hover .marquee-track-right {
+  animation-play-state: paused;
+}
+
+@keyframes gradShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Mouse-tracking radial spotlight on frosted glass cards */
+.lux-spotlight {
+  position: relative;
+  --mx: 50%;
+  --my: 50%;
+}
+
+.lux-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.32s ease;
+  background: radial-gradient(
+    380px circle at var(--mx) var(--my),
+    rgba(78, 205, 196, 0.14),
+    rgba(37, 78, 219, 0.09) 45%,
+    transparent 74%
+  );
+}
+
+.lux-spotlight:hover::before {
+  opacity: 1;
+}
+
+/* Animated gradient border for Research spotlight */
+@property --lux-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes spinLuxBorder {
+  to { --lux-angle: 360deg; }
+}
+
+.lux-animated-border {
+  background: conic-gradient(
+    from var(--lux-angle),
+    #254edb,
+    #4ecdc4,
+    rgba(37, 78, 219, 0.25),
+    #4ecdc4,
+    #254edb
+  );
+  animation: spinLuxBorder 6s linear infinite;
+}
+
+/* Accessible Aqua Splash focus ring */
+:focus-visible {
+  outline: 2px solid var(--aqua);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lux-gradient-text,
+  .orb-luminous,
+  .orb-aqua,
+  .marquee-track-left,
+  .marquee-track-right,
+  .lux-animated-border {
+    animation: none;
+  }
+}
