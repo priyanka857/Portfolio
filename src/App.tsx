@@ -3,19 +3,19 @@ import { MotionConfig } from "framer-motion";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Navbar from "./components/Navbar";
-import ShaderHero from "./components/ShaderHero";
-import CinemaProjects from "./components/CinemaProjects";
+import StickyStage from "./components/StickyStage";
+import CardPeelProjects from "./components/CardPeelProjects";
+import InteractiveLab from "./components/InteractiveLab";
 import EditorialLedger from "./components/EditorialLedger";
 import GravityFooter from "./components/GravityFooter";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const SECTION_IDS = ["hero", "work", "research", "experience", "contact"] as const;
+const SECTION_IDS = ["work", "lab", "research", "journey", "contact"] as const;
 
 export default function App() {
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [activeSection, setActiveSection] = useState("hero");
+  const [activeSection, setActiveSection] = useState("work");
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
@@ -36,7 +36,7 @@ export default function App() {
         const el = document.getElementById(id);
         if (!el) continue;
         const rect = el.getBoundingClientRect();
-        if (rect.top <= 160 && rect.bottom >= 160) {
+        if (rect.top <= 240 && rect.bottom >= 160) {
           setActiveSection(id);
           break;
         }
@@ -62,10 +62,18 @@ export default function App() {
   }, []);
 
   const handleNavigate = useCallback((href: string) => {
+    if (href === "#top") {
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(0);
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      return;
+    }
     const target = document.querySelector<HTMLElement>(href);
     if (!target) return;
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { offset: href === "#hero" ? 0 : -72 });
+      lenisRef.current.scrollTo(target, { offset: -20 });
     } else {
       target.scrollIntoView({ behavior: "smooth" });
     }
@@ -81,27 +89,29 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-cream text-forest">
+      <div id="top" className="min-h-screen bg-cream text-bodyInk">
         <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:rounded-full focus:bg-coral focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-forestDeep"
+          href="#main-stream"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:rounded-full focus:bg-coral focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-coralInk"
         >
           Skip to main content
         </a>
 
-        <Navbar
-          onNavigate={handleNavigate}
-          scrollProgress={scrollProgress}
-          activeSection={activeSection}
-        />
+        {/* Asymmetric Kinetic Split-Screen: 42% Sticky Left Stage / 58% Lenis Right Stream */}
+        <div className="flex flex-col lg:flex-row">
+          <StickyStage
+            activeSection={activeSection}
+            scrollProgress={scrollProgress}
+            onNavigate={handleNavigate}
+          />
 
-        <main id="main-content">
-          <ShaderHero onNavigate={handleNavigate} />
-          <CinemaProjects onLockScroll={handleLockScroll} />
-          <EditorialLedger />
-        </main>
-
-        <GravityFooter onNavigate={handleNavigate} />
+          <main id="main-stream" className="w-full lg:w-[58%] min-w-0 bg-cream">
+            <CardPeelProjects onLockScroll={handleLockScroll} />
+            <InteractiveLab />
+            <EditorialLedger />
+            <GravityFooter onNavigate={handleNavigate} />
+          </main>
+        </div>
       </div>
     </MotionConfig>
   );

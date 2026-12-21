@@ -16,9 +16,9 @@ export default {
         hairline: "rgba(45, 73, 59, 0.14)",
       },
       fontFamily: {
-        serif: ['"Instrument Serif"', "Georgia", "serif"],
-        sans: ['"Plus Jakarta Sans"', "system-ui", "-apple-system", "sans-serif"],
-        mono: ['"JetBrains Mono"', "ui-monospace", "monospace"],
+        serif: ['"Fraunces"', "Georgia", "serif"],
+        sans: ['"Space Grotesk"', "system-ui", "-apple-system", "sans-serif"],
+        mono: ['"IBM Plex Mono"', "ui-monospace", "monospace"],
       },
     },
   },

@@ -7,12 +7,10 @@ interface GravityFooterProps {
   onNavigate: (href: string) => void;
 }
 
-interface MagneticCoralButtonProps {
-  href: string;
-  children: React.ReactNode;
-}
-
-const MagneticCoralButton: React.FC<MagneticCoralButtonProps> = ({ href, children }) => {
+const MagneticCoralButton: React.FC<{ href: string; children: React.ReactNode }> = ({
+  href,
+  children,
+}) => {
   const ref = useRef<HTMLAnchorElement | null>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -36,7 +34,7 @@ const MagneticCoralButton: React.FC<MagneticCoralButtonProps> = ({ href, childre
         y.set(0);
       }}
       style={{ x: sx, y: sy }}
-      className="h-32 w-32 md:h-36 md:w-36 rounded-full bg-coral text-forestDeep font-mono text-[11px] font-semibold uppercase tracking-[0.12em] flex flex-col items-center justify-center gap-1 shrink-0 hover:bg-cream transition-colors shadow-[0_18px_40px_rgba(255,127,80,0.35)]"
+      className="h-28 w-28 sm:h-32 sm:w-32 rounded-full bg-coral text-coralInk font-mono text-[11px] font-semibold uppercase tracking-[0.1em] flex flex-col items-center justify-center gap-1 shrink-0 hover:bg-cream transition-colors shadow-[0_14px_36px_rgba(255,127,80,0.35)]"
     >
       {children}
     </motion.a>
@@ -81,16 +79,14 @@ export default function GravityFooter({ onNavigate }: GravityFooterProps) {
     try {
       const formData = new FormData(form);
       const body = new URLSearchParams();
-      formData.forEach((value, key) => {
-        body.append(key, String(value));
-      });
+      formData.forEach((value, key) => body.append(key, String(value)));
 
       const res = await fetch("/", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: body.toString(),
       });
-      if (!res.ok) throw new Error("Submit failed");
+      if (!res.ok) throw new Error("fail");
       form.reset();
       setStatus({ type: "ok", msg: "Message received — I will respond shortly." });
     } catch {
@@ -104,217 +100,192 @@ export default function GravityFooter({ onNavigate }: GravityFooterProps) {
   };
 
   return (
-    <footer id="contact" className="relative z-10 bg-forest text-cream pt-24 pb-10">
-      <div className="mx-auto max-w-[1280px] px-6 md:px-10">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10 mb-14">
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-coral mb-3">
-              04 &mdash; Contact
-            </p>
-            <h2 className="font-serif font-normal text-[clamp(2.6rem,6vw,5rem)] leading-[0.98] tracking-[-0.025em] text-cream">
-              Let&rsquo;s build something <em className="italic text-coral">lasting.</em>
-            </h2>
-          </div>
-
-          <MagneticCoralButton href={`mailto:${IDENTITY.email}`}>
-            <span>Say Hello</span>
-            <ArrowUpRight size={17} aria-hidden="true" />
-          </MagneticCoralButton>
+    <footer
+      id="contact"
+      className="bg-forest text-cream px-6 sm:px-9 lg:px-12 pt-16 pb-10 rounded-t-[28px] lg:rounded-tl-[36px] lg:rounded-tr-none"
+    >
+      <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
+        <div>
+          <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-coral mb-2">
+            05 &mdash; Contact
+          </p>
+          <h2 className="font-serif font-semibold text-[clamp(2.2rem,4vw,3.4rem)] leading-[1] text-cream">
+            Let&rsquo;s build <em className="italic font-normal text-coral">together.</em>
+          </h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Coordinates */}
-          <div className="lg:col-span-5 space-y-6">
-            <p className="text-[15.5px] leading-relaxed text-cream/85 max-w-md">
-              Available for Full-Stack roles, freelance web builds, and deep
-              learning collaborations from Coimbatore or remote.
-            </p>
+        <MagneticCoralButton href={`mailto:${IDENTITY.email}`}>
+          <span>Say Hello</span>
+          <ArrowUpRight size={16} aria-hidden="true" />
+        </MagneticCoralButton>
+      </div>
 
-            <button
-              type="button"
-              onClick={handleCopy}
-              className={`w-full flex items-center justify-between gap-4 rounded-xl border px-5 py-4 text-left font-mono text-sm transition-colors ${
-                copied
-                  ? "border-coral bg-coral text-forestDeep font-semibold"
-                  : "border-cream/25 bg-forestDeep/50 text-cream hover:border-coral"
+      <button
+        type="button"
+        onClick={handleCopy}
+        className={`w-full flex items-center justify-between gap-3 rounded-xl border px-4 py-3.5 text-left font-mono text-xs sm:text-sm transition-colors mb-6 ${
+          copied
+            ? "border-coral bg-coral text-coralInk font-semibold"
+            : "border-cream/25 bg-forestDeep/50 text-cream hover:border-coral"
+        }`}
+      >
+        <span className="truncate">{IDENTITY.email}</span>
+        <span className="inline-flex items-center gap-1.5 text-[11px] uppercase shrink-0">
+          {copied ? (
+            <>
+              <Check size={14} aria-hidden="true" /> Copied
+            </>
+          ) : (
+            <>
+              <Copy size={14} className="text-coral" aria-hidden="true" /> Copy
+            </>
+          )}
+        </span>
+      </button>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8 font-mono text-xs">
+        <a
+          href={IDENTITY.phoneHref}
+          className="flex items-center gap-2 rounded-xl border border-cream/15 px-4 py-3 text-cream/90 hover:border-coral hover:text-coral transition-colors"
+        >
+          <Phone size={13} className="text-coral shrink-0" aria-hidden="true" />
+          {IDENTITY.phone}
+        </a>
+        <div className="flex items-center gap-2 rounded-xl border border-cream/15 px-4 py-3 text-cream/90">
+          <MapPin size={13} className="text-coral shrink-0" aria-hidden="true" />
+          {IDENTITY.location}
+        </div>
+        <a
+          href={IDENTITY.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center justify-between rounded-xl border border-cream/15 px-4 py-3 text-cream/90 hover:border-coral hover:text-coral transition-colors"
+        >
+          LinkedIn <ArrowUpRight size={13} aria-hidden="true" />
+        </a>
+        <a
+          href={IDENTITY.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center justify-between rounded-xl border border-cream/15 px-4 py-3 text-cream/90 hover:border-coral hover:text-coral transition-colors"
+        >
+          GitHub <ArrowUpRight size={13} aria-hidden="true" />
+        </a>
+      </div>
+
+      {/* Netlify Form */}
+      <form
+        name="contact"
+        method="POST"
+        data-netlify="true"
+        data-netlify-honeypot="bot-field"
+        onSubmit={handleSubmit}
+        className="rounded-2xl bg-alabaster text-bodyInk p-6 space-y-4 shadow-[0_20px_50px_rgba(0,0,0,0.2)]"
+      >
+        <input type="hidden" name="form-name" value="contact" />
+        <p className="sr-only">
+          <label>
+            Don&rsquo;t fill this out:{" "}
+            <input name="bot-field" tabIndex={-1} autoComplete="off" />
+          </label>
+        </p>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label
+              htmlFor="split-name"
+              className="block font-mono text-[10px] uppercase tracking-[0.1em] text-forestMuted mb-1.5"
+            >
+              Name
+            </label>
+            <input
+              id="split-name"
+              name="name"
+              type="text"
+              autoComplete="name"
+              required
+              placeholder="Your name"
+              className="w-full rounded-xl border border-hairline bg-cream/60 px-3.5 py-2.5 text-sm text-forest placeholder:text-forestMuted focus:border-coral focus:outline-none"
+            />
+          </div>
+          <div>
+            <label
+              htmlFor="split-email"
+              className="block font-mono text-[10px] uppercase tracking-[0.1em] text-forestMuted mb-1.5"
+            >
+              Email
+            </label>
+            <input
+              id="split-email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              required
+              placeholder="you@example.com"
+              className="w-full rounded-xl border border-hairline bg-cream/60 px-3.5 py-2.5 text-sm text-forest placeholder:text-forestMuted focus:border-coral focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label
+            htmlFor="split-msg"
+            className="block font-mono text-[10px] uppercase tracking-[0.1em] text-forestMuted mb-1.5"
+          >
+            Message
+          </label>
+          <textarea
+            id="split-msg"
+            name="message"
+            rows={4}
+            required
+            placeholder="Tell me about the role or freelance project..."
+            className="w-full rounded-xl border border-hairline bg-cream/60 px-3.5 py-2.5 text-sm text-forest placeholder:text-forestMuted focus:border-coral focus:outline-none resize-none"
+          />
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="submit"
+            disabled={sending}
+            className="inline-flex items-center gap-1.5 rounded-full bg-forest px-6 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-cream hover:bg-coral hover:text-coralInk transition-colors disabled:opacity-60"
+          >
+            {sending ? "Sending..." : "Send Message"}
+            <ArrowUpRight size={13} aria-hidden="true" />
+          </button>
+          {status.msg && (
+            <p
+              role="status"
+              className={`font-mono text-xs ${
+                status.type === "ok" ? "text-forest" : "text-coralDeep"
               }`}
             >
-              <span className="truncate">{IDENTITY.email}</span>
-              <span className="inline-flex items-center gap-1.5 text-xs uppercase shrink-0">
-                {copied ? (
-                  <>
-                    <Check size={14} aria-hidden="true" /> Copied
-                  </>
-                ) : (
-                  <>
-                    <Copy size={14} className="text-coral" aria-hidden="true" /> Copy
-                  </>
-                )}
-              </span>
-            </button>
-
-            <div className="divide-y divide-cream/15 border-y border-cream/15 text-sm">
-              <a
-                href={IDENTITY.phoneHref}
-                className="flex items-center justify-between py-3.5 text-cream/90 hover:text-coral transition-colors"
-              >
-                <span className="inline-flex items-center gap-2.5 font-mono text-[13px]">
-                  <Phone size={14} className="text-coral" aria-hidden="true" />
-                  {IDENTITY.phone}
-                </span>
-                <span className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-cream/65">
-                  Phone
-                </span>
-              </a>
-              <div className="flex items-center justify-between py-3.5 text-cream/90">
-                <span className="inline-flex items-center gap-2.5">
-                  <MapPin size={14} className="text-coral" aria-hidden="true" />
-                  {IDENTITY.location}
-                </span>
-                <span className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-cream/65">
-                  Base
-                </span>
-              </div>
-              <a
-                href={IDENTITY.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between py-3.5 text-cream/90 hover:text-coral transition-colors"
-              >
-                <span>LinkedIn</span>
-                <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
-              <a
-                href={IDENTITY.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between py-3.5 text-cream/90 hover:text-coral transition-colors"
-              >
-                <span>GitHub</span>
-                <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-
-          {/* Alabaster Cream Contact Form (Netlify) */}
-          <form
-            name="contact"
-            method="POST"
-            data-netlify="true"
-            data-netlify-honeypot="bot-field"
-            onSubmit={handleSubmit}
-            className="lg:col-span-7 rounded-2xl border border-hairline bg-alabaster text-forest p-7 md:p-9 space-y-5 shadow-[0_24px_60px_rgba(0,0,0,0.22)]"
-          >
-            <input type="hidden" name="form-name" value="contact" />
-            <p className="sr-only">
-              <label>
-                Don&rsquo;t fill this out:{" "}
-                <input name="bot-field" tabIndex={-1} autoComplete="off" />
-              </label>
+              {status.msg}
             </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div>
-                <label
-                  htmlFor="bot-name"
-                  className="block font-mono text-[10.5px] uppercase tracking-[0.1em] text-forestMuted mb-2"
-                >
-                  Name
-                </label>
-                <input
-                  id="bot-name"
-                  name="name"
-                  type="text"
-                  autoComplete="name"
-                  required
-                  placeholder="Your name"
-                  className="w-full rounded-xl border border-hairline bg-cream/60 px-4 py-3 text-sm text-forest placeholder:text-forestMuted focus:border-coral focus:outline-none transition-colors"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="bot-email"
-                  className="block font-mono text-[10.5px] uppercase tracking-[0.1em] text-forestMuted mb-2"
-                >
-                  Email
-                </label>
-                <input
-                  id="bot-email"
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  required
-                  placeholder="you@example.com"
-                  className="w-full rounded-xl border border-hairline bg-cream/60 px-4 py-3 text-sm text-forest placeholder:text-forestMuted focus:border-coral focus:outline-none transition-colors"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label
-                htmlFor="bot-message"
-                className="block font-mono text-[10.5px] uppercase tracking-[0.1em] text-forestMuted mb-2"
-              >
-                Message
-              </label>
-              <textarea
-                id="bot-message"
-                name="message"
-                rows={4}
-                required
-                placeholder="Tell me about the role or freelance project..."
-                className="w-full rounded-xl border border-hairline bg-cream/60 px-4 py-3 text-sm text-forest placeholder:text-forestMuted focus:border-coral focus:outline-none resize-none transition-colors"
-              />
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-              <button
-                type="submit"
-                disabled={sending}
-                className="inline-flex items-center gap-2 rounded-full bg-forest px-7 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-cream hover:bg-coral hover:text-forestDeep transition-colors disabled:opacity-60"
-              >
-                {sending ? "Sending..." : "Send Message"}
-                <ArrowUpRight size={14} aria-hidden="true" />
-              </button>
-
-              {status.msg && (
-                <p
-                  role="status"
-                  className={`font-mono text-xs ${
-                    status.type === "ok" ? "text-forest" : "text-coralDeep"
-                  }`}
-                >
-                  {status.msg}
-                </p>
-              )}
-            </div>
-          </form>
+          )}
         </div>
+      </form>
 
-        <div className="mt-16 pt-6 border-t border-cream/15 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] text-cream/75">
-          <span>
-            &copy; {new Date().getFullYear()} {IDENTITY.name} &mdash; All rights reserved.
-          </span>
-          <button
-            type="button"
-            onClick={() => onNavigate("#hero")}
-            className="inline-flex items-center gap-1.5 text-cream hover:text-coral transition-colors"
-          >
-            Back to top <ArrowUp size={13} aria-hidden="true" />
-          </button>
-        </div>
+      <div className="mt-10 pt-5 border-t border-cream/15 flex flex-wrap items-center justify-between gap-3 font-mono text-[10.5px] text-cream/70">
+        <span>&copy; {new Date().getFullYear()} {IDENTITY.name}</span>
+        <button
+          type="button"
+          onClick={() => onNavigate("#top")}
+          className="inline-flex items-center gap-1 text-cream hover:text-coral transition-colors"
+        >
+          Back to top <ArrowUp size={12} aria-hidden="true" />
+        </button>
       </div>
 
       <AnimatePresence>
         {copied && (
           <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.96 }}
+            initial={{ opacity: 0, y: 18, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 16, scale: 0.96 }}
+            exit={{ opacity: 0, y: 14, scale: 0.96 }}
             transition={{ type: "spring", stiffness: 360, damping: 28 }}
             role="status"
-            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[180] flex items-center gap-2 rounded-full bg-coral px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-forestDeep shadow-[0_14px_36px_rgba(0,0,0,0.28)]"
+            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[180] flex items-center gap-2 rounded-full bg-coral px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-coralInk shadow-xl"
           >
             <Check size={14} aria-hidden="true" /> Copied {IDENTITY.email}
           </motion.div>
