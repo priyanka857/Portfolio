@@ -1,131 +1,159 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 interface PreloaderProps {
   onComplete?: () => void;
 }
 
-const PORTAL_EASE: [number, number, number, number] = [0.76, 0, 0.24, 1];
-const SAFETY_TIMEOUT_MS = 3200;
-const FALLBACK_ZOOM_MS = 1750;
+const LOUVER_COUNT = 6;
+const LOUVER_EASE: [number, number, number, number] = [0.76, 0, 0.24, 1];
+const COUNTER_DURATION_MS = 950;
 
 export default function Preloader({ onComplete }: PreloaderProps) {
-  const [phase, setPhase] = useState<"intro" | "portal" | "done">("intro");
-  const [videoFailed, setVideoFailed] = useState(false);
-  const triggeredRef = useRef(false);
-  const onCompleteRef = useRef(onComplete);
-  onCompleteRef.current = onComplete;
-
-  const triggerPortalZoom = useCallback(() => {
-    if (triggeredRef.current) return;
-    triggeredRef.current = true;
-    setPhase("portal");
-    document.body.style.overflow = "";
-    onCompleteRef.current?.();
-    window.setTimeout(() => setPhase("done"), 780);
-  }, []);
+  const [progress, setProgress] = useState(0);
+  const [lifting, setLifting] = useState(false);
+  const [done, setDone] = useState(false);
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) {
-      setPhase("done");
-      onCompleteRef.current?.();
+      setDone(true);
+      onComplete?.();
       return;
     }
 
     document.body.style.overflow = "hidden";
-    const fallbackTimer = window.setTimeout(
-      triggerPortalZoom,
-      videoFailed ? FALLBACK_ZOOM_MS : SAFETY_TIMEOUT_MS
-    );
+    const start = performance.now();
+    let rafId = 0;
+
+    const tick = (now: number) => {
+      const t = Math.min((now - start) / COUNTER_DURATION_MS, 1);
+      const eased = 1 - Math.pow(1 - t, 2.4);
+      setProgress(Math.round(eased * 100));
+
+      if (t < 1) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        setLifting(true);
+        document.body.style.overflow = "";
+        onComplete?.();
+        window.setTimeout(() => setDone(true), 1150);
+      }
+    };
+
+    rafId = window.requestAnimationFrame(tick);
 
     return () => {
-      window.clearTimeout(fallbackTimer);
+      window.cancelAnimationFrame(rafId);
       document.body.style.overflow = "";
     };
-  }, [triggerPortalZoom, videoFailed]);
+  }, [onComplete]);
 
-  if (phase === "done") return null;
-
-  const isZooming = phase === "portal";
-
-  const vignetteMask: React.CSSProperties = {
-    maskImage: "radial-gradient(circle, black 62%, transparent 95%)",
-    WebkitMaskImage: "radial-gradient(circle, black 62%, transparent 95%)",
-  };
+  if (done) return null;
 
   return (
-    <motion.div
-      aria-label="Opening cinema sequence"
-      initial={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-      animate={
-        isZooming
-          ? {
-              opacity: 0,
-              scale: 12,
-              filter: "blur(16px)",
-            }
-          : {
-              opacity: 1,
-              scale: 1,
-              filter: "blur(0px)",
-            }
-      }
-      transition={{ duration: 0.75, ease: PORTAL_EASE }}
-      className={`fixed inset-0 z-[300] flex items-center justify-center bg-[#1B3026] will-change-transform ${
-        isZooming ? "pointer-events-none" : "pointer-events-auto"
+    <div
+      aria-hidden="true"
+      className={`fixed inset-0 z-[300] ${
+        lifting ? "pointer-events-none" : "pointer-events-auto"
       }`}
     >
-      {/* Subtle Coral ambient core glow behind emblem */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute h-[min(68vw,420px)] w-[min(68vw,420px)] rounded-full blur-3xl opacity-35"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(255,127,80,0.82) 0%, rgba(255,176,103,0.2) 50%, transparent 74%)",
-        }}
-      />
-
-      {!videoFailed ? (
-        <video
-          src="/assets/logo-intro.mp4"
-          autoPlay
-          muted
-          playsInline
-          preload="auto"
-          onEnded={triggerPortalZoom}
-          onError={() => setVideoFailed(true)}
-          style={vignetteMask}
-          className="relative h-[min(76vw,460px)] w-[min(76vw,460px)] object-contain mix-blend-lighten"
-        />
-      ) : (
-        <div
-          style={vignetteMask}
-          className="relative flex h-[min(72vw,380px)] w-[min(72vw,380px)] items-center justify-center"
-        >
-          <motion.img
-            src="/assets/logo-shards.png"
-            alt=""
-            initial={{ scale: 1.24, rotate: -6, opacity: 0.95 }}
-            animate={{ scale: 0.88, rotate: 0, opacity: 0 }}
-            transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute h-full w-full object-contain"
-          />
+      {/* 6 Vertical Full-Height Deep Forest Green Louver Columns */}
+      <div className="grid h-full w-full grid-cols-6">
+        {Array.from({ length: LOUVER_COUNT }).map((_, i) => (
           <motion.div
-            initial={{ scale: 0.82, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.72, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="relative h-[78%] w-[78%] overflow-hidden rounded-[36px]"
-          >
-            <img
-              src="/assets/brand-logo.png"
-              alt="Priyanka Pandiyan 3D emblem"
-              className="h-full w-full object-contain"
+            key={i}
+            initial={{ y: "0%" }}
+            animate={{ y: lifting ? "-100%" : "0%" }}
+            transition={{
+              duration: 0.74,
+              delay: lifting ? i * 0.055 : 0,
+              ease: LOUVER_EASE,
+            }}
+            className="h-full w-full bg-[#1B3026] border-r border-cream/[0.05] last:border-r-0 will-change-transform"
+          />
+        ))}
+      </div>
+
+      {/* Centered Inline SVG >_P Emblem Ignition */}
+      <motion.div
+        animate={lifting ? { opacity: 0, scale: 0.92 } : { opacity: 1, scale: 1 }}
+        transition={{ duration: 0.26, ease: "easeOut" }}
+        className="fixed inset-0 z-10 flex items-center justify-center pointer-events-none"
+      >
+        <div
+          className="relative h-28 w-28 sm:h-36 sm:w-36 flex items-center justify-center"
+          style={{
+            filter: "drop-shadow(0 0 24px rgba(255,127,80,0.6))",
+          }}
+        >
+          <svg viewBox="0 0 120 120" fill="none" className="h-full w-full">
+            <rect
+              x="6"
+              y="6"
+              width="108"
+              height="108"
+              rx="28"
+              stroke="rgba(243,234,219,0.22)"
+              strokeWidth="1.5"
+              fill="rgba(27,48,38,0.65)"
             />
-            <span className="preloader-shimmer-sweep pointer-events-none absolute inset-0" />
-          </motion.div>
+
+            {/* Brushed Warm Cream chevron > drawn via stroke-dashoffset */}
+            <motion.path
+              d="M24 38L44 60L24 82"
+              stroke="#F3EADB"
+              strokeWidth="8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              pathLength={1}
+              strokeDasharray={1}
+              initial={{ strokeDashoffset: 1, opacity: 0.45 }}
+              animate={{ strokeDashoffset: 0, opacity: 1 }}
+              transition={{ duration: 0.58, ease: [0.22, 1, 0.36, 1] }}
+            />
+
+            {/* Luminous Coral underscore _ igniting */}
+            <motion.path
+              d="M46 82H64"
+              stroke="#FF7F50"
+              strokeWidth="7.5"
+              strokeLinecap="round"
+              pathLength={1}
+              strokeDasharray={1}
+              initial={{ strokeDashoffset: 1, opacity: 0 }}
+              animate={{ strokeDashoffset: 0, opacity: 1 }}
+              transition={{ duration: 0.38, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
+            />
+
+            {/* Luminous Coral geometric P igniting */}
+            <motion.path
+              d="M72 82V38H88C96 38 101 43 101 51C101 59 96 64 88 64H72"
+              stroke="#FF7F50"
+              strokeWidth="8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              pathLength={1}
+              strokeDasharray={1}
+              initial={{ strokeDashoffset: 1, opacity: 0 }}
+              animate={{ strokeDashoffset: 0, opacity: 1 }}
+              transition={{ duration: 0.52, delay: 0.34, ease: [0.22, 1, 0.36, 1] }}
+            />
+          </svg>
         </div>
-      )}
-    </motion.div>
+      </motion.div>
+
+      {/* Bottom-Right Sleek Fraunces Italic Kinetic Counter */}
+      <motion.div
+        animate={lifting ? { opacity: 0, y: 12 } : { opacity: 1, y: 0 }}
+        transition={{ duration: 0.24 }}
+        className="fixed bottom-7 right-7 sm:bottom-10 sm:right-10 z-10 pointer-events-none flex items-baseline gap-1"
+      >
+        <span className="font-serif italic font-semibold text-5xl sm:text-7xl leading-none tracking-[-0.04em] text-cream tabular-nums">
+          {String(progress).padStart(2, "0")}
+        </span>
+        <span className="font-mono text-lg sm:text-2xl text-coral">%</span>
+      </motion.div>
+    </div>
   );
 }

@@ -32,7 +32,7 @@ export const CORE_PROJECTS: readonly Project[] = [
     index: "01",
     category: "Commerce • Full-Stack",
     title: "Full-Stack E-Commerce Platform",
-    image: "/assets/ecommerce.png",
+    image: "/assets/ecommerce.webp",
     tags: ["React", "Node.js", "Express.js", "MongoDB"],
     summary:
       "Online store built with responsive UI, product & cart flows, backend REST APIs, and MongoDB data handling.",
@@ -55,7 +55,7 @@ export const CORE_PROJECTS: readonly Project[] = [
     index: "02",
     category: "Social App • Full-Stack",
     title: "Social Media Platform",
-    image: "/assets/Socialmedia.png",
+    image: "/assets/Socialmedia.webp",
     tags: ["React", "Node.js", "Express.js", "MongoDB"],
     summary:
       "Full-stack social web application combining authentication, user profiles, feeds, and backend integration.",
@@ -78,7 +78,7 @@ export const CORE_PROJECTS: readonly Project[] = [
     index: "03",
     category: "AI Security • ISBN Research",
     title: "DDoS Attack Detection App",
-    image: "/assets/Ddos.png",
+    image: "/assets/Ddos.webp",
     tags: ["Python", "CNN", "LSTM", "Streamlit"],
     summary:
       "Deep ensemble IoT network DDoS detection pipeline paired with an interactive Streamlit application.",
@@ -101,7 +101,7 @@ export const CORE_PROJECTS: readonly Project[] = [
     index: "04",
     category: "Booking Platform • MERN",
     title: "GoTrip / Car Booking System",
-    image: "/assets/Car.png",
+    image: "/assets/Car.webp",
     tags: ["MERN Stack", "Authentication", "REST API"],
     summary:
       "MERN car booking web application unifying user authentication, vehicle management, and admin workflows.",
