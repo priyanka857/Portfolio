@@ -8,6 +8,8 @@ export default {
         alabaster: "#FAF6EE",
         forest: "#2D493B",
         forestDeep: "#1B2E24",
+        bodyInk: "#1E3228",
+        coralInk: "#1A2B22",
         forestMuted: "#4A6557",
         coral: "#FF7F50",
         coralDeep: "#C94D24",

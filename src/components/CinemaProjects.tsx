@@ -7,9 +7,13 @@ import {
   useTransform,
 } from "framer-motion";
 import { ArrowUpRight, Github, Layers, X } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CORE_PROJECTS, MINI_PROJECTS } from "../data/portfolioData";
 import type { Project } from "../types/portfolio";
 import { CornerBrackets, GeometricDivider } from "./GeometricMarks";
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface CinemaProjectsProps {
   onLockScroll: (locked: boolean) => void;
@@ -40,6 +44,7 @@ const TiltProjectCard: React.FC<TiltProjectCardProps> = ({ project, onOpen }) =>
 
   return (
     <div
+      className="project-tilt-stagger"
       style={{ perspective: 1100 }}
       onPointerMove={handleMove}
       onPointerLeave={() => {
@@ -139,9 +144,29 @@ const TiltProjectCard: React.FC<TiltProjectCardProps> = ({ project, onOpen }) =>
 };
 
 export default function CinemaProjects({ onLockScroll }: CinemaProjectsProps) {
+  const sectionRef = useRef<HTMLElement | null>(null);
   const [selected, setSelected] = useState<Project | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      gsap.from(".project-tilt-stagger", {
+        y: 32,
+        duration: 0.72,
+        stagger: 0.09,
+        ease: "power3.out",
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: ".projects-showcase-grid",
+          start: "top 86%",
+          once: true,
+        },
+      });
+    }, sectionRef);
+    return () => ctx.revert();
+  }, []);
 
   useEffect(() => {
     if (!selected) return;
@@ -169,6 +194,7 @@ export default function CinemaProjects({ onLockScroll }: CinemaProjectsProps) {
   return (
     <section
       id="work"
+      ref={sectionRef}
       className="relative z-10 py-20 md:py-28 bg-cream border-b border-hairline"
     >
       <div className="mx-auto max-w-[1280px] px-6 md:px-10">
@@ -188,7 +214,7 @@ export default function CinemaProjects({ onLockScroll }: CinemaProjectsProps) {
         </div>
 
         {/* 2-Column 3D-Tilt Studio Showcase */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 lg:gap-8">
+        <div className="projects-showcase-grid grid grid-cols-1 lg:grid-cols-2 gap-7 lg:gap-8">
           {CORE_PROJECTS.map((project) => (
             <TiltProjectCard
               key={project.id}

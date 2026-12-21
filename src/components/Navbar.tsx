@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { IDENTITY } from "../data/portfolioData";
+import { BrandLogo } from "./BrandLogo";
 
 interface NavbarProps {
   onNavigate: (href: string) => void;
@@ -59,17 +60,9 @@ export default function Navbar({ onNavigate, scrollProgress, activeSection }: Na
           <a
             href="#hero"
             onClick={(e) => handleClick(e, "#hero")}
-            className="flex items-center gap-2.5 whitespace-nowrap shrink-0"
+            className="group flex items-center gap-3 whitespace-nowrap shrink-0"
           >
-            <span className="h-8 w-8 rounded-full border border-hairline bg-alabaster overflow-hidden shrink-0">
-              <img
-                src={IDENTITY.logo}
-                alt="Priyanka Pandiyan logo"
-                width={32}
-                height={32}
-                className="h-full w-full object-contain"
-              />
-            </span>
+            <BrandLogo className="h-9 w-9" />
             <span className="font-sans text-[15px] font-bold tracking-[-0.02em] text-forest">
               {IDENTITY.name}
               <span className="text-coral">.</span>

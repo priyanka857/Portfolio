@@ -8,6 +8,8 @@
   --alabaster: #FAF6EE;
   --forest: #2D493B;
   --forest-deep: #1B2E24;
+  --body-ink: #1E3228;
+  --coral-ink: #1A2B22;
   --forest-muted: #4A6557;
   --coral: #FF7F50;
   --hairline: rgba(45, 73, 59, 0.14);
@@ -31,7 +33,7 @@ html.lenis body {
 
 body {
   background-color: var(--cream);
-  color: var(--forest);
+  color: var(--body-ink);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -88,9 +90,38 @@ body {
   outline-offset: 3px;
 }
 
+/* Glowing >_P brand logo & blinking terminal underscore */
+.coral-glow-shape {
+  filter: drop-shadow(0 0 2.5px rgba(255, 127, 80, 0.72));
+}
+
+@keyframes brandBlink {
+  0%, 46% { opacity: 1; }
+  47%, 100% { opacity: 0.18; }
+}
+
+.brand-cursor-blink {
+  animation: brandBlink 1.1s steps(1, end) infinite;
+}
+
+@keyframes brandPulse {
+  0%, 100% { filter: drop-shadow(0 4px 14px rgba(45, 73, 59, 0.25)); }
+  50% { filter: drop-shadow(0 0 14px rgba(255, 127, 80, 0.45)); }
+}
+
+.brand-emblem {
+  filter: drop-shadow(0 4px 12px rgba(45, 73, 59, 0.22));
+}
+
+.group:hover .brand-emblem {
+  animation: brandPulse 1.6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .svg-slow-spin,
-  .svg-draw-line {
+  .svg-draw-line,
+  .brand-cursor-blink,
+  .group:hover .brand-emblem {
     animation: none;
   }
 }

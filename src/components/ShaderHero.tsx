@@ -259,7 +259,7 @@ export default function ShaderHero({ onNavigate }: ShaderHeroProps) {
               </span>
             </h1>
 
-            <p className="bot-hero-reveal mt-6 max-w-[56ch] text-[16px] md:text-[17px] leading-[1.68] text-forestMuted">
+            <p className="bot-hero-reveal mt-6 max-w-[56ch] text-[16px] md:text-[17px] leading-[1.68] text-bodyInk/85">
               MCA student (2025&ndash;2027), MERN Stack Developer, C++ Tutor at
               Cybernaut Ed Tech, and ISBN-published researcher turning complex
               engineering into calm, dependable web products.
@@ -324,8 +324,8 @@ export default function ShaderHero({ onNavigate }: ShaderHeroProps) {
 
         {/* 3 Signature Bento Cards: Forest Green, Coral, Alabaster Cream */}
         <div className="bot-hero-reveal mt-12 grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
-          {/* Forest Green Card */}
-          <div className="rounded-2xl bg-forest text-cream p-6 md:p-7 flex items-end justify-between gap-4 border border-forest">
+          {/* Card 1: Deep Forest Green (#2D493B) with Cream text */}
+          <div className="rounded-2xl bg-forest text-cream p-6 md:p-7 flex items-end justify-between gap-4 border border-forest shadow-[0_18px_40px_-24px_rgba(27,46,36,0.55)]">
             <div>
               <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-cream/75 block mb-2">
                 Shipped Portfolio
@@ -333,31 +333,34 @@ export default function ShaderHero({ onNavigate }: ShaderHeroProps) {
               <strong className="font-serif font-normal text-5xl leading-none block">
                 10+
               </strong>
-              <span className="text-sm text-cream/85 mt-1.5 block">
-                Full-Stack &amp; Mini Web Builds
+              <span className="text-sm text-cream/90 mt-1.5 block">
+                Deployed Full-Stack Builds
               </span>
             </div>
             <Layers size={28} className="text-coral shrink-0" aria-hidden="true" />
           </div>
 
-          {/* Coral Card (dark forest ink for WCAG AA contrast) */}
-          <div className="rounded-2xl bg-coral text-forestDeep p-6 md:p-7 flex items-end justify-between gap-4 border border-forestDeep/10">
+          {/* Card 2: Warm Coral (#FF7F50) with Dark Forest (#1A2B22) text */}
+          <div className="rounded-2xl bg-coral text-coralInk p-6 md:p-7 flex items-end justify-between gap-4 border border-coralInk/10 shadow-[0_18px_40px_-24px_rgba(255,127,80,0.45)]">
             <div>
-              <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-forestDeep/80 block mb-2">
+              <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-coralInk/80 block mb-2">
                 Published Research
               </span>
               <strong className="font-serif font-normal text-5xl leading-none block">
                 01
               </strong>
-              <span className="text-sm font-semibold text-forestDeep mt-1.5 block">
-                ISBN Paper &bull; IoT Security
+              <span className="text-sm font-semibold text-coralInk mt-1.5 block">
+                ISBN Published Research
+              </span>
+              <span className="font-mono text-[10.5px] text-coralInk/80 mt-0.5 block">
+                978-93-90084-81-4
               </span>
             </div>
-            <BookOpen size={28} className="text-forestDeep shrink-0" aria-hidden="true" />
+            <BookOpen size={28} className="text-coralInk shrink-0" aria-hidden="true" />
           </div>
 
-          {/* Alabaster Cream Card */}
-          <div className="rounded-2xl bg-alabaster/95 text-forest p-6 md:p-7 flex items-end justify-between gap-4 border border-hairline">
+          {/* Card 3: Crisp Cream (#FAF6EE) with Forest Green border */}
+          <div className="rounded-2xl bg-alabaster/95 text-forest p-6 md:p-7 flex items-end justify-between gap-4 border border-forest/35 shadow-[0_14px_34px_-24px_rgba(45,73,59,0.28)]">
             <div>
               <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-forestMuted block mb-2">
                 Academic Track
@@ -365,7 +368,7 @@ export default function ShaderHero({ onNavigate }: ShaderHeroProps) {
               <strong className="font-serif font-normal text-5xl leading-none block">
                 8.5
               </strong>
-              <span className="text-sm text-forestMuted mt-1.5 block">
+              <span className="text-sm font-medium text-bodyInk mt-1.5 block">
                 BCA CGPA &bull; MCA 2027
               </span>
             </div>
