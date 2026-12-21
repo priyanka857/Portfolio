@@ -142,7 +142,13 @@ export default function GravityFooter({ onNavigate }: GravityFooterProps) {
       className="bg-forest text-cream px-4 sm:px-9 lg:px-12 pt-12 pb-24 lg:pb-10 rounded-t-[28px] lg:rounded-tl-[36px] lg:rounded-tr-none overflow-x-hidden"
     >
       {/* Live IST Clock Status Strip */}
-      <div className="mb-6 inline-flex flex-wrap items-center gap-2.5 rounded-full border border-cream/20 bg-forestDeep/60 px-3.5 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-cream">
+      <motion.div
+        initial={{ opacity: 0, y: 14 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        className="mb-6 inline-flex flex-wrap items-center gap-2.5 rounded-full border border-cream/20 bg-forestDeep/60 px-3.5 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-cream"
+      >
         <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
           <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
@@ -150,9 +156,15 @@ export default function GravityFooter({ onNavigate }: GravityFooterProps) {
         <span>Coimbatore, India</span>
         <span className="text-cream/40">&bull;</span>
         <span className="text-coral tabular-nums">{istTime || "--:--:--"} IST</span>
-      </div>
+      </motion.div>
 
-      <div className="velocity-skew will-change-transform flex flex-wrap items-start sm:items-end justify-between gap-6 mb-7">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: 0.55, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+        className="velocity-skew will-change-transform flex flex-wrap items-start sm:items-end justify-between gap-6 mb-7"
+      >
         <div>
           <ScrambleEyebrow text="05 / CONTACT" className="text-coral" />
           <h2 className="font-serif font-semibold text-[clamp(2.15rem,4vw,3.4rem)] leading-[1] text-cream">
@@ -164,16 +176,22 @@ export default function GravityFooter({ onNavigate }: GravityFooterProps) {
           <span>Say Hello</span>
           <ArrowUpRight size={16} aria-hidden="true" />
         </MagneticCoralButton>
-      </div>
+      </motion.div>
 
-      <button
+      <motion.button
         type="button"
         onClick={handleCopy}
         data-cursor="COPY ⎘"
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        whileHover={{ y: -2, scale: 1.005 }}
+        whileTap={{ scale: 0.99 }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
         className={`w-full flex items-center justify-between gap-3 rounded-xl border px-4 py-3.5 text-left font-mono text-xs sm:text-sm transition-colors mb-6 ${
           copied
             ? "border-coral bg-coral text-coralInk font-semibold"
-            : "border-cream/25 bg-forestDeep/50 text-cream hover:border-coral"
+            : "border-cream/25 bg-forestDeep/50 text-cream hover:border-coral hover:bg-forestDeep/80"
         }`}
       >
         <span className="inline-flex items-center gap-2.5 min-w-0">
@@ -181,58 +199,102 @@ export default function GravityFooter({ onNavigate }: GravityFooterProps) {
           <span className="break-all text-xs sm:text-sm">{IDENTITY.email}</span>
         </span>
         <span className="inline-flex items-center gap-1.5 text-[11px] uppercase shrink-0">
-          {copied ? (
-            <>
-              <Check size={14} aria-hidden="true" /> Copied
-            </>
-          ) : (
-            <>
-              <Copy size={14} className="text-coral" aria-hidden="true" /> Copy
-            </>
-          )}
+          <AnimatePresence mode="wait" initial={false}>
+            {copied ? (
+              <motion.span
+                key="copied"
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.8 }}
+                transition={{ duration: 0.18 }}
+                className="inline-flex items-center gap-1.5"
+              >
+                <Check size={14} aria-hidden="true" /> Copied
+              </motion.span>
+            ) : (
+              <motion.span
+                key="copy"
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.8 }}
+                transition={{ duration: 0.18 }}
+                className="inline-flex items-center gap-1.5"
+              >
+                <Copy size={14} className="text-coral" aria-hidden="true" /> Copy
+              </motion.span>
+            )}
+          </AnimatePresence>
         </span>
-      </button>
+      </motion.button>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8 font-mono text-xs">
-        <a
+        <motion.a
           href={IDENTITY.phoneHref}
-          className="flex items-center gap-2 rounded-xl border border-cream/15 px-4 py-3 text-cream/90 hover:border-coral hover:text-coral transition-colors"
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          whileHover={{ y: -3 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.42, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+          className="group flex items-center gap-2 rounded-xl border border-cream/15 bg-forestDeep/30 px-4 py-3 text-cream/90 hover:border-coral hover:bg-forestDeep/70 hover:text-coral transition-colors"
         >
-          <Phone size={13} className="text-coral shrink-0" aria-hidden="true" />
+          <Phone size={13} className="text-coral shrink-0 transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
           {IDENTITY.phone}
-        </a>
-        <div className="flex items-center gap-2 rounded-xl border border-cream/15 px-4 py-3 text-cream/90">
+        </motion.a>
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          whileHover={{ y: -3 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.42, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          className="flex items-center gap-2 rounded-xl border border-cream/15 bg-forestDeep/30 px-4 py-3 text-cream/90 hover:border-cream/35 transition-colors"
+        >
           <MapPin size={13} className="text-coral shrink-0" aria-hidden="true" />
           {IDENTITY.location}
-        </div>
-        <a
+        </motion.div>
+        <motion.a
           href={IDENTITY.linkedin}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-between rounded-xl border border-cream/15 px-4 py-3 text-cream/90 hover:border-coral hover:text-coral transition-colors"
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          whileHover={{ y: -3 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.42, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          className="group flex items-center justify-between rounded-xl border border-cream/15 bg-forestDeep/30 px-4 py-3 text-cream/90 hover:border-coral hover:bg-forestDeep/70 hover:text-coral transition-colors"
         >
           <span className="inline-flex items-center gap-2">
-            <Linkedin size={13} className="text-coral" aria-hidden="true" />
+            <Linkedin size={13} className="text-coral transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
             LinkedIn
           </span>
-          <ArrowUpRight size={13} aria-hidden="true" />
-        </a>
-        <a
+          <ArrowUpRight size={13} className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+        </motion.a>
+        <motion.a
           href={IDENTITY.github}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-between rounded-xl border border-cream/15 px-4 py-3 text-cream/90 hover:border-coral hover:text-coral transition-colors"
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          whileHover={{ y: -3 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.42, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          className="group flex items-center justify-between rounded-xl border border-cream/15 bg-forestDeep/30 px-4 py-3 text-cream/90 hover:border-coral hover:bg-forestDeep/70 hover:text-coral transition-colors"
         >
           <span className="inline-flex items-center gap-2">
-            <Github size={13} className="text-coral" aria-hidden="true" />
+            <Github size={13} className="text-coral transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
             GitHub
           </span>
-          <ArrowUpRight size={13} aria-hidden="true" />
-        </a>
+          <ArrowUpRight size={13} className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+        </motion.a>
       </div>
 
       {/* Interactive Inquiry Selector & Netlify Form with Spring Confirmation */}
-      <div className="rounded-2xl bg-alabaster text-bodyInk p-5 sm:p-6 shadow-[0_20px_50px_rgba(0,0,0,0.2)]">
+      <motion.div
+        initial={{ opacity: 0, y: 28, scale: 0.98 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 0.56, ease: [0.22, 1, 0.36, 1] }}
+        className="border-beam-card rounded-2xl bg-alabaster text-bodyInk p-5 sm:p-6 shadow-[0_20px_50px_rgba(0,0,0,0.2)]"
+      >
         <AnimatePresence mode="wait">
           {submitted ? (
             <motion.div
@@ -333,7 +395,7 @@ export default function GravityFooter({ onNavigate }: GravityFooterProps) {
                     autoComplete="name"
                     required
                     placeholder="Your name"
-                    className="w-full rounded-xl border border-hairline bg-cream/60 px-3.5 py-2.5 text-sm text-forest placeholder:text-forestMuted focus:border-coral focus:outline-none"
+                    className="w-full rounded-xl border border-hairline bg-cream/60 px-3.5 py-2.5 text-sm text-forest placeholder:text-forestMuted focus:border-coral focus:shadow-[0_0_0_3px_rgba(255,127,80,0.18)] focus:outline-none transition-shadow"
                   />
                 </div>
                 <div>
@@ -350,7 +412,7 @@ export default function GravityFooter({ onNavigate }: GravityFooterProps) {
                     autoComplete="email"
                     required
                     placeholder="you@example.com"
-                    className="w-full rounded-xl border border-hairline bg-cream/60 px-3.5 py-2.5 text-sm text-forest placeholder:text-forestMuted focus:border-coral focus:outline-none"
+                    className="w-full rounded-xl border border-hairline bg-cream/60 px-3.5 py-2.5 text-sm text-forest placeholder:text-forestMuted focus:border-coral focus:shadow-[0_0_0_3px_rgba(255,127,80,0.18)] focus:outline-none transition-shadow"
                   />
                 </div>
               </div>
@@ -368,19 +430,21 @@ export default function GravityFooter({ onNavigate }: GravityFooterProps) {
                   rows={4}
                   required
                   placeholder={`Tell me about your ${inquiryType.toLowerCase()}...`}
-                  className="w-full rounded-xl border border-hairline bg-cream/60 px-3.5 py-2.5 text-sm text-forest placeholder:text-forestMuted focus:border-coral focus:outline-none resize-none"
+                  className="w-full rounded-xl border border-hairline bg-cream/60 px-3.5 py-2.5 text-sm text-forest placeholder:text-forestMuted focus:border-coral focus:shadow-[0_0_0_3px_rgba(255,127,80,0.18)] focus:outline-none transition-shadow resize-none"
                 />
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <button
+                <motion.button
                   type="submit"
                   disabled={sending}
+                  whileHover={{ scale: 1.025 }}
+                  whileTap={{ scale: 0.97 }}
                   className="coral-magnetic-glow inline-flex items-center gap-1.5 rounded-full bg-forest px-6 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-cream hover:bg-coral hover:text-coralInk transition-colors disabled:opacity-60"
                 >
                   {sending ? "Sending..." : "Send Message"}
                   <ArrowUpRight size={13} aria-hidden="true" />
-                </button>
+                </motion.button>
                 {errorMsg && (
                   <p role="status" className="font-mono text-xs text-coralDeep">
                     {errorMsg}
@@ -390,18 +454,24 @@ export default function GravityFooter({ onNavigate }: GravityFooterProps) {
             </motion.form>
           )}
         </AnimatePresence>
-      </div>
+      </motion.div>
 
-      <div className="mt-8 pt-5 border-t border-cream/15 flex flex-wrap items-center justify-between gap-3 font-mono text-[10.5px] text-cream/70">
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.45 }}
+        className="mt-8 pt-5 border-t border-cream/15 flex flex-wrap items-center justify-between gap-3 font-mono text-[10.5px] text-cream/70"
+      >
         <span>&copy; {new Date().getFullYear()} {IDENTITY.name}</span>
         <button
           type="button"
           onClick={() => onNavigate("#top")}
-          className="inline-flex items-center gap-1 text-cream hover:text-coral transition-colors"
+          className="group inline-flex items-center gap-1 text-cream hover:text-coral transition-colors"
         >
-          Back to top <ArrowUp size={12} aria-hidden="true" />
+          Back to top <ArrowUp size={12} className="transition-transform duration-200 group-hover:-translate-y-1" aria-hidden="true" />
         </button>
-      </div>
+      </motion.div>
 
       <AnimatePresence>
         {copied && (
