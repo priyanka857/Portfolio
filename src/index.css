@@ -4,9 +4,9 @@
 
 :root {
   color-scheme: dark;
-  --obsidian: #050508;
+  --obsidian: #040406;
   --indigo: #6366F1;
-  --cyan: #22D3EE;
+  --cyan: #38BDF8;
   --text: #F4F5FA;
   --muted: #A1A7BD;
 }
@@ -172,7 +172,7 @@ body {
   transition: opacity 0.35s ease;
   background: radial-gradient(
     420px circle at var(--mx) var(--my),
-    rgba(34, 211, 238, 0.14),
+    rgba(56, 189, 248, 0.14),
     rgba(99, 102, 241, 0.09) 42%,
     transparent 72%
   );
@@ -199,9 +199,9 @@ body {
   background: conic-gradient(
     from var(--aurora-angle),
     rgba(99, 102, 241, 0.85),
-    rgba(34, 211, 238, 0.9),
+    rgba(56, 189, 248, 0.92),
     rgba(99, 102, 241, 0.2),
-    rgba(34, 211, 238, 0.85),
+    rgba(56, 189, 248, 0.88),
     rgba(99, 102, 241, 0.85)
   );
   animation: spinAuroraBorder 6s linear infinite;

@@ -22,9 +22,7 @@ export default function Preloader({ onComplete }) {
     let rafId = 0;
 
     const tick = (now) => {
-      const elapsed = now - start;
-      const t = Math.min(elapsed / duration, 1);
-      // Smooth cubic ease-out counter
+      const t = Math.min((now - start) / duration, 1);
       const eased = 1 - Math.pow(1 - t, 3);
       setProgress(Math.round(eased * 100));
 
@@ -38,7 +36,7 @@ export default function Preloader({ onComplete }) {
         }, 280);
         window.setTimeout(() => {
           setDone(true);
-        }, 820);
+        }, 840);
       }
     };
 
@@ -58,41 +56,43 @@ export default function Preloader({ onComplete }) {
         aria-hidden="true"
         className="fixed inset-0 z-[300] pointer-events-none flex flex-col"
       >
-        {/* Top shutter curtain */}
+        {/* Top shutter */}
         <motion.div
           initial={{ y: "0%" }}
           animate={{ y: splitting ? "-100%" : "0%" }}
-          transition={{ duration: 0.72, ease: CURTAIN_EASE }}
-          className="relative h-1/2 w-full bg-[#050508] overflow-hidden border-b border-white/[0.04]"
+          transition={{ duration: 0.74, ease: CURTAIN_EASE }}
+          className="relative h-1/2 w-full bg-[#040406] border-b border-white/[0.04]"
         />
 
-        {/* Bottom shutter curtain */}
+        {/* Bottom shutter */}
         <motion.div
           initial={{ y: "0%" }}
           animate={{ y: splitting ? "100%" : "0%" }}
-          transition={{ duration: 0.72, ease: CURTAIN_EASE }}
-          className="relative h-1/2 w-full bg-[#050508] overflow-hidden border-t border-white/[0.04]"
+          transition={{ duration: 0.74, ease: CURTAIN_EASE }}
+          className="relative h-1/2 w-full bg-[#040406] border-t border-white/[0.04]"
         />
 
-        {/* Centered horizontal #22D3EE progress line + Syne counter */}
+        {/* Centered laser progress line + large Syne monospace counter */}
         <motion.div
-          animate={{ opacity: splitting ? 0 : 1, scale: splitting ? 1.04 : 1 }}
-          transition={{ duration: 0.25 }}
+          animate={{ opacity: splitting ? 0 : 1, scale: splitting ? 1.03 : 1 }}
+          transition={{ duration: 0.24 }}
           className="fixed inset-x-0 top-1/2 -translate-y-1/2 z-10 flex flex-col items-center px-6 md:px-12"
         >
-          <div className="mb-4 flex w-full max-w-[440px] items-baseline justify-between">
-            <span className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-muted">
-              Priyanka Pandiyan
+          <div className="mb-4 flex w-full max-w-[520px] items-end justify-between gap-4">
+            <span className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-muted pb-1.5">
+              Priyanka Pandiyan &bull; Boot
             </span>
-            <span className="font-display font-extrabold text-3xl md:text-4xl tracking-[-0.04em] text-[#F4F5FA] tabular-nums">
+            <span className="font-display font-extrabold text-5xl sm:text-6xl tracking-[-0.05em] leading-none text-[#F4F5FA] tabular-nums">
               {String(progress).padStart(2, "0")}
-              <span className="text-[#22D3EE] text-xl md:text-2xl ml-0.5">%</span>
+              <span className="font-mono text-2xl sm:text-3xl text-[#38BDF8] ml-0.5">
+                %
+              </span>
             </span>
           </div>
 
-          <div className="h-[1.5px] w-full max-w-[440px] bg-white/10 overflow-hidden">
+          <div className="h-[1px] w-full max-w-[520px] bg-white/10 overflow-hidden">
             <div
-              className="h-full bg-[#22D3EE] origin-left will-change-transform shadow-[0_0_16px_rgba(34,211,238,0.85)]"
+              className="h-full bg-[#38BDF8] origin-left will-change-transform shadow-[0_0_18px_rgba(56,189,248,0.95)]"
               style={{ transform: `scaleX(${progress / 100})` }}
             />
           </div>

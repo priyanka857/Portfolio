@@ -4,10 +4,11 @@ export default {
   theme: {
     extend: {
       colors: {
-        obsidian: "#050508",
-        surface: "#0B0C14",
+        obsidian: "#040406",
+        surface: "#090A12",
+        laser: "#38BDF8",
         auroraIndigo: "#6366F1",
-        auroraCyan: "#22D3EE",
+        auroraCyan: "#38BDF8",
         muted: "#A1A7BD",
       },
       fontFamily: {

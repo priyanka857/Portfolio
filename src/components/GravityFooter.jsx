@@ -39,7 +39,7 @@ function MagneticButton({ children, href, className = "", dataCursor, ariaLabel 
   );
 }
 
-export default function MagneticFooter({ onNavigate }) {
+export default function GravityFooter({ onNavigate }) {
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
   const [sending, setSending] = useState(false);
@@ -86,7 +86,7 @@ export default function MagneticFooter({ onNavigate }) {
       form.reset();
       setStatus({
         type: "ok",
-        msg: "Message received — I'll get back to you soon.",
+        msg: "Message received — I will respond shortly.",
       });
     } catch {
       setStatus({
@@ -104,8 +104,8 @@ export default function MagneticFooter({ onNavigate }) {
       className="relative z-10 min-h-screen flex flex-col justify-between pt-24 pb-10 overflow-hidden"
     >
       <div className="mx-auto w-full max-w-[1320px] px-6 md:px-10 my-auto">
-        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-cyan-300 mb-5">
-          04 / Contact
+        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-sky-400 mb-5">
+          05 / Contact
         </p>
 
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10 mb-16">
@@ -113,7 +113,7 @@ export default function MagneticFooter({ onNavigate }) {
             Let&rsquo;s build
             <br />
             something{" "}
-            <span className="aurora-gradient-text bg-gradient-to-r from-indigo-400 via-cyan-300 to-indigo-400 bg-clip-text text-transparent">
+            <span className="aurora-gradient-text bg-gradient-to-r from-indigo-400 via-sky-300 to-indigo-400 bg-clip-text text-transparent">
               extraordinary.
             </span>
           </h2>
@@ -122,29 +122,28 @@ export default function MagneticFooter({ onNavigate }) {
             href={`mailto:${IDENTITY.email}`}
             ariaLabel={`Email ${IDENTITY.email}`}
             dataCursor="MAIL ↗"
-            className="h-32 w-32 md:h-40 md:w-40 rounded-full bg-gradient-to-tr from-indigo-500 via-cyan-400 to-indigo-500 aurora-gradient-text text-[#050508] font-mono text-[11px] font-semibold uppercase tracking-[0.14em] flex flex-col items-center justify-center gap-1 shrink-0 shadow-[0_0_48px_-10px_rgba(34,211,238,0.6)]"
+            className="h-32 w-32 md:h-40 md:w-40 rounded-full bg-gradient-to-tr from-indigo-500 via-sky-400 to-indigo-500 aurora-gradient-text text-[#040406] font-mono text-[11px] font-semibold uppercase tracking-[0.14em] flex flex-col items-center justify-center gap-1 shrink-0 shadow-[0_0_48px_-10px_rgba(56,189,248,0.65)]"
           >
             <span>Say Hello</span>
             <ArrowUpRight size={18} aria-hidden="true" />
           </MagneticButton>
         </div>
 
-        {/* Direct Coordinates */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-5 space-y-6">
             <div className="flex flex-wrap gap-2">
-              <span className="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-cyan-200">
-                Full-Time SDE / Full-Stack Roles
+              <span className="rounded-full border border-sky-400/30 bg-sky-400/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-sky-200">
+                Full-Time SDE Roles
               </span>
               <span className="rounded-full border border-indigo-400/30 bg-indigo-500/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-indigo-200">
-                Freelance Web Development
+                Freelance Projects
               </span>
             </div>
 
             <p className="text-[15.5px] leading-relaxed text-muted max-w-md">
-              Available for <strong className="text-[#F4F5FA] font-medium">Full-Time SDE / Full-Stack Roles</strong>{" "}
-              and <strong className="text-[#F4F5FA] font-medium">Freelance Web Development</strong>{" "}
-              (MERN web apps, responsive business sites, dashboards, and REST APIs)
+              Available for <strong className="text-[#F4F5FA] font-medium">Full-Time SDE Roles</strong>{" "}
+              and <strong className="text-[#F4F5FA] font-medium">Freelance Projects</strong>{" "}
+              (MERN applications, responsive websites, REST APIs, and applied AI interfaces)
               from Coimbatore or remote.
             </p>
 
@@ -156,14 +155,14 @@ export default function MagneticFooter({ onNavigate }) {
               className="w-full flex items-center justify-between gap-4 rounded-2xl px-5 py-4 text-left"
             >
               <div className="relative z-10 min-w-0">
-                <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-cyan-300 mb-1">
+                <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-sky-400 mb-1">
                   One-click copy email
                 </span>
                 <span className="block font-mono text-sm md:text-[15px] text-[#F4F5FA] truncate">
                   {IDENTITY.email}
                 </span>
               </div>
-              <span className="relative z-10 shrink-0 text-cyan-300">
+              <span className="relative z-10 shrink-0 text-sky-400">
                 {copied ? <Check size={18} aria-hidden="true" /> : <Copy size={17} aria-hidden="true" />}
               </span>
             </SpotlightCard>
@@ -171,7 +170,7 @@ export default function MagneticFooter({ onNavigate }) {
             <div className="divide-y divide-white/10 border-y border-white/10 font-mono text-xs uppercase tracking-[0.12em]">
               <a
                 href={IDENTITY.phoneHref}
-                className="flex items-center justify-between py-4 text-[#E4E7F2] hover:text-cyan-300 transition-colors"
+                className="flex items-center justify-between py-4 text-[#E4E7F2] hover:text-sky-400 transition-colors"
               >
                 <span>{IDENTITY.phone}</span>
                 <span className="text-muted">Phone</span>
@@ -186,7 +185,7 @@ export default function MagneticFooter({ onNavigate }) {
                 rel="noopener noreferrer"
                 data-cursor="LINK ↗"
                 aria-label="Priyanka Pandiyan on LinkedIn"
-                className="flex items-center justify-between py-4 text-[#E4E7F2] hover:text-cyan-300 transition-colors"
+                className="flex items-center justify-between py-4 text-[#E4E7F2] hover:text-sky-400 transition-colors"
               >
                 <span>LinkedIn</span>
                 <ArrowUpRight size={14} aria-hidden="true" />
@@ -197,7 +196,7 @@ export default function MagneticFooter({ onNavigate }) {
                 rel="noopener noreferrer"
                 data-cursor="CODE ↗"
                 aria-label="Priyanka Pandiyan on GitHub"
-                className="flex items-center justify-between py-4 text-[#E4E7F2] hover:text-cyan-300 transition-colors"
+                className="flex items-center justify-between py-4 text-[#E4E7F2] hover:text-sky-400 transition-colors"
               >
                 <span>GitHub</span>
                 <ArrowUpRight size={14} aria-hidden="true" />
@@ -205,7 +204,6 @@ export default function MagneticFooter({ onNavigate }) {
             </div>
           </div>
 
-          {/* Sleek Glassmorphic Contact Form (Netlify Forms) */}
           <SpotlightCard
             as="form"
             name="contact"
@@ -226,55 +224,55 @@ export default function MagneticFooter({ onNavigate }) {
             <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
                 <label
-                  htmlFor="aurora-name"
+                  htmlFor="contact-name"
                   className="block font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted mb-2"
                 >
                   Name
                 </label>
                 <input
-                  id="aurora-name"
+                  id="contact-name"
                   name="name"
                   type="text"
                   autoComplete="name"
                   required
                   placeholder="Your name"
-                  className="w-full rounded-xl border border-white/10 bg-obsidian/60 px-4 py-3 text-sm text-[#F4F5FA] placeholder:text-muted focus:border-cyan-400/60 focus:outline-none transition-colors"
+                  className="w-full rounded-xl border border-white/10 bg-[#040406]/70 px-4 py-3 text-sm text-[#F4F5FA] placeholder:text-muted focus:border-sky-400/70 focus:outline-none transition-colors"
                 />
               </div>
 
               <div>
                 <label
-                  htmlFor="aurora-email"
+                  htmlFor="contact-email"
                   className="block font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted mb-2"
                 >
                   Email
                 </label>
                 <input
-                  id="aurora-email"
+                  id="contact-email"
                   name="email"
                   type="email"
                   autoComplete="email"
                   required
                   placeholder="you@example.com"
-                  className="w-full rounded-xl border border-white/10 bg-obsidian/60 px-4 py-3 text-sm text-[#F4F5FA] placeholder:text-muted focus:border-cyan-400/60 focus:outline-none transition-colors"
+                  className="w-full rounded-xl border border-white/10 bg-[#040406]/70 px-4 py-3 text-sm text-[#F4F5FA] placeholder:text-muted focus:border-sky-400/70 focus:outline-none transition-colors"
                 />
               </div>
             </div>
 
             <div className="relative z-10">
               <label
-                htmlFor="aurora-message"
+                htmlFor="contact-message"
                 className="block font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted mb-2"
               >
                 Message
               </label>
               <textarea
-                id="aurora-message"
+                id="contact-message"
                 name="message"
                 rows={4}
                 required
-                placeholder="Tell me about the role or project..."
-                className="w-full rounded-xl border border-white/10 bg-obsidian/60 px-4 py-3 text-sm text-[#F4F5FA] placeholder:text-muted focus:border-cyan-400/60 focus:outline-none resize-none transition-colors"
+                placeholder="Tell me about the SDE role or freelance project..."
+                className="w-full rounded-xl border border-white/10 bg-[#040406]/70 px-4 py-3 text-sm text-[#F4F5FA] placeholder:text-muted focus:border-sky-400/70 focus:outline-none resize-none transition-colors"
               />
             </div>
 
@@ -283,7 +281,7 @@ export default function MagneticFooter({ onNavigate }) {
                 type="submit"
                 disabled={sending}
                 data-cursor="SEND ↗"
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-indigo-500 to-cyan-400 px-7 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#050508] shadow-[0_0_28px_-6px_rgba(34,211,238,0.5)] hover:shadow-[0_0_36px_-4px_rgba(99,102,241,0.75)] transition-shadow disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-indigo-500 to-sky-400 px-7 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#040406] shadow-[0_0_28px_-6px_rgba(56,189,248,0.55)] hover:shadow-[0_0_36px_-4px_rgba(99,102,241,0.75)] transition-shadow disabled:opacity-60"
               >
                 {sending ? "Sending..." : "Send Message"}
                 <ArrowUpRight size={14} aria-hidden="true" />
@@ -293,7 +291,7 @@ export default function MagneticFooter({ onNavigate }) {
                 <p
                   role="status"
                   className={`font-mono text-[11.5px] ${
-                    status.type === "ok" ? "text-cyan-300" : "text-[#F4F5FA]"
+                    status.type === "ok" ? "text-sky-300" : "text-[#F4F5FA]"
                   }`}
                 >
                   {status.msg}
@@ -304,7 +302,6 @@ export default function MagneticFooter({ onNavigate }) {
         </div>
       </div>
 
-      {/* Bottom Colophon */}
       <div className="mx-auto w-full max-w-[1320px] px-6 md:px-10 mt-20 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted">
         <span>
           &copy; {new Date().getFullYear()} {IDENTITY.name} &mdash; All Rights Reserved
@@ -314,13 +311,12 @@ export default function MagneticFooter({ onNavigate }) {
           onClick={() => onNavigate?.("#hero")}
           data-cursor="TOP ↑"
           aria-label="Scroll back to top"
-          className="inline-flex items-center gap-1.5 text-[#F4F5FA] hover:text-cyan-300 transition-colors"
+          className="inline-flex items-center gap-1.5 text-[#F4F5FA] hover:text-sky-400 transition-colors"
         >
           Back to top <ArrowUp size={13} aria-hidden="true" />
         </button>
       </div>
 
-      {/* Animated Toast Alert */}
       <AnimatePresence>
         {(copied || copyError) && (
           <motion.div
@@ -331,8 +327,8 @@ export default function MagneticFooter({ onNavigate }) {
             role="status"
             className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-[180] flex items-center gap-2.5 rounded-full px-5 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] shadow-[0_12px_36px_rgba(0,0,0,0.65)] ${
               copyError
-                ? "bg-white text-[#050508]"
-                : "bg-gradient-to-r from-indigo-500 to-cyan-400 text-[#050508]"
+                ? "bg-white text-[#040406]"
+                : "bg-gradient-to-r from-indigo-500 to-sky-400 text-[#040406]"
             }`}
           >
             {copyError ? (

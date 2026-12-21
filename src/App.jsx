@@ -8,9 +8,9 @@ import AuroraBackdrop from "./components/AuroraBackdrop";
 import CustomCursor from "./components/CustomCursor";
 import Navbar from "./components/Navbar";
 import ShaderHero from "./components/ShaderHero";
-import ProjectsShowcase from "./components/ProjectsShowcase";
-import ResearchAndExperience from "./components/ResearchAndExperience";
-import MagneticFooter from "./components/MagneticFooter";
+import CinemaProjects from "./components/CinemaProjects";
+import EditorialLedger from "./components/EditorialLedger";
+import GravityFooter from "./components/GravityFooter";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -55,7 +55,6 @@ export default function App() {
   const handleNavigate = useCallback((href) => {
     const target = document.querySelector(href);
     if (!target) return;
-    // Target GSAP pin-spacer when jumping to the pinned #work gallery so it lands at 01 / 04
     const scrollTarget = target.parentElement?.classList?.contains("pin-spacer")
       ? target.parentElement
       : target;
@@ -76,7 +75,7 @@ export default function App() {
       <div className="relative min-h-screen bg-obsidian text-[#F4F5FA]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[320] focus:rounded-full focus:bg-cyan-400 focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-[#050508]"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[320] focus:rounded-full focus:bg-sky-400 focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-[#040406]"
         >
           Skip to main content
         </a>
@@ -92,11 +91,11 @@ export default function App() {
             velocityRef={velocityRef}
             onNavigate={handleNavigate}
           />
-          <ProjectsShowcase lenisRef={lenisRef} />
-          <ResearchAndExperience />
+          <CinemaProjects lenisRef={lenisRef} />
+          <EditorialLedger />
         </main>
 
-        <MagneticFooter onNavigate={handleNavigate} />
+        <GravityFooter onNavigate={handleNavigate} />
       </div>
     </MotionConfig>
   );
