@@ -93,8 +93,8 @@ export default function StickyStage({
       </div>
 
       {/* Center Stage: Fraunces Kinetic Headline + Liquid-Morphing Portrait */}
-      <div className="relative z-10 my-5 lg:my-auto flex flex-col gap-4">
-        <div>
+      <div className="relative z-10 my-5 lg:my-auto grid grid-cols-1 sm:grid-cols-[1fr_auto] items-center gap-6 lg:flex lg:flex-col lg:items-stretch lg:gap-4">
+        <div className="min-w-0">
           <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-forestMuted mb-1.5">
             Available for Full-Stack Roles &amp; Freelance
           </p>
@@ -133,11 +133,11 @@ export default function StickyStage({
             my.set(0);
           }}
           style={{ perspective: 900 }}
-          className="relative flex flex-wrap sm:flex-nowrap items-center gap-4 sm:gap-5"
+          className="relative flex flex-row sm:flex-col lg:flex-row items-center sm:items-start lg:items-center gap-4 sm:gap-4 lg:gap-5"
         >
           <motion.div
             style={{ rotateX: rotX, rotateY: rotY, transformStyle: "preserve-3d" }}
-            className="relative h-28 w-28 xl:h-36 xl:w-36 shrink-0"
+            className="relative h-28 w-28 sm:h-32 sm:w-32 lg:h-28 lg:w-28 xl:h-36 xl:w-36 shrink-0"
           >
             {/* Outer subtle Coral ring */}
             <div
@@ -180,11 +180,11 @@ export default function StickyStage({
       </div>
 
       {/* Apple-Style Spring Magnifying Dock + Stream Progress Hairline */}
-      <div className="relative z-10 space-y-3">
+      <div className="relative z-10 mt-4 lg:mt-0 lg:space-y-3">
         <nav
           aria-label="Quick stage dock"
           onPointerLeave={() => setHoveredDockIdx(null)}
-          className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-hairline bg-alabaster/95 backdrop-blur-md p-1.5 shadow-[0_14px_34px_-16px_rgba(45,73,59,0.28)]"
+          className="hidden lg:flex flex-wrap items-center gap-1.5 rounded-2xl border border-hairline bg-alabaster/95 backdrop-blur-md p-1.5 shadow-[0_14px_34px_-16px_rgba(45,73,59,0.28)]"
         >
           {DOCK_LINKS.map((item, idx) => {
             const isActive = activeSection === item.id;
