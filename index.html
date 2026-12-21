@@ -3,39 +3,40 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#7c3aed" />
+    <meta name="theme-color" content="#070913" />
     <meta
       name="description"
-      content="Priyanka Pandiyan — MERN Stack Developer, Full-Stack Developer, C++ Tutor & Freelancer. MCA Student (2025–2027) building full-stack web apps, REST APIs, and deep learning research."
+      content="Priyanka Pandiyan — MERN Stack Developer, Full-Stack Developer, C++ Tutor & Freelancer. MCA Student (2025–2027) in Coimbatore building full-stack web apps, REST APIs, and ISBN-published deep learning research."
     />
-    <title>Priyanka Pandiyan | MERN Stack Developer • Full-Stack • C++ Tutor • Freelancer</title>
+    <title>Priyanka Pandiyan | MERN Stack Developer &bull; Full-Stack &bull; C++ Tutor &bull; Freelancer</title>
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="./assets/priyanka-logo.png" />
 
-    <!-- Open Graph / social share preview (WhatsApp, LinkedIn, etc.) -->
+    <!-- Open Graph / social share preview -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Priyanka Pandiyan | MERN Stack Developer" />
+    <meta property="og:title" content="Priyanka Pandiyan | MERN Stack Developer • Full-Stack • C++ Tutor • Freelancer" />
     <meta
       property="og:description"
-      content="MERN Stack Developer, Full-Stack Developer, C++ Tutor & Freelancer building full-stack web apps, REST APIs, and responsive UIs."
+      content="MERN Stack Developer, Full-Stack Developer, C++ Tutor & Freelancer building scalable web applications and deep learning systems."
     />
     <meta property="og:image" content="./assets/mainabout.jpg" />
     <meta property="og:url" content="https://priyanka857.github.io/" />
 
     <!-- Twitter card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Priyanka Pandiyan | MERN Stack Developer" />
+    <meta name="twitter:title" content="Priyanka Pandiyan | MERN Stack Developer • Full-Stack • C++ Tutor • Freelancer" />
     <meta
       name="twitter:description"
-      content="MERN Stack Developer, Full-Stack Developer, C++ Tutor & Freelancer building full-stack web apps, REST APIs, and responsive UIs."
+      content="MERN Stack Developer, Full-Stack Developer, C++ Tutor & Freelancer building scalable web applications and deep learning systems."
     />
     <meta name="twitter:image" content="./assets/mainabout.jpg" />
 
+    <!-- Google Fonts: Plus Jakarta Sans + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link
@@ -50,10 +51,20 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
     />
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <!-- 2px Top Scroll Progress Bar -->
+    <div class="top-scroll-progress" aria-hidden="true">
+      <div class="top-scroll-progress-fill" id="scrollProgress"></div>
+    </div>
+
+    <!-- Slow-breathing ambient Luminous Blue & Aqua Splash glow orbs -->
+    <div class="ambient-orbs" aria-hidden="true">
+      <span class="ambient-orb orb-blue"></span>
+      <span class="ambient-orb orb-aqua"></span>
+    </div>
+
     <nav class="navbar navbar-expand-lg fixed-top" aria-label="Main navigation">
       <div class="container">
         <!-- Brand -->
@@ -65,8 +76,7 @@
           <span class="brand-logo">
             <img src="assets/priyanka-logo.png" alt="Priyanka Pandiyan Logo" />
           </span>
-
-          <span class="brand-name">Priyanka</span>
+          <span class="brand-name">Priyanka<span class="brand-dot">.</span></span>
         </a>
 
         <button
@@ -86,53 +96,65 @@
             <li class="nav-item">
               <a class="nav-link" href="#about">About</a>
             </li>
-
             <li class="nav-item">
               <a class="nav-link" href="#skills">Skills</a>
             </li>
-
             <li class="nav-item">
               <a class="nav-link" href="#services">Services</a>
             </li>
-
             <li class="nav-item">
               <a class="nav-link" href="#projects">Projects</a>
             </li>
-
             <li class="nav-item">
-              <a class="nav-link" href="#certifications">Certifications</a>
+              <a class="nav-link" href="#certifications">Research</a>
             </li>
-
             <li class="nav-item">
-              <a class="btn btn-nav" href="#contact">Contact</a>
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+            <li class="nav-item">
+              <a
+                class="btn btn-nav-resume"
+                href="./assets/PriyankaMern.pdf"
+                target="_blank"
+                rel="noopener"
+              >
+                Resume <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+              </a>
             </li>
           </ul>
         </div>
       </div>
-      <div class="scroll-progress-track" aria-hidden="true">
-        <div class="scroll-progress-fill" id="scrollProgress"></div>
-      </div>
     </nav>
 
     <main id="home">
+      <!-- HERO SECTION -->
       <section class="hero-section">
         <div class="container">
           <div class="row align-items-center g-5">
-            <div class="col-lg-6" data-aos="fade-right">
-              <p class="eyebrow">
-                MERN Stack Developer • Full-Stack Developer • C++ Tutor • Freelancer
+            <div class="col-lg-6 hero-copy-col">
+              <div class="status-pill hero-stagger">
+                <span class="status-dot" aria-hidden="true"></span>
+                Available for Full-Stack Roles &amp; Freelance Projects &bull; Coimbatore, India
+              </div>
+
+              <p class="eyebrow hero-stagger">
+                MERN Stack Developer &bull; Full-Stack Developer &bull; C++ Tutor &bull; Freelancer
               </p>
-              <h1>
-                Hi, I'm <span>Priyanka Pandiyan</span><br />
+
+              <h1 class="hero-stagger">
+                Hi, I'm <span class="gradient-text">Priyanka Pandiyan</span><br />
                 <strong id="typer" aria-live="polite">&nbsp;</strong>
               </h1>
-              <p class="hero-copy">
+
+              <p class="hero-copy hero-stagger">
                 I build modern, responsive web applications with clean
                 interfaces, scalable backend solutions, and user-focused
-                experiences.
+                experiences &mdash; alongside mentoring C++ learners and
+                publishing IoT deep learning research.
               </p>
-              <div class="hero-actions">
-                <a href="#projects" class="btn btn-primary-custom">
+
+              <div class="hero-actions hero-stagger">
+                <a href="#projects" class="btn btn-primary-custom btn-shimmer">
                   <i class="bi bi-grid-1x2-fill" aria-hidden="true"></i>
                   View Projects
                 </a>
@@ -152,36 +174,31 @@
                   Let's Talk
                 </a>
               </div>
-              <div class="hero-stats" aria-label="Portfolio highlights">
-                <div>
-                  <strong>10+</strong>
-                  <span>Projects</span>
-                </div>
 
-                <div>
-                  <strong>MERN</strong>
-                  <span>Stack</span>
+              <div class="hero-stats hero-stagger" aria-label="Portfolio highlights">
+                <div class="stat-box">
+                  <strong class="stat-num" data-target="10" data-suffix="+">10+</strong>
+                  <span>Projects Built</span>
                 </div>
-
-                <div>
-                  <strong>MCA</strong>
-                  <span>2027</span>
+                <div class="stat-box">
+                  <strong class="stat-num" data-target="1" data-pad="2">01</strong>
+                  <span>ISBN Paper</span>
+                </div>
+                <div class="stat-box">
+                  <strong class="stat-num" data-target="8.5" data-decimals="1">8.5</strong>
+                  <span>BCA CGPA</span>
                 </div>
               </div>
             </div>
 
-            <div class="col-lg-6" data-aos="zoom-in">
-              <div class="profile-stage">
+            <div class="col-lg-6 hero-visual-col">
+              <div class="profile-stage" id="heroTiltStage">
                 <div class="profile-card">
                   <img
                     src="./assets/formal.jpeg"
                     alt="Priyanka Pandiyan"
-                    loading="lazy"
-                    onerror="
-                      this.closest('.profile-card').classList.add(
-                        'image-missing',
-                      )
-                    "
+                    fetchpriority="high"
+                    onerror="this.closest('.profile-card').classList.add('image-missing')"
                   />
                 </div>
                 <div class="floating-panel panel-top">
@@ -198,10 +215,11 @@
         </div>
       </section>
 
+      <!-- ABOUT + EXPERIENCE & EDUCATION TIMELINE -->
       <section id="about" class="section-pad">
         <div class="container">
           <div class="row align-items-center g-5">
-            <div class="col-lg-5 about-photo-col" data-aos="fade-up">
+            <div class="col-lg-5 about-photo-col">
               <div class="about-photo">
                 <img
                   src="./assets/mainabout.jpg"
@@ -211,11 +229,11 @@
                 />
               </div>
             </div>
-            <div class="col-lg-7 about-text" data-aos="fade-left">
+            <div class="col-lg-7 about-text">
               <p class="section-kicker about-kicker">About me</p>
               <h2 class="about-title">
-                MCA student (2025&ndash;2027) and Full Stack Developer building
-                useful digital products.
+                MCA student (<span class="gradient-text">2025&ndash;2027</span>)
+                and Full Stack Developer building useful digital products.
               </h2>
               <p class="about-copy">
                 I'm Priyanka Pandiyan, an MCA student (2025&ndash;2027), MERN
@@ -230,134 +248,137 @@
                 <div><i class="bi bi-check2-circle"></i> MongoDB schemas</div>
                 <div><i class="bi bi-check2-circle"></i> Deployment ready</div>
               </div>
-              <a href="#contact" class="btn btn-primary-custom mt-4 about-cta">
+              <a href="#contact" class="btn btn-primary-custom btn-shimmer mt-4 about-cta">
                 <i class="bi bi-send-fill" aria-hidden="true"></i>
                 Work with me
               </a>
             </div>
           </div>
 
-          <div class="journey-subsection" id="journey">
-            <div class="journey-header">
-              <p class="section-kicker">Experience &amp; Education</p>
-              <h3>My teaching &amp; academic journey</h3>
+          <!-- 2-Column Frosted Glass Experience & Education Timeline -->
+          <div class="timeline-block" id="experience">
+            <div class="section-heading text-center mb-4">
+              <p class="section-kicker">Journey</p>
+              <h3 class="timeline-heading">Experience &amp; Education</h3>
             </div>
+
             <div class="row g-4">
-              <div class="col-lg-4 col-md-6">
-                <article class="journey-card is-current">
-                  <div class="journey-meta">
-                    <span class="journey-badge">
+              <div class="col-lg-6">
+                <div class="timeline-col glass-card">
+                  <div class="timeline-col-head">
+                    <span class="aqua-badge">
                       <i class="bi bi-briefcase-fill" aria-hidden="true"></i>
                       Experience
                     </span>
-                    <span class="journey-period">March 2026 &ndash; Present</span>
                   </div>
-                  <h4>C++ Tutor</h4>
-                  <p class="journey-org">Cybernaut Ed Tech, Karur</p>
-                  <p class="journey-desc">
-                    Teaching C++ programming, OOP, logic building, and debugging
-                    to school and college students through practical examples.
-                  </p>
-                </article>
+
+                  <div class="timeline-item">
+                    <span class="timeline-node is-live" aria-hidden="true"></span>
+                    <div class="timeline-content">
+                      <span class="timeline-date">March 2026 &ndash; Present</span>
+                      <h4>C++ Tutor</h4>
+                      <p class="timeline-org">Cybernaut Ed Tech, Karur</p>
+                      <ul class="timeline-bullets">
+                        <li>Teaching C++ programming fundamentals, OOP, and logic building to school &amp; college students.</li>
+                        <li>Guiding learners through hands-on coding practice, debugging, and problem-solving.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div class="col-lg-4 col-md-6">
-                <article class="journey-card">
-                  <div class="journey-meta">
-                    <span class="journey-badge">
+
+              <div class="col-lg-6">
+                <div class="timeline-col glass-card">
+                  <div class="timeline-col-head">
+                    <span class="aqua-badge">
                       <i class="bi bi-mortarboard-fill" aria-hidden="true"></i>
                       Education
                     </span>
-                    <span class="journey-period">2025&ndash;2027 &bull; Pursuing</span>
                   </div>
-                  <h4>MCA</h4>
-                  <p class="journey-org">
-                    RVS College of Engineering and Technology, Coimbatore
-                  </p>
-                  <p class="journey-desc">
-                    Master of Computer Applications focusing on full-stack web
-                    engineering, software architecture, and applied deep learning.
-                  </p>
-                </article>
-              </div>
-              <div class="col-lg-4 col-md-12">
-                <article class="journey-card">
-                  <div class="journey-meta">
-                    <span class="journey-badge">
-                      <i class="bi bi-award-fill" aria-hidden="true"></i>
-                      Education
-                    </span>
-                    <span class="journey-period">8.5/10 CGPA</span>
+
+                  <div class="timeline-item">
+                    <span class="timeline-node is-live" aria-hidden="true"></span>
+                    <div class="timeline-content">
+                      <span class="timeline-date">2025&ndash;2027 &bull; Pursuing</span>
+                      <h4>MCA</h4>
+                      <p class="timeline-org">RVS College of Engineering and Technology, Coimbatore</p>
+                    </div>
                   </div>
-                  <h4>BCA</h4>
-                  <p class="journey-org">Madurai Kamaraj University</p>
-                  <p class="journey-desc">
-                    Bachelor of Computer Applications graduated with distinction
-                    (2022&ndash;2025), building strong computer science fundamentals.
-                  </p>
-                </article>
+
+                  <div class="timeline-item">
+                    <span class="timeline-node" aria-hidden="true"></span>
+                    <div class="timeline-content">
+                      <span class="timeline-date">2022&ndash;2025 &bull; 8.5/10 CGPA</span>
+                      <h4>BCA</h4>
+                      <p class="timeline-org">Madurai Kamaraj University</p>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
+      <!-- SKILLS SECTION + DUAL-ROW INFINITE MARQUEE -->
       <section id="skills" class="section-pad soft-section">
         <div class="container">
-          <div class="section-heading" data-aos="fade-up">
+          <div class="section-heading">
             <p class="section-kicker">Tech stack</p>
-            <h2>Skills I use to build and ship</h2>
+            <h2>Skills I use to <span class="gradient-text">build and ship</span></h2>
           </div>
-          <div class="skill-grid" data-aos="fade-up">
-            <article class="skill-card">
+
+          <div class="skill-grid">
+            <article class="skill-card glass-card">
               <i class="devicon-html5-plain colored"></i><span>HTML</span
               ><small>Semantic structure</small>
               <span class="skill-bar" role="img" aria-label="Proficiency 90 percent">
                 <span class="skill-bar-fill" style="--level: 90%"></span>
               </span>
             </article>
-            <article class="skill-card">
+            <article class="skill-card glass-card">
               <i class="devicon-css3-plain colored"></i><span>CSS</span
               ><small>Responsive styling</small>
               <span class="skill-bar" role="img" aria-label="Proficiency 85 percent">
                 <span class="skill-bar-fill" style="--level: 85%"></span>
               </span>
             </article>
-            <article class="skill-card">
-              <i class="devicon-javascript-plain colored"></i
-              ><span>JavaScript</span><small>Interactive UI</small>
+            <article class="skill-card glass-card">
+              <i class="devicon-javascript-plain colored"></i><span>JavaScript</span
+              ><small>Interactive UI</small>
               <span class="skill-bar" role="img" aria-label="Proficiency 80 percent">
                 <span class="skill-bar-fill" style="--level: 80%"></span>
               </span>
             </article>
-            <article class="skill-card">
+            <article class="skill-card glass-card">
               <i class="devicon-react-original colored"></i><span>React</span
               ><small>Component apps</small>
               <span class="skill-bar" role="img" aria-label="Proficiency 75 percent">
                 <span class="skill-bar-fill" style="--level: 75%"></span>
               </span>
             </article>
-            <article class="skill-card">
+            <article class="skill-card glass-card">
               <i class="devicon-nodejs-plain colored"></i><span>Node.js</span
               ><small>Server logic</small>
               <span class="skill-bar" role="img" aria-label="Proficiency 75 percent">
                 <span class="skill-bar-fill" style="--level: 75%"></span>
               </span>
             </article>
-            <article class="skill-card">
+            <article class="skill-card glass-card">
               <i class="devicon-express-original"></i><span>Express</span
               ><small>REST APIs</small>
               <span class="skill-bar" role="img" aria-label="Proficiency 70 percent">
                 <span class="skill-bar-fill" style="--level: 70%"></span>
               </span>
             </article>
-            <article class="skill-card">
+            <article class="skill-card glass-card">
               <i class="devicon-mongodb-plain colored"></i><span>MongoDB</span
               ><small>Data models</small>
               <span class="skill-bar" role="img" aria-label="Proficiency 70 percent">
                 <span class="skill-bar-fill" style="--level: 70%"></span>
               </span>
             </article>
-            <article class="skill-card">
+            <article class="skill-card glass-card">
               <i class="devicon-git-plain colored"></i><span>Git</span
               ><small>Version control</small>
               <span class="skill-bar" role="img" aria-label="Proficiency 75 percent">
@@ -365,32 +386,35 @@
               </span>
             </article>
           </div>
-          <div
-            class="tech-marquee"
-            aria-label="Technology stack marquee"
-            data-aos="fade-up"
-          >
-            <div class="tech-track">
-              <span>HTML</span><span>CSS</span><span>JavaScript</span
-              ><span>React</span><span>Node.js</span><span>Express</span
-              ><span>MongoDB</span><span>Git</span> <span>HTML</span
-              ><span>CSS</span><span>JavaScript</span><span>React</span
-              ><span>Node.js</span><span>Express</span><span>MongoDB</span
-              ><span>Git</span>
+
+          <!-- Dual-Row Infinite Velocity Marquee -->
+          <div class="dual-marquee" aria-label="Technology stack marquee">
+            <div class="tech-marquee row-left">
+              <div class="tech-track track-left">
+                <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React.js</span><span>Bootstrap</span><span>Node.js</span><span>Express.js</span><span>REST APIs</span><span>MongoDB</span><span>MySQL</span>
+                <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React.js</span><span>Bootstrap</span><span>Node.js</span><span>Express.js</span><span>REST APIs</span><span>MongoDB</span><span>MySQL</span>
+              </div>
+            </div>
+            <div class="tech-marquee row-right">
+              <div class="tech-track track-right">
+                <span>C</span><span>C++</span><span>Java</span><span>Python</span><span>PHP</span><span>SQL</span><span>Git</span><span>GitHub</span><span>VS Code</span><span>Netlify</span><span>Render</span>
+                <span>C</span><span>C++</span><span>Java</span><span>Python</span><span>PHP</span><span>SQL</span><span>Git</span><span>GitHub</span><span>VS Code</span><span>Netlify</span><span>Render</span>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
+      <!-- SERVICES SECTION -->
       <section id="services" class="section-pad">
         <div class="container">
-          <div class="section-heading" data-aos="fade-up">
+          <div class="section-heading">
             <p class="section-kicker">Services</p>
-            <h2>What I can build for you</h2>
+            <h2>What I can <span class="gradient-text">build for you</span></h2>
           </div>
           <div class="row g-4">
-            <div class="col-md-4" data-aos="fade-up">
-              <article class="service-card">
+            <div class="col-md-4">
+              <article class="service-card glass-card">
                 <i class="bi bi-window-sidebar"></i>
                 <h3>Web Development</h3>
                 <p>
@@ -399,8 +423,8 @@
                 </p>
               </article>
             </div>
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-              <article class="service-card">
+            <div class="col-md-4">
+              <article class="service-card glass-card">
                 <i class="bi bi-server"></i>
                 <h3>Backend APIs</h3>
                 <p>
@@ -409,8 +433,8 @@
                 </p>
               </article>
             </div>
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-              <article class="service-card">
+            <div class="col-md-4">
+              <article class="service-card glass-card">
                 <i class="bi bi-phone"></i>
                 <h3>UI Improvement</h3>
                 <p>
@@ -423,17 +447,23 @@
         </div>
       </section>
 
+      <!-- SELECTED PROJECTS (4 CORE + 6 MINI) -->
       <section id="projects" class="section-pad soft-section">
         <div class="container">
-          <div class="section-heading" data-aos="fade-up">
+          <div class="section-heading">
             <p class="section-kicker">Selected work</p>
-            <h2>Projects with live demos</h2>
+            <h2>Projects with <span class="gradient-text">live demos</span></h2>
+            <p class="section-sub">
+              Click any main project card to open its Architecture Deep-Dive.
+            </p>
           </div>
 
           <div class="project-grid">
-            <article class="project-card featured" data-aos="fade-up">
-              <img src="./assets/ecommerce.png" alt="E-commerce platform" loading="lazy" />
-              <div>
+            <article class="project-card glass-card" data-project="ecommerce" tabindex="0" role="button" aria-label="Open architecture deep-dive for Full-Stack E-Commerce Platform">
+              <div class="project-img-wrap">
+                <img src="./assets/ecommerce.png" alt="E-commerce platform" loading="lazy" />
+              </div>
+              <div class="project-body">
                 <div class="project-tags">
                   <span class="project-tag">React</span>
                   <span class="project-tag">Node.js</span>
@@ -444,29 +474,30 @@
                   Online store with products, cart flows, backend APIs, and
                   MongoDB data handling.
                 </p>
+                <span class="deep-dive-hint">Deep-Dive <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
                 <div class="project-actions">
                   <a
                     class="btn-live"
                     href="https://major-project-1-1-wpcw.onrender.com/"
                     target="_blank"
+                    rel="noopener"
                     ><i class="bi bi-box-arrow-up-right"></i> Live Demo</a
                   >
                   <a
                     href="https://github.com/priyanka857/Major-Project-1.git"
                     target="_blank"
+                    rel="noopener"
                     ><i class="bi bi-github"></i> Source</a
                   >
                 </div>
               </div>
             </article>
 
-            <article
-              class="project-card"
-              data-aos="fade-up"
-              data-aos-delay="50"
-            >
-              <img src="./assets/Socialmedia.png" alt="Social media app" loading="lazy" />
-              <div>
+            <article class="project-card glass-card" data-project="social" tabindex="0" role="button" aria-label="Open architecture deep-dive for Social Media Platform">
+              <div class="project-img-wrap">
+                <img src="./assets/Socialmedia.png" alt="Social media app" loading="lazy" />
+              </div>
+              <div class="project-body">
                 <div class="project-tags">
                   <span class="project-tag">React</span>
                   <span class="project-tag">Node.js</span>
@@ -474,32 +505,33 @@
                 </div>
                 <h3>Social Media Platform</h3>
                 <p>
-                  Authentication, profiles, feeds, and real-time chat-oriented
-                  features.
+                  Authentication, profiles, feeds, and backend-integrated user
+                  workflows.
                 </p>
+                <span class="deep-dive-hint">Deep-Dive <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
                 <div class="project-actions">
                   <a
                     class="btn-live"
                     href="https://socialmedia-frontend-jkwq.onrender.com/"
                     target="_blank"
+                    rel="noopener"
                     ><i class="bi bi-box-arrow-up-right"></i> Live Demo</a
                   >
                   <a
                     href="https://github.com/priyanka857/Major-Project-2"
                     target="_blank"
+                    rel="noopener"
                     ><i class="bi bi-github"></i> Source</a
                   >
                 </div>
               </div>
             </article>
 
-            <article
-              class="project-card"
-              data-aos="fade-up"
-              data-aos-delay="100"
-            >
-              <img src="./assets/Ddos.png" alt="DDoS detection app" loading="lazy" />
-              <div>
+            <article class="project-card glass-card" data-project="ddos" tabindex="0" role="button" aria-label="Open architecture deep-dive for DDoS Attack Detection App">
+              <div class="project-img-wrap">
+                <img src="./assets/Ddos.png" alt="DDoS detection app" loading="lazy" />
+              </div>
+              <div class="project-body">
                 <div class="project-tags">
                   <span class="project-tag">Python</span>
                   <span class="project-tag">CNN</span>
@@ -510,29 +542,30 @@
                   CNN and LSTM based detection workflow with interactive
                   Streamlit visuals.
                 </p>
+                <span class="deep-dive-hint">Deep-Dive <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
                 <div class="project-actions">
                   <a
                     class="btn-live"
                     href="https://ddos-project-9ssg.onrender.com"
                     target="_blank"
+                    rel="noopener"
                     ><i class="bi bi-box-arrow-up-right"></i> Live Demo</a
                   >
                   <a
                     href="https://github.com/priyanka857/DDos-Project"
                     target="_blank"
+                    rel="noopener"
                     ><i class="bi bi-github"></i> Source</a
                   >
                 </div>
               </div>
             </article>
 
-            <article
-              class="project-card"
-              data-aos="fade-up"
-              data-aos-delay="150"
-            >
-              <img src="./assets/Car.png" alt="Car booking system" loading="lazy" />
-              <div>
+            <article class="project-card glass-card" data-project="gotrip" tabindex="0" role="button" aria-label="Open architecture deep-dive for GoTrip Car Booking System">
+              <div class="project-img-wrap">
+                <img src="./assets/Car.png" alt="Car booking system" loading="lazy" />
+              </div>
+              <div class="project-body">
                 <div class="project-tags">
                   <span class="project-tag">MERN</span>
                   <span class="project-tag">Auth</span>
@@ -543,16 +576,19 @@
                   MERN booking app with user auth, vehicle management, and admin
                   workflow.
                 </p>
+                <span class="deep-dive-hint">Deep-Dive <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
                 <div class="project-actions">
                   <a
                     class="btn-live"
                     href="https://carfsd1.onrender.com/"
                     target="_blank"
+                    rel="noopener"
                     ><i class="bi bi-box-arrow-up-right"></i> Live Demo</a
                   >
                   <a
                     href="https://github.com/priyanka857/CarFSD.git"
                     target="_blank"
+                    rel="noopener"
                     ><i class="bi bi-github"></i> Source</a
                   >
                 </div>
@@ -560,98 +596,130 @@
             </article>
           </div>
 
-          <div class="mini-projects" data-aos="fade-up">
+          <div class="mini-projects">
             <h3>Mini projects</h3>
+            <p class="mini-note">Demos run on free hosting, so the first load may take about 30 seconds.</p>
             <div class="mini-list">
-              <a href="https://bookstore-kk1x.onrender.com/" target="_blank"
-                >Bookstore CRUD</a
-              >
-              <a href="https://weather-app-cnl9.onrender.com/" target="_blank"
-                >Weather App</a
-              >
-              <a href="https://gym-pfvh.onrender.com/" target="_blank"
-                >Gym Website</a
-              >
-              <a
-                href="https://mini-project-5-dkn9.onrender.com/"
-                target="_blank"
-                >To-do App</a
-              >
-              <a href="https://news-rpqk.onrender.com/" target="_blank"
-                >News App</a
-              >
-              <a href="https://movie-app-ql1l.onrender.com/" target="_blank"
-                >Movie Search</a
-              >
+              <a href="https://bookstore-kk1x.onrender.com/" target="_blank" rel="noopener">Bookstore CRUD <i class="bi bi-arrow-up-right"></i></a>
+              <a href="https://weather-app-cnl9.onrender.com/" target="_blank" rel="noopener">Weather App <i class="bi bi-arrow-up-right"></i></a>
+              <a href="https://gym-pfvh.onrender.com/" target="_blank" rel="noopener">Gym Website <i class="bi bi-arrow-up-right"></i></a>
+              <a href="https://mini-project-5-dkn9.onrender.com/" target="_blank" rel="noopener">To-do App <i class="bi bi-arrow-up-right"></i></a>
+              <a href="https://news-rpqk.onrender.com/" target="_blank" rel="noopener">News App <i class="bi bi-arrow-up-right"></i></a>
+              <a href="https://movie-app-ql1l.onrender.com/" target="_blank" rel="noopener">Movie Search <i class="bi bi-arrow-up-right"></i></a>
             </div>
           </div>
         </div>
       </section>
 
+      <!-- PROOF OF WORK & RESEARCH -->
       <section id="certifications" class="section-pad">
         <div class="container">
-          <div class="section-heading" data-aos="fade-up">
+          <div class="section-heading">
             <p class="section-kicker">Proof of work</p>
-            <h2>Certifications and research</h2>
+            <h2>Certifications and <span class="gradient-text">research</span></h2>
           </div>
-          <div class="row g-4">
-            <div class="col-lg-6" data-aos="fade-up">
-              <div class="info-panel">
-                <h3>Certifications</h3>
-                <ul>
-                  <li>NCC C Certificate</li>
-                  <li>Full Stack Developer - Guvi</li>
-                  <li>State Level Intercollegiate Meet Debug Winner</li>
-                </ul>
-              </div>
-            </div>
-            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-              <div class="info-panel research-spotlight">
-                <div class="research-badge-row">
-                  <span class="isbn-badge">
-                    <i class="bi bi-journal-bookmark-fill" aria-hidden="true"></i>
-                    ISBN: 978-93-90084-81-4
-                  </span>
-                  <span class="research-pill">Published Research</span>
+
+          <!-- Featured Top Research Spotlight Card with Animated Gradient Border -->
+          <div class="research-border-wrap mb-4">
+            <article class="info-panel glass-card research-spotlight">
+              <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                  <div class="research-badge-row">
+                    <span class="isbn-badge">
+                      <i class="bi bi-journal-bookmark-fill" aria-hidden="true"></i>
+                      ISBN: 978-93-90084-81-4
+                    </span>
+                    <span class="aqua-badge">Featured Publication</span>
+                  </div>
+                  <h3>DDoS Detection in IoT using Deep Ensemble Learning</h3>
+                  <p>
+                    Published Deep Ensemble IoT Security Research proposing an
+                    optimized CNN + LSTM deep ensemble architecture for accurate
+                    IoT DDoS attack detection, paired with an interactive
+                    Streamlit detection app.
+                  </p>
                 </div>
-                <h3>Research Publication</h3>
-                <p>
-                  <strong
-                    >DDoS Detection in IoT using Deep Ensemble Learning</strong
+                <div class="col-lg-4 text-lg-end">
+                  <a
+                    href="https://ddos-project-9ssg.onrender.com"
+                    target="_blank"
+                    rel="noopener"
+                    class="btn btn-primary-custom btn-shimmer"
                   >
-                  &mdash; Published Deep Ensemble IoT Security Research proposing
-                  an optimized CNN + LSTM deep ensemble model for accurate IoT
-                  DDoS detection, paired with an interactive Streamlit app.
-                </p>
-                <a
-                  href="https://ddos-project-9ssg.onrender.com"
-                  target="_blank"
-                  rel="noopener"
-                  class="research-link"
-                >
-                  <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
-                  View Detection App
-                </a>
+                    <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                    Launch Detection App
+                  </a>
+                </div>
               </div>
+            </article>
+          </div>
+
+          <!-- 3-Column Domino Stagger Credentials -->
+          <div class="row g-4 cert-domino-row">
+            <div class="col-md-4">
+              <article class="info-panel glass-card cert-domino-card">
+                <span class="aqua-badge mb-3">
+                  <i class="bi bi-patch-check-fill" aria-hidden="true"></i>
+                  Certification
+                </span>
+                <h3>Full Stack Developer &mdash; Guvi</h3>
+                <p>Hands-on certification covering frontend UI, Node.js/Express REST APIs, MongoDB, and deployment.</p>
+              </article>
+            </div>
+            <div class="col-md-4">
+              <article class="info-panel glass-card cert-domino-card">
+                <span class="aqua-badge mb-3">
+                  <i class="bi bi-trophy-fill" aria-hidden="true"></i>
+                  Award
+                </span>
+                <h3>State Level Intercollegiate Meet &mdash; Debug Winner</h3>
+                <p>Awarded winner for rapid code tracing, logic correction, and competitive debugging.</p>
+              </article>
+            </div>
+            <div class="col-md-4">
+              <article class="info-panel glass-card cert-domino-card">
+                <span class="aqua-badge mb-3">
+                  <i class="bi bi-shield-fill-check" aria-hidden="true"></i>
+                  Credential
+                </span>
+                <h3>NCC 'C' Certificate</h3>
+                <p>Highest National Cadet Corps certificate recognizing leadership, discipline, and teamwork.</p>
+              </article>
             </div>
           </div>
         </div>
       </section>
 
+      <!-- CONTACT SECTION -->
       <section id="contact" class="section-pad contact-section">
         <div class="container">
           <div class="row g-5 align-items-start">
-            <div class="col-lg-5" data-aos="fade-right">
+            <div class="col-lg-5 contact-left-col">
               <p class="section-kicker">Contact</p>
-              <h2>Let's build something useful.</h2>
+              <h2>Let's build something <span class="gradient-text">useful.</span></h2>
               <p>
-                Mail, call, or connect with me on LinkedIn/GitHub for web
-                development work and collaboration.
+                Available for Full-Stack roles, freelance web development, and
+                collaboration. Mail, call, or connect with me on LinkedIn or
+                GitHub.
               </p>
+
+              <button
+                type="button"
+                class="copy-email-btn"
+                id="copyEmailBtn"
+                data-email="priyankasuresh857@gmail.com"
+                aria-live="polite"
+              >
+                <span class="copy-email-text">
+                  <i class="bi bi-envelope" aria-hidden="true"></i>
+                  priyankasuresh857@gmail.com
+                </span>
+                <span class="copy-email-state" id="copyEmailState">
+                  <i class="bi bi-copy" aria-hidden="true"></i> Copy
+                </span>
+              </button>
+
               <div class="contact-links">
-                <a href="mailto:priyankasuresh857@gmail.com"
-                  ><i class="bi bi-envelope"></i> priyankasuresh857@gmail.com</a
-                >
                 <a href="tel:+918807906395"
                   ><i class="bi bi-telephone"></i> +91 8807906395</a
                 >
@@ -659,16 +727,18 @@
                 <a
                   href="https://linkedin.com/in/priyanka-s-a830a4301"
                   target="_blank"
+                  rel="noopener"
                   ><i class="bi bi-linkedin"></i> LinkedIn</a
                 >
-                <a href="https://github.com/priyanka857" target="_blank"
+                <a href="https://github.com/priyanka857" target="_blank" rel="noopener"
                   ><i class="bi bi-github"></i> GitHub</a
                 >
               </div>
             </div>
-            <div class="col-lg-7" data-aos="fade-left">
+
+            <div class="col-lg-7 contact-right-col">
               <form
-                class="contact-form"
+                class="contact-form glass-card"
                 action="https://formspree.io/f/YOUR_FORM_ID"
                 method="POST"
               >
@@ -680,6 +750,7 @@
                       name="name"
                       type="text"
                       autocomplete="name"
+                      placeholder="Your name"
                       class="form-control"
                       required
                     />
@@ -691,6 +762,7 @@
                       name="email"
                       type="email"
                       autocomplete="email"
+                      placeholder="you@example.com"
                       class="form-control"
                       required
                     />
@@ -701,14 +773,15 @@
                       id="message"
                       name="message"
                       rows="5"
+                      placeholder="Tell me about your role or project..."
                       class="form-control"
                       required
                     ></textarea>
                   </div>
                   <div class="col-12">
-                    <button class="btn btn-primary-custom w-100" type="submit">
+                    <button class="btn btn-primary-custom btn-shimmer w-100" type="submit">
                       <i class="bi bi-send-fill" aria-hidden="true"></i>
-                      Send Message
+                      Send Message <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
                     </button>
                     <p class="form-status" role="status" aria-live="polite"></p>
                   </div>
@@ -732,8 +805,64 @@
       </div>
     </footer>
 
+    <!-- Architecture Deep-Dive Modal -->
+    <div
+      class="arch-modal-backdrop"
+      id="archModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="archModalTitle"
+      hidden
+    >
+      <div class="arch-modal-panel glass-card">
+        <div class="arch-modal-head">
+          <div>
+            <span class="aqua-badge" id="archModalCategory">Architecture</span>
+            <h3 id="archModalTitle">Project Title</h3>
+          </div>
+          <button
+            type="button"
+            class="arch-modal-close"
+            id="archModalClose"
+            aria-label="Close architecture modal"
+          >
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="arch-modal-img-wrap">
+          <img id="archModalImg" src="" alt="" />
+        </div>
+
+        <div class="arch-modal-tags" id="archModalTags"></div>
+
+        <div class="arch-modal-sections">
+          <div class="arch-section">
+            <h4>01 / Problem Statement</h4>
+            <p id="archModalProblem"></p>
+          </div>
+          <div class="arch-section">
+            <h4>02 / System Architecture</h4>
+            <ul id="archModalArch"></ul>
+          </div>
+          <div class="arch-section">
+            <h4>03 / Engineering Outcome</h4>
+            <p id="archModalOutcome"></p>
+          </div>
+        </div>
+
+        <div class="arch-modal-actions">
+          <a id="archModalLive" href="#" target="_blank" rel="noopener" class="btn btn-primary-custom btn-shimmer">
+            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Open Live Demo
+          </a>
+          <a id="archModalSource" href="#" target="_blank" rel="noopener" class="btn btn-outline-custom">
+            <i class="bi bi-github" aria-hidden="true"></i> View Source
+          </a>
+        </div>
+      </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
