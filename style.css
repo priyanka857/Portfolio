@@ -1863,6 +1863,7 @@ html.lenis-active {
   will-change: transform;
 }
 
+.project-card::after,
 .skill-card::after,
 .service-card::after,
 .journey-card::after,
@@ -1870,14 +1871,15 @@ html.lenis-active {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 3;
   border-radius: inherit;
   padding: 1.5px;
   pointer-events: none;
   opacity: 0;
   background: radial-gradient(
-    240px circle at var(--glow-x, 50%) var(--glow-y, 50%),
-    rgba(124, 58, 237, 0.65),
-    rgba(20, 163, 154, 0.48) 45%,
+    260px circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    rgba(124, 58, 237, 0.72),
+    rgba(20, 163, 154, 0.52) 45%,
     transparent 75%
   );
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -1886,6 +1888,7 @@ html.lenis-active {
   transition: opacity 0.3s ease;
 }
 
+.project-card:hover::after,
 .skill-card:hover::after,
 .service-card:hover::after,
 .journey-card:hover::after,
