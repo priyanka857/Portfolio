@@ -2,6 +2,7 @@ import React, { useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
 import { ArrowUp, ArrowUpRight, Check, Copy, MapPin, Phone } from "lucide-react";
 import { IDENTITY } from "../data/portfolioData";
+import ScrambleEyebrow from "./ScrambleEyebrow";
 
 interface GravityFooterProps {
   onNavigate: (href: string) => void;
@@ -34,7 +35,7 @@ const MagneticCoralButton: React.FC<{ href: string; children: React.ReactNode }>
         y.set(0);
       }}
       style={{ x: sx, y: sy }}
-      className="h-28 w-28 sm:h-32 sm:w-32 rounded-full bg-coral text-coralInk font-mono text-[11px] font-semibold uppercase tracking-[0.1em] flex flex-col items-center justify-center gap-1 shrink-0 hover:bg-cream transition-colors shadow-[0_14px_36px_rgba(255,127,80,0.35)]"
+      className="coral-magnetic-glow h-28 w-28 sm:h-32 sm:w-32 rounded-full bg-coral text-coralInk font-mono text-[11px] font-semibold uppercase tracking-[0.1em] flex flex-col items-center justify-center gap-1 shrink-0 hover:bg-cream shadow-[0_14px_36px_rgba(255,127,80,0.35)]"
     >
       {children}
     </motion.a>
@@ -106,9 +107,7 @@ export default function GravityFooter({ onNavigate }: GravityFooterProps) {
     >
       <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
         <div>
-          <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-coral mb-2">
-            05 &mdash; Contact
-          </p>
+          <ScrambleEyebrow text="05 / CONTACT" className="text-coral" />
           <h2 className="font-serif font-semibold text-[clamp(2.2rem,4vw,3.4rem)] leading-[1] text-cream">
             Let&rsquo;s build <em className="italic font-normal text-coral">together.</em>
           </h2>

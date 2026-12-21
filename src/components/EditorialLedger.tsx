@@ -20,6 +20,7 @@ import {
 } from "../data/portfolioData";
 import type { TechGroupKey } from "../types/portfolio";
 import { CompassBadge, GeometricDivider } from "./GeometricMarks";
+import ScrambleEyebrow from "./ScrambleEyebrow";
 
 const TECH_ICONS: Record<TechGroupKey, React.FC<{ size?: number; className?: string }>> = {
   languages: Code2,
@@ -35,12 +36,12 @@ export default function EditorialLedger() {
 
       {/* Research Spotlight */}
       <section id="research" className="mb-16">
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-coralDeep mb-2">
-          03 &mdash; Research Spotlight
-        </p>
+        <ScrambleEyebrow text="03 / RESEARCH SPOTLIGHT" />
 
-        <article className="relative overflow-hidden rounded-3xl bg-forest text-cream p-7 sm:p-9 shadow-[0_24px_60px_-28px_rgba(27,46,36,0.52)]">
-          <CompassBadge className="pointer-events-none hidden sm:block absolute -top-6 -right-6 h-32 w-32 opacity-45" />
+        <article className="border-beam-card relative rounded-3xl bg-forest text-cream p-7 sm:p-9 shadow-[0_24px_60px_-28px_rgba(27,46,36,0.52)]">
+          <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl">
+            <CompassBadge className="hidden sm:block absolute -top-6 -right-6 h-32 w-32 opacity-45" />
+          </div>
 
           <div className="relative z-10">
             <span className="inline-flex items-center gap-2 rounded-full bg-coral px-3.5 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-coralInk mb-4">
@@ -83,9 +84,7 @@ export default function EditorialLedger() {
       {/* Kinetic Journey Timeline */}
       <section id="journey" className="space-y-10">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-coralDeep mb-2">
-            04 &mdash; Experience &amp; Education
-          </p>
+          <ScrambleEyebrow text="04 / EXPERIENCE & EDUCATION" />
           <h2 className="font-serif font-semibold text-[clamp(2rem,3.4vw,3rem)] leading-[1.04] tracking-[-0.03em] text-forest">
             Journey &amp; <em className="italic font-normal text-coralDeep">Stack</em>
           </h2>

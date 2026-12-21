@@ -6,6 +6,8 @@ import { ArrowUpRight, Github, Layers, X } from "lucide-react";
 import { CORE_PROJECTS } from "../data/portfolioData";
 import type { Project } from "../types/portfolio";
 import { CornerBrackets } from "./GeometricMarks";
+import ScrambleEyebrow from "./ScrambleEyebrow";
+import MagneticCta from "./MagneticCta";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -75,9 +77,7 @@ export default function CardPeelProjects({ onLockScroll }: CardPeelProjectsProps
   return (
     <section id="work" className="px-6 sm:px-9 lg:px-12 pt-16 pb-16">
       <div className="mb-10">
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-coralDeep mb-2">
-          01 &mdash; Selected Deck
-        </p>
+        <ScrambleEyebrow text="01 / SELECTED DECK" />
         <h2 className="font-serif font-semibold text-[clamp(2.2rem,3.8vw,3.35rem)] leading-[1.02] tracking-[-0.03em] text-forest">
           Physical <em className="italic font-normal text-coralDeep">Card-Peel</em> Works
         </h2>
@@ -110,7 +110,7 @@ export default function CardPeelProjects({ onLockScroll }: CardPeelProjectsProps
               zIndex: idx + 1,
               transformOrigin: "center top",
             }}
-            className="peel-card group lg:sticky relative rounded-3xl border border-hairline bg-alabaster p-5 sm:p-6 shadow-[0_24px_60px_-24px_rgba(45,73,59,0.28)] hover:border-coral transition-colors cursor-pointer will-change-transform"
+            className="peel-card border-beam-card group lg:sticky relative rounded-3xl border border-hairline bg-alabaster p-5 sm:p-6 shadow-[0_24px_60px_-24px_rgba(45,73,59,0.28)] hover:border-coral transition-colors cursor-pointer will-change-transform"
           >
             <CornerBrackets
               color={idx % 2 === 0 ? "#FF7F50" : "#2D493B"}
@@ -130,8 +130,8 @@ export default function CardPeelProjects({ onLockScroll }: CardPeelProjectsProps
               </span>
             </div>
 
-            {/* Artwork */}
-            <div className="overflow-hidden rounded-2xl border border-hairline bg-cream aspect-[16/9]">
+            {/* Artwork with inner specular light-reflection sweep */}
+            <div className="specular-img-wrap overflow-hidden rounded-2xl border border-hairline bg-cream aspect-[16/9]">
               <img
                 src={project.image}
                 alt={`${project.title} preview`}
@@ -167,14 +167,14 @@ export default function CardPeelProjects({ onLockScroll }: CardPeelProjectsProps
                 onClick={(e) => e.stopPropagation()}
               >
                 <div className="flex items-center gap-3">
-                  <a
+                  <MagneticCta
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-forest px-4 py-2 font-mono text-[10.5px] uppercase tracking-[0.08em] text-cream hover:bg-forestDeep transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-coral px-4 py-2 font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-coralInk hover:bg-forest hover:text-cream"
                   >
-                    Live Demo <ArrowUpRight size={13} className="text-coral" aria-hidden="true" />
-                  </a>
+                    Live Demo <ArrowUpRight size={13} aria-hidden="true" />
+                  </MagneticCta>
                   <a
                     href={project.sourceUrl}
                     target="_blank"

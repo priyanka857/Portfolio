@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Play, RotateCcw, Terminal } from "lucide-react";
 import { MINI_PROJECTS } from "../data/portfolioData";
 import { GeometricDivider } from "./GeometricMarks";
+import ScrambleEyebrow from "./ScrambleEyebrow";
 
 type LabTabId = "mern" | "cpp";
 
@@ -107,17 +108,15 @@ export default function InteractiveLab() {
       <GeometricDivider className="mb-12" />
 
       <div className="mb-8">
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-coralDeep mb-2">
-          02 &mdash; Interactive Playground
-        </p>
+        <ScrambleEyebrow text="02 / INTERACTIVE PLAYGROUND" />
         <h2 className="font-serif font-semibold text-[clamp(2rem,3.4vw,3rem)] leading-[1.04] tracking-[-0.03em] text-forest">
           Live <em className="italic font-normal text-coralDeep">MERN &amp; C++</em> Sandbox
         </h2>
       </div>
 
-      {/* Interactive Tabbed Terminal Card */}
-      <div className="overflow-hidden rounded-2xl border border-forest/20 bg-forestDeep text-cream shadow-[0_24px_60px_-28px_rgba(27,46,36,0.55)]">
-        <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-cream/15 bg-forest/70 px-4 py-3">
+      {/* Interactive Tabbed Terminal Card with Luminous Border Beam */}
+      <div className="border-beam-card rounded-2xl border border-forest/20 bg-forestDeep text-cream shadow-[0_24px_60px_-28px_rgba(27,46,36,0.55)]">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-t-2xl border-b border-cream/15 bg-forest/70 px-4 py-3">
           <div className="flex flex-wrap gap-2">
             {(Object.values(SNIPPETS) as LabSnippet[]).map((item) => {
               const isActive = tab === item.id;

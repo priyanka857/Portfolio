@@ -8,6 +8,8 @@ import CardPeelProjects from "./components/CardPeelProjects";
 import InteractiveLab from "./components/InteractiveLab";
 import EditorialLedger from "./components/EditorialLedger";
 import GravityFooter from "./components/GravityFooter";
+import Preloader from "./components/Preloader";
+import AmbientAuras from "./components/AmbientAuras";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -97,8 +99,11 @@ export default function App() {
           Skip to main content
         </a>
 
+        <Preloader />
+        <AmbientAuras />
+
         {/* Asymmetric Kinetic Split-Screen: 42% Sticky Left Stage / 58% Lenis Right Stream */}
-        <div className="flex flex-col lg:flex-row">
+        <div className="relative z-10 flex flex-col lg:flex-row">
           <StickyStage
             activeSection={activeSection}
             scrollProgress={scrollProgress}

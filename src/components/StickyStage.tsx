@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from
 import { ArrowUpRight } from "lucide-react";
 import { IDENTITY } from "../data/portfolioData";
 import { BrandLogo } from "./BrandLogo";
+import MagneticCta from "./MagneticCta";
 
 interface StickyStageProps {
   activeSection: string;
@@ -200,14 +201,14 @@ export default function StickyStage({
               </a>
             );
           })}
-          <a
+          <MagneticCta
             href={IDENTITY.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-auto inline-flex items-center gap-1 rounded-xl bg-coral px-3 py-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] text-coralInk hover:bg-forest hover:text-cream transition-colors whitespace-nowrap"
+            className="ml-auto inline-flex items-center gap-1 rounded-xl bg-coral px-3 py-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] text-coralInk hover:bg-forest hover:text-cream whitespace-nowrap"
           >
             Resume <ArrowUpRight size={12} aria-hidden="true" />
-          </a>
+          </MagneticCta>
         </nav>
 
         <div
