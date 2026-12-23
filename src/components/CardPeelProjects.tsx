@@ -207,7 +207,7 @@ export default function CardPeelProjects({ onLockScroll }: CardPeelProjectsProps
             <TiltPreview
               src={project.image}
               alt={`${project.title} preview`}
-              className="w-full rounded-2xl border border-hairline aspect-[16/9] max-h-[210px] lg:max-h-[240px] xl:max-h-[270px]"
+              className="w-full rounded-2xl border border-hairline aspect-[16/9] max-h-[175px] lg:max-h-[205px]"
             />
 
             {/* Details */}
