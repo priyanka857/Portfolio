@@ -183,7 +183,7 @@ export default function CardPeelProjects({ onLockScroll }: CardPeelProjectsProps
               zIndex: idx + 1,
               transformOrigin: "center top",
             }}
-            className="peel-card velocity-skew border-beam-card group md:sticky relative rounded-3xl border border-hairline bg-alabaster p-4 sm:p-6 shadow-[0_24px_60px_-24px_rgba(45,73,59,0.28)] hover:border-coral transition-colors cursor-pointer will-change-transform"
+            className="peel-card velocity-skew border-beam-card group md:sticky relative rounded-3xl border border-hairline bg-alabaster p-4 lg:p-5 shadow-[0_24px_60px_-24px_rgba(45,73,59,0.28)] hover:border-coral transition-colors cursor-pointer will-change-transform"
           >
             <CornerBrackets
               color={idx % 2 === 0 ? "var(--accent-primary)" : "var(--text-primary)"}
@@ -191,7 +191,7 @@ export default function CardPeelProjects({ onLockScroll }: CardPeelProjectsProps
             />
 
             {/* Card Top Bar */}
-            <div className="mb-4 flex items-center justify-between gap-3">
+            <div className="mb-2.5 flex items-center justify-between gap-3">
               <span className="inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-coralDeep font-semibold">
                 <span className="rounded-md bg-forest px-2 py-0.5 text-onSecondary">
                   {project.index}
@@ -207,23 +207,23 @@ export default function CardPeelProjects({ onLockScroll }: CardPeelProjectsProps
             <TiltPreview
               src={project.image}
               alt={`${project.title} preview`}
-              className="rounded-2xl border border-hairline aspect-[16/9]"
+              className="w-full rounded-2xl border border-hairline aspect-[16/9] max-h-[210px] lg:max-h-[240px] xl:max-h-[270px]"
             />
 
             {/* Details */}
-            <div className="mt-5">
-              <h3 className="font-serif font-semibold text-[clamp(1.6rem,2.4vw,2.2rem)] leading-[1.08] text-ink">
+            <div className="mt-3.5">
+              <h3 className="font-serif font-semibold text-[clamp(1.45rem,2.1vw,1.95rem)] leading-[1.08] text-ink">
                 {project.title}
               </h3>
-              <p className="mt-2 text-[14.5px] leading-[1.62] text-forestMuted">
+              <p className="mt-1.5 text-[13.5px] sm:text-[14px] leading-[1.52] text-forestMuted">
                 {project.summary}
               </p>
 
-              <div className="mt-4 flex flex-wrap gap-1.5">
+              <div className="mt-2.5 flex flex-wrap gap-1.5">
                 {project.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="inline-flex items-center gap-1 rounded-full border border-hairline bg-cream px-2.5 py-1 font-mono text-[10px] text-ink"
+                    className="inline-flex items-center gap-1 rounded-full border border-hairline bg-cream px-2.5 py-0.5 font-mono text-[10px] text-ink"
                   >
                     <Layers size={10} className="text-coralDeep" aria-hidden="true" />
                     {tag}
@@ -232,7 +232,7 @@ export default function CardPeelProjects({ onLockScroll }: CardPeelProjectsProps
               </div>
 
               <div
-                className="mt-5 pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-3"
+                className="mt-3.5 pt-3 border-t border-hairline flex flex-wrap items-center justify-between gap-3"
                 onClick={(e) => e.stopPropagation()}
               >
                 <div className="flex items-center gap-3">
