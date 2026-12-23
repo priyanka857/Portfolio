@@ -98,7 +98,7 @@ export default function CardPeelProjects({ onLockScroll }: CardPeelProjectsProps
   useEffect(() => {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
-      mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
         const cards = gsap.utils.toArray<HTMLElement>(".peel-card");
         cards.forEach((card, i) => {
           const next = cards[i + 1];
@@ -179,11 +179,11 @@ export default function CardPeelProjects({ onLockScroll }: CardPeelProjectsProps
             aria-label={`Open case study drawer for ${project.title}`}
             data-cursor="CASE ↗"
             style={{
-              top: `${28 + idx * 18}px`,
+              top: `${16 + idx * 12}px`,
               zIndex: idx + 1,
               transformOrigin: "center top",
             }}
-            className="peel-card velocity-skew border-beam-card group md:sticky relative rounded-3xl border border-hairline bg-alabaster p-4 lg:p-5 shadow-[0_24px_60px_-24px_rgba(45,73,59,0.28)] hover:border-coral transition-colors cursor-pointer will-change-transform"
+            className="peel-card velocity-skew border-beam-card group sticky relative rounded-3xl border border-hairline bg-alabaster p-4 lg:p-5 shadow-[0_24px_60px_-24px_rgba(45,73,59,0.28)] hover:border-coral transition-colors cursor-pointer will-change-transform"
           >
             <CornerBrackets
               color={idx % 2 === 0 ? "var(--accent-primary)" : "var(--text-primary)"}
@@ -207,7 +207,7 @@ export default function CardPeelProjects({ onLockScroll }: CardPeelProjectsProps
             <TiltPreview
               src={project.image}
               alt={`${project.title} preview`}
-              className="w-full rounded-2xl border border-hairline aspect-[16/9] max-h-[245px] lg:max-h-[285px]"
+              className="w-full rounded-2xl border border-hairline aspect-[16/9] max-h-[175px] sm:max-h-[245px] lg:max-h-[285px]"
             />
 
             {/* Details */}

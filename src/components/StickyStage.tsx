@@ -60,7 +60,7 @@ export default function StickyStage({
   };
 
   return (
-    <aside className="relative lg:w-[44%] xl:w-[40%] lg:sticky lg:top-0 lg:h-screen bg-cream/85 md:bg-cream/55 backdrop-blur-[2px] editorial-dot-bg border-b lg:border-b-0 lg:border-r border-hairline px-4 sm:px-8 lg:px-7 xl:px-10 pt-14 pb-6 lg:py-0 overflow-hidden">
+    <aside className="relative lg:w-[44%] xl:w-[40%] lg:sticky lg:top-0 lg:h-screen bg-cream/85 md:bg-cream/55 backdrop-blur-[2px] editorial-dot-bg border-b lg:border-b-0 lg:border-r border-hairline px-3.5 sm:px-8 lg:px-7 xl:px-10 pt-3.5 sm:pt-14 pb-6 lg:py-0 overflow-hidden">
       {/* Giant semi-transparent display watermark typography */}
       <span
         aria-hidden="true"
@@ -88,21 +88,24 @@ export default function StickyStage({
 
       {/* Balanced editorial measure container */}
       <div className="relative z-10 max-w-xl mx-auto w-full h-full flex flex-col justify-between lg:py-6 xl:py-8">
-        {/* Top Brand Logo + Single Merged Status Pill */}
+        {/* Top Brand Logo + Single Merged Status Pill (aligned horizontally with ThemeSwitcher on < 640px) */}
         <div className="flex flex-wrap items-center justify-between gap-2.5">
-          <a
-            href="#top"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate("#top");
-            }}
-            className="group inline-flex items-center gap-2.5 shrink-0"
-          >
-            <BrandLogo className="h-10 w-10 sm:h-11 sm:w-11" />
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-ink">
-              ED. 2027
-            </span>
-          </a>
+          <div className="flex items-center justify-between w-full sm:w-auto gap-2 min-h-[2.25rem]">
+            <a
+              href="#top"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("#top");
+              }}
+              className="group inline-flex items-center gap-2 shrink-0"
+            >
+              <BrandLogo className="h-9 w-9 sm:h-11 sm:w-11" />
+              <span className="hidden xs:inline font-mono text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] text-ink">
+                ED. 2027
+              </span>
+            </a>
+            <div className="w-[180px] shrink-0 sm:hidden" aria-hidden="true" />
+          </div>
 
           <div className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-alabaster/90 backdrop-blur-sm px-2.5 sm:px-3 py-1.5">
             <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
@@ -126,15 +129,15 @@ export default function StickyStage({
             </h1>
 
             {/* Reliable Italic Coral Role Switcher */}
-            <div className="mt-2 min-h-[2.25rem] flex items-center">
+            <div className="block min-h-[1.75rem] mt-1 sm:mt-2 sm:min-h-[2.25rem]">
               <AnimatePresence mode="wait">
                 <motion.span
                   key={CYCLING_ROLES[roleIdx]}
-                  initial={{ y: 12, opacity: 0 }}
+                  initial={{ y: 8, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
-                  exit={{ y: -12, opacity: 0 }}
-                  transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-                  className="block font-serif italic font-medium text-[clamp(1.2rem,2.1vw,1.75rem)] text-coralDeep leading-snug"
+                  exit={{ y: -8, opacity: 0 }}
+                  transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+                  className="block font-serif italic font-medium text-[clamp(1.15rem,2.1vw,1.75rem)] text-coralDeep leading-snug"
                 >
                   {CYCLING_ROLES[roleIdx]}
                 </motion.span>

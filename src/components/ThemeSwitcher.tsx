@@ -66,7 +66,7 @@ export default function ThemeSwitcher() {
     <div
       role="group"
       aria-label="Color theme switcher"
-      className="fixed top-3 right-3 sm:top-4 sm:right-5 z-[140] inline-flex items-center gap-0.5 rounded-full border border-hairline bg-alabaster/90 backdrop-blur-md p-1 shadow-[0_10px_28px_-12px_rgba(0,0,0,0.28)]"
+      className="fixed top-3.5 right-3 sm:top-4 sm:right-5 z-[140] inline-flex items-center gap-0.5 rounded-full border border-hairline bg-alabaster/90 backdrop-blur-md p-0.5 sm:p-1 shadow-[0_10px_28px_-12px_rgba(0,0,0,0.28)]"
     >
       {THEMES.map((opt) => {
         const active = theme === opt.id;
@@ -78,7 +78,7 @@ export default function ThemeSwitcher() {
             aria-label={opt.label}
             aria-pressed={active}
             onClick={() => setTheme(opt.id)}
-            className={`relative inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[9.5px] sm:text-[10px] font-medium uppercase tracking-[0.05em] whitespace-nowrap transition-colors ${
+            className={`relative inline-flex items-center gap-1 sm:gap-1.5 rounded-full px-2 py-1 sm:px-2.5 font-mono text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.04em] whitespace-nowrap transition-colors ${
               active ? "text-coralInk font-semibold" : "text-forestMuted hover:text-ink"
             }`}
           >
@@ -91,7 +91,7 @@ export default function ThemeSwitcher() {
             )}
             <span
               aria-hidden="true"
-              className="relative z-10 h-2.5 w-2.5 rounded-full border border-black/15 shrink-0"
+              className="relative z-10 h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full border border-black/15 shrink-0"
               style={{
                 background: `linear-gradient(135deg, ${opt.primary} 50%, ${opt.accent} 50%)`,
               }}
