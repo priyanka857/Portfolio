@@ -9,7 +9,7 @@ import InteractiveLab from "./components/InteractiveLab";
 import EditorialLedger from "./components/EditorialLedger";
 import GravityFooter from "./components/GravityFooter";
 import Preloader from "./components/Preloader";
-import AmbientAuras from "./components/AmbientAuras";
+import AmbientCanvas from "./components/AmbientCanvas";
 import CustomCursor from "./components/CustomCursor";
 import MobileBottomDock from "./components/MobileBottomDock";
 import ThemeSwitcher from "./components/ThemeSwitcher";
@@ -162,7 +162,7 @@ export default function App() {
         </a>
 
         <Preloader />
-        <AmbientAuras />
+        <AmbientCanvas />
         <CustomCursor />
         <ThemeSwitcher />
 
@@ -174,7 +174,7 @@ export default function App() {
             onNavigate={handleNavigate}
           />
 
-          <main id="main-stream" className="w-full lg:w-[56%] xl:w-[60%] min-w-0 bg-cream">
+          <main id="main-stream" className="w-full lg:w-[56%] xl:w-[60%] min-w-0 bg-cream/80 md:bg-transparent">
             <CardPeelProjects onLockScroll={handleLockScroll} />
             <InteractiveLab />
             <EditorialLedger />

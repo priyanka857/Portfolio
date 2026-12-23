@@ -251,6 +251,32 @@ textarea {
   animation: auraBreatheB 17s ease-in-out infinite;
 }
 
+/* @property animated Liquid Iris portal mask radius */
+@property --iris-r {
+  syntax: "<percentage>";
+  initial-value: 0%;
+  inherits: false;
+}
+
+.iris-curtain {
+  --iris-r: 0%;
+  -webkit-mask-image: radial-gradient(
+    circle at 50% 50%,
+    transparent var(--iris-r),
+    #000 calc(var(--iris-r) + 1.5%)
+  );
+  mask-image: radial-gradient(
+    circle at 50% 50%,
+    transparent var(--iris-r),
+    #000 calc(var(--iris-r) + 1.5%)
+  );
+  transition: --iris-r 0.85s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.iris-curtain.iris-open {
+  --iris-r: 150%;
+}
+
 /* @property animated luminous border beam */
 @property --beam-angle {
   syntax: "<angle>";

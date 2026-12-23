@@ -60,7 +60,22 @@ export default function StickyStage({
   };
 
   return (
-    <aside className="relative lg:w-[44%] xl:w-[40%] lg:sticky lg:top-0 lg:h-screen bg-cream editorial-dot-bg border-b lg:border-b-0 lg:border-r border-hairline px-4 sm:px-8 lg:px-7 xl:px-10 pt-14 pb-6 lg:py-0 overflow-hidden">
+    <aside className="relative lg:w-[44%] xl:w-[40%] lg:sticky lg:top-0 lg:h-screen bg-cream/85 md:bg-cream/55 backdrop-blur-[2px] editorial-dot-bg border-b lg:border-b-0 lg:border-r border-hairline px-4 sm:px-8 lg:px-7 xl:px-10 pt-14 pb-6 lg:py-0 overflow-hidden">
+      {/* Giant semi-transparent display watermark typography */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none select-none font-serif italic font-bold text-[clamp(4.6rem,11vw,9.2rem)] leading-none tracking-[-0.04em] absolute -top-2 -left-4 opacity-[0.06] whitespace-nowrap"
+        style={{ color: "var(--accent-secondary)" }}
+      >
+        PRIYANKA
+      </span>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none select-none font-serif font-bold text-[clamp(5.2rem,12vw,10rem)] leading-none tracking-[-0.05em] absolute bottom-14 -right-6 opacity-[0.09] whitespace-nowrap"
+        style={{ color: "var(--accent-primary)" }}
+      >
+        2027
+      </span>
       {/* Subtle sunlit Coral ambient corner wash (pure gradient, zero blur repaint) */}
       <div
         aria-hidden="true"
@@ -150,7 +165,7 @@ export default function StickyStage({
               {/* Outer subtle Coral ring */}
               <div
                 aria-hidden="true"
-                className="liquid-morph-frame absolute -inset-2 bg-coral/25 border border-coral/60"
+                className="liquid-morph-frame absolute -inset-2.5 bg-coral/30 border-2 border-coral/70 shadow-[0_0_32px_color-mix(in_srgb,var(--accent-primary)_35%,transparent)]"
               />
               <div className="liquid-morph-frame relative h-full w-full overflow-hidden border-2 border-forest bg-alabaster shadow-[0_22px_48px_-20px_rgba(45,73,59,0.4)]">
                 <img

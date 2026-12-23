@@ -29,7 +29,7 @@ const THEMES: readonly ThemeOption[] = [
   {
     id: "plum",
     short: "Plum",
-    label: "Plum & Gold theme",
+    label: "Velvet Plum & Gold theme",
     primary: "#6B587C",
     accent: "#F3BF4C",
   },

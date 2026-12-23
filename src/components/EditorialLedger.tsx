@@ -216,7 +216,7 @@ export default function EditorialLedger() {
           </h2>
         </div>
 
-        {/* Experience Card */}
+        {/* Bold Color-Blocked Experience Card */}
         {EXPERIENCE.map((exp, expIdx) => (
           <motion.article
             key={exp.index}
@@ -225,22 +225,22 @@ export default function EditorialLedger() {
             whileHover={{ y: -4 }}
             viewport={{ once: true, amount: 0.12 }}
             transition={{ duration: 0.55, delay: expIdx * 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="border-beam-card group relative rounded-2xl border border-hairline bg-alabaster p-5 sm:p-7 shadow-[0_14px_34px_-22px_rgba(45,73,59,0.25)] hover:border-coral/70 hover:shadow-[0_20px_44px_-20px_rgba(45,73,59,0.3)] transition-colors"
+            className="border-beam-card group relative rounded-2xl border border-coral/35 bg-forestDeep text-onSecondary p-5 sm:p-7 shadow-[0_18px_42px_-20px_rgba(0,0,0,0.45)] hover:border-coral transition-colors"
           >
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-coral/20 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-coralInk">
-                <Briefcase size={12} className="text-coralDeep transition-transform duration-300 group-hover:scale-110" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-coral px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-coralInk">
+                <Briefcase size={12} className="transition-transform duration-300 group-hover:scale-110" aria-hidden="true" />
                 Experience
               </span>
-              <span className="font-mono text-[11px] font-medium text-coralDeep">
+              <span className="font-mono text-[11px] font-medium text-coral">
                 {exp.period}
               </span>
             </div>
-            <h3 className="font-serif font-semibold text-2xl sm:text-3xl text-ink transition-colors">
+            <h3 className="font-serif font-semibold text-2xl sm:text-3xl text-onSecondary transition-colors">
               {exp.role}
             </h3>
-            <p className="mt-1 font-mono text-xs text-forestMuted">{exp.org}</p>
-            <ul className="mt-4 space-y-2 text-[14.5px] leading-relaxed text-bodyInk">
+            <p className="mt-1 font-mono text-xs text-onSecondary/75">{exp.org}</p>
+            <ul className="mt-4 space-y-2 text-[14.5px] leading-relaxed text-onSecondary/90">
               {exp.bullets.map((b, bIdx) => (
                 <motion.li
                   key={b}
@@ -250,7 +250,7 @@ export default function EditorialLedger() {
                   transition={{ duration: 0.4, delay: 0.12 + bIdx * 0.07, ease: [0.22, 1, 0.36, 1] }}
                   className="flex items-start gap-2.5"
                 >
-                  <span className="mt-2 h-1.5 w-1.5 rounded-full bg-coral shrink-0 shadow-[0_0_8px_rgba(255,127,80,0.65)]" aria-hidden="true" />
+                  <span className="mt-2 h-1.5 w-1.5 rounded-full bg-coral shrink-0 shadow-[0_0_8px_color-mix(in_srgb,var(--accent-primary)_75%,transparent)]" aria-hidden="true" />
                   <span>{b}</span>
                 </motion.li>
               ))}
@@ -278,35 +278,58 @@ export default function EditorialLedger() {
             </div>
           </motion.div>
           <div className="sm:col-span-7 flex flex-col gap-4">
-            {EDUCATION.map((edu, eduIdx) => (
-              <motion.article
-                key={edu.index}
-                initial={{ opacity: 0, x: 24 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                whileHover={{ y: -4 }}
-                viewport={{ once: true, amount: 0.12 }}
-                transition={{ duration: 0.52, delay: eduIdx * 0.11, ease: [0.22, 1, 0.36, 1] }}
-                className="border-beam-card group relative overflow-hidden rounded-2xl border border-hairline bg-alabaster p-5 flex flex-col justify-center shadow-[0_12px_30px_-22px_rgba(45,73,59,0.24)] hover:border-coral/70 transition-colors"
-              >
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-coral transition-transform duration-300 ease-out group-hover:scale-x-100"
-                />
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-forestMuted">
-                    <GraduationCap size={13} className="text-coralDeep transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110" aria-hidden="true" />
-                    Education
-                  </span>
-                  <span className="font-mono text-[10.5px] font-medium text-coralDeep">
-                    {edu.period}
-                  </span>
-                </div>
-                <h3 className="font-serif font-semibold text-2xl text-ink">
-                  {edu.degree}
-                </h3>
-                <p className="mt-1 text-sm text-forestMuted">{edu.institution}</p>
-              </motion.article>
-            ))}
+            {EDUCATION.map((edu, eduIdx) => {
+              const isAccentCard = eduIdx === 0;
+              return (
+                <motion.article
+                  key={edu.index}
+                  initial={{ opacity: 0, x: 24 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  whileHover={{ y: -4 }}
+                  viewport={{ once: true, amount: 0.12 }}
+                  transition={{ duration: 0.52, delay: eduIdx * 0.11, ease: [0.22, 1, 0.36, 1] }}
+                  className={`border-beam-card group relative overflow-hidden rounded-2xl border p-5 flex flex-col justify-center shadow-[0_14px_34px_-18px_rgba(0,0,0,0.3)] transition-colors ${
+                    isAccentCard
+                      ? "bg-coral text-coralInk border-coral"
+                      : "bg-forest text-onSecondary border-hairline"
+                  }`}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span
+                      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] ${
+                        isAccentCard
+                          ? "bg-forest text-onSecondary"
+                          : "bg-coral text-coralInk"
+                      }`}
+                    >
+                      <GraduationCap size={12} aria-hidden="true" />
+                      Education
+                    </span>
+                    <span
+                      className={`font-mono text-[10.5px] font-semibold ${
+                        isAccentCard ? "text-coralInk" : "text-coral"
+                      }`}
+                    >
+                      {edu.period}
+                    </span>
+                  </div>
+                  <h3
+                    className={`font-serif font-semibold text-2xl ${
+                      isAccentCard ? "text-coralInk" : "text-onSecondary"
+                    }`}
+                  >
+                    {edu.degree}
+                  </h3>
+                  <p
+                    className={`mt-1 text-sm ${
+                      isAccentCard ? "text-coralInk/85" : "text-onSecondary/80"
+                    }`}
+                  >
+                    {edu.institution}
+                  </p>
+                </motion.article>
+              );
+            })}
           </div>
         </div>
 
@@ -394,36 +417,55 @@ export default function EditorialLedger() {
           </motion.div>
         </motion.div>
 
-        {/* Credentials */}
+        {/* Bold 3-Color Credentials Trio */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          {CREDENTIALS.map((cred, credIdx) => (
-            <motion.article
-              key={cred.index}
-              initial={{ opacity: 0, y: 24, scale: 0.96 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              whileHover={{ y: -5 }}
-              viewport={{ once: true, amount: 0.12 }}
-              transition={{ duration: 0.5, delay: credIdx * 0.09, ease: [0.22, 1, 0.36, 1] }}
-              className="border-beam-card group relative overflow-hidden rounded-2xl border border-hairline bg-alabaster p-5 shadow-[0_12px_30px_-22px_rgba(45,73,59,0.24)] hover:border-coral/70 hover:shadow-[0_18px_38px_-18px_rgba(255,127,80,0.26)] transition-colors"
-            >
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-coral transition-transform duration-300 ease-out group-hover:scale-x-100"
-              />
-              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-coralDeep mb-2">
-                <span className="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-coral/15 transition-all duration-300 group-hover:bg-coral group-hover:text-coralInk group-hover:scale-110">
-                  <Award size={12} aria-hidden="true" />
+          {CREDENTIALS.map((cred, credIdx) => {
+            const cardTone =
+              credIdx === 0
+                ? "bg-forest text-onSecondary border-hairline"
+                : credIdx === 1
+                ? "bg-coral text-coralInk border-coral"
+                : "bg-alabaster text-ink border-2 border-hairline hover:border-coral";
+            const badgeTone =
+              credIdx === 0
+                ? "bg-coral text-coralInk"
+                : credIdx === 1
+                ? "bg-forest text-onSecondary"
+                : "bg-coral/20 text-coralDeep group-hover:bg-coral group-hover:text-coralInk";
+            const subTone =
+              credIdx === 0
+                ? "text-onSecondary/80"
+                : credIdx === 1
+                ? "text-coralInk/80"
+                : "text-forestMuted";
+
+            return (
+              <motion.article
+                key={cred.index}
+                initial={{ opacity: 0, y: 24, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                whileHover={{ y: -5 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.5, delay: credIdx * 0.09, ease: [0.22, 1, 0.36, 1] }}
+                className={`border-beam-card group relative overflow-hidden rounded-2xl border p-5 shadow-[0_14px_34px_-18px_rgba(0,0,0,0.3)] transition-colors ${cardTone}`}
+              >
+                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] mb-2">
+                  <span
+                    className={`inline-flex h-6 w-6 items-center justify-center rounded-lg transition-transform duration-300 group-hover:scale-110 ${badgeTone}`}
+                  >
+                    <Award size={12} aria-hidden="true" />
+                  </span>
+                  {cred.kind}
                 </span>
-                {cred.kind}
-              </span>
-              <h3 className="font-serif font-semibold text-xl text-ink leading-snug">
-                {cred.title}
-              </h3>
-              <p className="mt-1 font-mono text-[10.5px] text-forestMuted">
-                {cred.issuer}
-              </p>
-            </motion.article>
-          ))}
+                <h3 className="font-serif font-semibold text-xl leading-snug">
+                  {cred.title}
+                </h3>
+                <p className={`mt-1 font-mono text-[10.5px] ${subTone}`}>
+                  {cred.issuer}
+                </p>
+              </motion.article>
+            );
+          })}
         </div>
       </section>
     </div>
