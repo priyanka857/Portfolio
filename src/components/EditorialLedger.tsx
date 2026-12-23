@@ -26,13 +26,13 @@ import {
   CREDENTIALS,
   EDUCATION,
   EXPERIENCE,
-  IDENTITY,
   RESEARCH,
   TECH_STACK,
 } from "../data/portfolioData";
 import type { TechGroupKey } from "../types/portfolio";
 import { CompassBadge, GeometricDivider } from "./GeometricMarks";
 import ScrambleEyebrow from "./ScrambleEyebrow";
+import DeveloperAvatar from "./DeveloperAvatar";
 
 type FilterKey = "all" | TechGroupKey;
 
@@ -258,24 +258,16 @@ export default function EditorialLedger() {
           </motion.article>
         ))}
 
-        {/* Education + Compact Portrait */}
+        {/* Education + Interactive Developer Avatar Scene */}
         <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
           <motion.div
             initial={{ opacity: 0, x: -22, scale: 0.97 }}
             whileInView={{ opacity: 1, x: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.12 }}
             transition={{ duration: 0.58, ease: [0.22, 1, 0.36, 1] }}
-            className="sm:col-span-5 border-beam-card group rounded-2xl border border-hairline bg-alabaster p-2 shadow-[0_14px_34px_-22px_rgba(45,73,59,0.25)] hover:border-coral/60 transition-colors"
+            className="sm:col-span-5"
           >
-            <div className="specular-img-wrap overflow-hidden rounded-xl">
-              <img
-                src={IDENTITY.aboutPhoto}
-                alt="Priyanka Pandiyan in Coimbatore"
-                loading="lazy"
-                decoding="async"
-                className="object-cover object-top w-full h-full min-h-[220px] max-h-[280px] rounded-xl transition-transform duration-500 ease-out group-hover:scale-105"
-              />
-            </div>
+            <DeveloperAvatar />
           </motion.div>
           <div className="sm:col-span-7 flex flex-col gap-4">
             {EDUCATION.map((edu, eduIdx) => {
