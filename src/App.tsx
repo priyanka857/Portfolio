@@ -166,7 +166,7 @@ export default function App() {
         <OfflineScreen />
         <AmbientCanvas />
         <CustomCursor />
-        <ThemeSwitcher />
+        <ThemeSwitcher className="hidden lg:inline-flex lg:fixed lg:top-4 lg:right-5 lg:z-[140]" />
 
         {/* Asymmetric Kinetic Split-Screen: 42% Sticky Left Stage / 58% Lenis Right Stream */}
         <div className="relative z-10 flex flex-col lg:flex-row overflow-x-clip">

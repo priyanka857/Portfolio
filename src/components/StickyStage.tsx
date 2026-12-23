@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { IDENTITY } from "../data/portfolioData";
 import { BrandLogo } from "./BrandLogo";
 import MagneticCta from "./MagneticCta";
+import ThemeSwitcher from "./ThemeSwitcher";
 
 interface StickyStageProps {
   activeSection: string;
@@ -60,7 +61,7 @@ export default function StickyStage({
   };
 
   return (
-    <aside className="relative lg:w-[44%] xl:w-[40%] lg:sticky lg:top-0 lg:h-screen bg-cream/85 md:bg-cream/55 backdrop-blur-[2px] editorial-dot-bg border-b lg:border-b-0 lg:border-r border-hairline px-3.5 sm:px-8 lg:px-7 xl:px-10 pt-3.5 sm:pt-14 pb-6 lg:py-0 overflow-hidden">
+    <aside className="relative lg:w-[44%] xl:w-[40%] lg:sticky lg:top-0 lg:h-screen bg-cream/85 md:bg-cream/55 backdrop-blur-[2px] editorial-dot-bg border-b lg:border-b-0 lg:border-r border-hairline px-3.5 sm:px-8 lg:px-7 xl:px-10 pt-3.5 sm:pt-5 pb-6 lg:py-0 overflow-hidden">
       {/* Giant semi-transparent display watermark typography */}
       <span
         aria-hidden="true"
@@ -88,9 +89,9 @@ export default function StickyStage({
 
       {/* Balanced editorial measure container */}
       <div className="relative z-10 max-w-xl mx-auto w-full h-full flex flex-col justify-between lg:py-6 xl:py-8">
-        {/* Top Brand Logo + Single Merged Status Pill (aligned horizontally with ThemeSwitcher on < 640px) */}
+        {/* Top Brand Logo + Inline ThemeSwitcher (< lg) + Single Merged Status Pill */}
         <div className="flex flex-wrap items-center justify-between gap-2.5">
-          <div className="flex items-center justify-between w-full sm:w-auto gap-2 min-h-[2.25rem]">
+          <div className="flex items-center justify-between w-full lg:w-auto gap-2 min-h-[2.25rem]">
             <a
               href="#top"
               onClick={(e) => {
@@ -104,7 +105,7 @@ export default function StickyStage({
                 ED. 2027
               </span>
             </a>
-            <div className="w-[180px] shrink-0 sm:hidden" aria-hidden="true" />
+            <ThemeSwitcher className="static lg:hidden" />
           </div>
 
           <div className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-alabaster/90 backdrop-blur-sm px-2.5 sm:px-3 py-1.5">
@@ -211,7 +212,7 @@ export default function StickyStage({
         </div>
 
         {/* Desktop-only Single-Line Spring Dock + Stream Progress Hairline */}
-        <div className="mt-3 lg:mt-0 lg:space-y-3">
+        <div className="hidden lg:block lg:space-y-3">
           <nav
             aria-label="Quick stage dock"
             onPointerLeave={() => setHoveredDockIdx(null)}

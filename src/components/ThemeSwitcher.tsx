@@ -50,7 +50,11 @@ function getInitialTheme(): ThemeId {
   return "forest";
 }
 
-export default function ThemeSwitcher() {
+interface ThemeSwitcherProps {
+  className?: string;
+}
+
+export default function ThemeSwitcher({ className = "" }: ThemeSwitcherProps) {
   const [theme, setTheme] = useState<ThemeId>(getInitialTheme);
 
   useEffect(() => {
@@ -60,13 +64,23 @@ export default function ThemeSwitcher() {
     } catch {
       // ignore storage errors
     }
+    window.dispatchEvent(new CustomEvent("portfolio-theme-change", { detail: theme }));
+  }, [theme]);
+
+  useEffect(() => {
+    const onThemeSync = (e: Event) => {
+      const next = (e as CustomEvent<ThemeId>).detail;
+      if (next && next !== theme) setTheme(next);
+    };
+    window.addEventListener("portfolio-theme-change", onThemeSync);
+    return () => window.removeEventListener("portfolio-theme-change", onThemeSync);
   }, [theme]);
 
   return (
     <div
       role="group"
       aria-label="Color theme switcher"
-      className="fixed top-3.5 right-3 sm:top-4 sm:right-5 z-[140] inline-flex items-center gap-0.5 rounded-full border border-hairline bg-alabaster/90 backdrop-blur-md p-0.5 sm:p-1 shadow-[0_10px_28px_-12px_rgba(0,0,0,0.28)]"
+      className={`inline-flex items-center gap-0.5 rounded-full border border-hairline bg-alabaster/90 backdrop-blur-md p-0.5 sm:p-1 shadow-[0_10px_28px_-12px_rgba(0,0,0,0.28)] shrink-0 ${className}`}
     >
       {THEMES.map((opt) => {
         const active = theme === opt.id;
