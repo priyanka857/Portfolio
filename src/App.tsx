@@ -13,6 +13,7 @@ import AmbientCanvas from "./components/AmbientCanvas";
 import CustomCursor from "./components/CustomCursor";
 import MobileBottomDock from "./components/MobileBottomDock";
 import ThemeSwitcher from "./components/ThemeSwitcher";
+import OfflineScreen from "./components/OfflineScreen";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -162,6 +163,7 @@ export default function App() {
         </a>
 
         <Preloader />
+        <OfflineScreen />
         <AmbientCanvas />
         <CustomCursor />
         <ThemeSwitcher />

@@ -5,14 +5,11 @@ interface PreloaderProps {
   onComplete?: () => void;
 }
 
-const COUNTER_DURATION_MS = 850;
+const HOLD_BEFORE_IRIS_MS = 850;
 const IRIS_EXIT_MS = 750;
 const HARD_SAFETY_TIMEOUT_MS = 2500;
-const RING_RADIUS = 56;
-const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
 export default function Preloader({ onComplete }: PreloaderProps) {
-  const [progress, setProgress] = useState(0);
   const [opening, setOpening] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const onCompleteRef = useRef(onComplete);
@@ -27,11 +24,9 @@ export default function Preloader({ onComplete }: PreloaderProps) {
     }
 
     document.body.style.overflow = "hidden";
-    const start = performance.now();
-    let rafId = 0;
-    let exitTimer = 0;
     let finished = false;
     let opened = false;
+    let exitTimer = 0;
 
     const finish = () => {
       if (finished) return;
@@ -42,34 +37,18 @@ export default function Preloader({ onComplete }: PreloaderProps) {
     };
 
     const triggerOpen = () => {
-      if (opened) return;
+      if (opened || finished) return;
       opened = true;
-      setProgress(100);
       setOpening(true);
       document.body.style.overflow = "";
       exitTimer = window.setTimeout(finish, IRIS_EXIT_MS);
     };
 
-    // Hard safety timeout so the preloader can never get stuck at 100%
+    const openTimer = window.setTimeout(triggerOpen, HOLD_BEFORE_IRIS_MS);
     const safetyTimer = window.setTimeout(finish, HARD_SAFETY_TIMEOUT_MS);
 
-    const tick = (now: number) => {
-      if (opened || finished) return;
-      const t = Math.min((now - start) / COUNTER_DURATION_MS, 1);
-      const eased = 1 - Math.pow(1 - t, 2.3);
-      setProgress(Math.round(eased * 100));
-
-      if (t < 1) {
-        rafId = window.requestAnimationFrame(tick);
-      } else {
-        triggerOpen();
-      }
-    };
-
-    rafId = window.requestAnimationFrame(tick);
-
     return () => {
-      window.cancelAnimationFrame(rafId);
+      window.clearTimeout(openTimer);
       window.clearTimeout(exitTimer);
       window.clearTimeout(safetyTimer);
       document.body.style.overflow = "";
@@ -78,8 +57,6 @@ export default function Preloader({ onComplete }: PreloaderProps) {
 
   if (!isVisible) return null;
 
-  const dashOffset = RING_CIRCUMFERENCE * (1 - progress / 100);
-
   return (
     <div
       aria-hidden="true"
@@ -87,7 +64,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
         opening ? "pointer-events-none" : "pointer-events-auto"
       }`}
     >
-      {/* Full-screen active theme deep primary curtain opening via circular Liquid Iris Portal */}
+      {/* Active theme deep curtain opening via circular Liquid Iris Portal */}
       <div
         className={`iris-curtain absolute inset-0 bg-forestDeep ${
           opening ? "iris-open" : ""
@@ -106,47 +83,76 @@ export default function Preloader({ onComplete }: PreloaderProps) {
         />
       </div>
 
-      {/* Centered Inline SVG >_P Emblem with ONE Clean Glowing Progress Ring */}
+      {/* Centered >_P Logo with Dual-Axis Orbital Light-Rings & Radar Pulse Ripple */}
       <motion.div
-        animate={opening ? { opacity: 0, scale: 1.15 } : { opacity: 1, scale: 1 }}
-        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+        animate={opening ? { opacity: 0, scale: 1.18 } : { opacity: 1, scale: 1 }}
+        transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
         className="fixed inset-0 z-10 flex items-center justify-center pointer-events-none"
       >
-        <div className="relative h-36 w-36 sm:h-44 sm:w-44 flex items-center justify-center">
-          {/* Single perfectly centered glowing accent ring */}
-          <svg
-            viewBox="0 0 120 120"
-            className="absolute inset-0 h-full w-full -rotate-90"
+        <div className="relative h-44 w-44 sm:h-52 sm:w-52 flex items-center justify-center">
+          {/* Soft expanding radar pulse wave behind >_P */}
+          <motion.span
+            initial={{ scale: 0.62, opacity: 0.55 }}
+            animate={{ scale: 1.55, opacity: 0 }}
+            transition={{ duration: 1.4, repeat: Infinity, ease: "easeOut" }}
+            className="absolute inset-4 rounded-full"
+            style={{
+              border: "1.5px solid var(--accent-primary)",
+              boxShadow:
+                "0 0 22px color-mix(in srgb, var(--accent-primary) 45%, transparent)",
+            }}
+          />
+
+          {/* Outer orbital glowing accent arc (clockwise) */}
+          <motion.svg
+            viewBox="0 0 140 140"
             fill="none"
+            className="absolute inset-0 h-full w-full"
+            animate={{ rotate: 360 }}
+            transition={{ duration: 2.2, repeat: Infinity, ease: "linear" }}
           >
             <circle
-              cx="60"
-              cy="60"
-              r={RING_RADIUS}
-              stroke="rgba(255,255,255,0.12)"
+              cx="70"
+              cy="70"
+              r="60"
               strokeWidth="2"
-            />
-            <circle
-              cx="60"
-              cy="60"
-              r={RING_RADIUS}
+              strokeLinecap="round"
+              strokeDasharray="95 282"
               style={{
                 stroke: "var(--accent-primary)",
                 filter:
-                  "drop-shadow(0 0 8px color-mix(in srgb, var(--accent-primary) 80%, transparent))",
+                  "drop-shadow(0 0 8px color-mix(in srgb, var(--accent-primary) 85%, transparent))",
               }}
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeDasharray={RING_CIRCUMFERENCE}
-              strokeDashoffset={dashOffset}
             />
-          </svg>
+          </motion.svg>
 
-          {/* Clean transparent >_P SVG emblem */}
+          {/* Inner orbital light arc (counter-clockwise) */}
+          <motion.svg
+            viewBox="0 0 140 140"
+            fill="none"
+            className="absolute inset-0 h-full w-full"
+            animate={{ rotate: -360 }}
+            transition={{ duration: 1.7, repeat: Infinity, ease: "linear" }}
+          >
+            <circle
+              cx="70"
+              cy="70"
+              r="47"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeDasharray="72 224"
+              style={{
+                stroke: "var(--on-secondary)",
+                opacity: 0.65,
+              }}
+            />
+          </motion.svg>
+
+          {/* Crisp transparent >_P SVG emblem with blinking underscore */}
           <svg
             viewBox="0 0 120 120"
             fill="none"
-            className="relative h-24 w-24 sm:h-28 sm:w-28"
+            className="relative h-20 w-20 sm:h-24 sm:w-24"
             style={{
               filter:
                 "drop-shadow(0 0 18px color-mix(in srgb, var(--accent-primary) 55%, transparent))",
@@ -155,52 +161,36 @@ export default function Preloader({ onComplete }: PreloaderProps) {
             <motion.path
               d="M24 38L44 60L24 82"
               style={{ stroke: "var(--on-secondary)" }}
-              strokeWidth="8"
+              strokeWidth="8.5"
               strokeLinecap="round"
               strokeLinejoin="round"
               pathLength={1}
               strokeDasharray={1}
-              initial={{ strokeDashoffset: 1, opacity: 0.45 }}
+              initial={{ strokeDashoffset: 1, opacity: 0.5 }}
               animate={{ strokeDashoffset: 0, opacity: 1 }}
-              transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             />
-            <motion.path
+            <path
               d="M46 82H64"
               style={{ stroke: "var(--accent-primary)" }}
-              strokeWidth="7.5"
+              strokeWidth="8"
               strokeLinecap="round"
-              pathLength={1}
-              strokeDasharray={1}
-              initial={{ strokeDashoffset: 1, opacity: 0 }}
-              animate={{ strokeDashoffset: 0, opacity: 1 }}
-              transition={{ duration: 0.36, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="brand-cursor-blink"
             />
             <motion.path
               d="M72 82V38H88C96 38 101 43 101 51C101 59 96 64 88 64H72"
               style={{ stroke: "var(--accent-primary)" }}
-              strokeWidth="8"
+              strokeWidth="8.5"
               strokeLinecap="round"
               strokeLinejoin="round"
               pathLength={1}
               strokeDasharray={1}
               initial={{ strokeDashoffset: 1, opacity: 0 }}
               animate={{ strokeDashoffset: 0, opacity: 1 }}
-              transition={{ duration: 0.48, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.45, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
             />
           </svg>
         </div>
-      </motion.div>
-
-      {/* Bottom-Right Kinetic Fraunces Italic Counter */}
-      <motion.div
-        animate={opening ? { opacity: 0, y: 14 } : { opacity: 1, y: 0 }}
-        transition={{ duration: 0.22 }}
-        className="fixed bottom-7 right-7 sm:bottom-10 sm:right-10 z-10 pointer-events-none flex items-baseline gap-1"
-      >
-        <span className="font-serif italic font-semibold text-5xl sm:text-7xl leading-none tracking-[-0.04em] text-onSecondary tabular-nums">
-          {String(progress).padStart(2, "0")}
-        </span>
-        <span className="font-mono text-lg sm:text-2xl text-coral">%</span>
       </motion.div>
     </div>
   );
