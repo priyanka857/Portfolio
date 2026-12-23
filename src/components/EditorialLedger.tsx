@@ -19,6 +19,7 @@ import {
   Palette,
   Server,
   ShieldCheck,
+  Sparkles,
   Terminal,
   Wrench,
 } from "lucide-react";
@@ -32,7 +33,6 @@ import {
 import type { TechGroupKey } from "../types/portfolio";
 import { CompassBadge, GeometricDivider } from "./GeometricMarks";
 import ScrambleEyebrow from "./ScrambleEyebrow";
-import DeveloperAvatar from "./DeveloperAvatar";
 
 type FilterKey = "all" | TechGroupKey;
 
@@ -258,17 +258,73 @@ export default function EditorialLedger() {
           </motion.article>
         ))}
 
-        {/* Education + Interactive Developer Avatar Scene */}
-        <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -22, scale: 0.97 }}
+        {/* Education + Career & Academic Milestones Card */}
+        <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-stretch">
+          <motion.article
+            initial={{ opacity: 0, x: -22, scale: 0.98 }}
             whileInView={{ opacity: 1, x: 0, scale: 1 }}
-            viewport={{ once: true, amount: 0.12 }}
-            transition={{ duration: 0.58, ease: [0.22, 1, 0.36, 1] }}
-            className="sm:col-span-5"
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.56, ease: [0.22, 1, 0.36, 1] }}
+            className="sm:col-span-5 border-beam-card relative rounded-2xl border border-coral/30 bg-forestDeep text-onSecondary p-5 sm:p-6 flex flex-col justify-between gap-4 shadow-[0_16px_38px_-18px_rgba(0,0,0,0.45)] hover:border-coral transition-colors"
           >
-            <DeveloperAvatar />
-          </motion.div>
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-coral/15 border border-coral/35 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-coral">
+                <Sparkles size={11} aria-hidden="true" /> Milestones
+              </span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-onSecondary/55">
+                2022–2027
+              </span>
+            </div>
+
+            <div className="space-y-3.5">
+              {[
+                {
+                  icon: Code2,
+                  title: "C++ Mentorship",
+                  detail: "Active Tutor at Cybernaut Ed Tech, Karur (March 2026 – Present)",
+                },
+                {
+                  icon: BookOpen,
+                  title: "Postgraduate Focus",
+                  detail: "MCA (2025–2027) • Deep Learning & Scalable Web Systems",
+                },
+                {
+                  icon: Award,
+                  title: "Undergraduate Honors",
+                  detail: "BCA • 8.5 / 10 CGPA (Madurai Kamaraj University)",
+                },
+              ].map((item, idx) => {
+                const Icon = item.icon;
+                return (
+                  <motion.div
+                    key={item.title}
+                    initial={{ opacity: 0, x: -12 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    whileHover={{ x: 4 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{
+                      duration: 0.42,
+                      delay: 0.1 + idx * 0.08,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="group flex items-start gap-3 rounded-xl border border-onSecondary/10 bg-forest/35 p-3 hover:border-coral/50 hover:bg-forest/60 transition-colors"
+                  >
+                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-coral text-coralInk shadow-[0_0_12px_color-mix(in_srgb,var(--accent-primary)_35%,transparent)] group-hover:scale-105 transition-transform">
+                      <Icon size={14} aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <h4 className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] text-coral">
+                        {item.title}
+                      </h4>
+                      <p className="mt-0.5 text-[12.5px] leading-snug text-onSecondary/90">
+                        {item.detail}
+                      </p>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </motion.article>
           <div className="sm:col-span-7 flex flex-col gap-4">
             {EDUCATION.map((edu, eduIdx) => {
               const isAccentCard = eduIdx === 0;
