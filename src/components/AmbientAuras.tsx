@@ -49,31 +49,31 @@ export default function AmbientAuras() {
 
   return (
     <div aria-hidden="true" className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-      {/* Slow-breathing warm Coral orb (pure feathered radial gradient, zero filter blur lag) */}
+      {/* Slow-breathing accent orb */}
       <div
         className="aura-orb-coral absolute -top-[18vh] -right-[10vw] h-[56vw] w-[56vw] max-h-[760px] max-w-[760px] rounded-full will-change-transform"
         style={{
           background:
-            "radial-gradient(circle, rgba(255, 127, 80, 0.16) 0%, rgba(255, 127, 80, 0.06) 38%, rgba(255, 127, 80, 0) 70%)",
+            "radial-gradient(circle, var(--aura-a) 0%, var(--aura-a-mid) 38%, transparent 70%)",
         }}
       />
 
-      {/* Slow-breathing Deep Forest Green orb */}
+      {/* Slow-breathing secondary orb */}
       <div
         className="aura-orb-forest absolute -bottom-[18vh] left-[16vw] h-[58vw] w-[58vw] max-h-[780px] max-w-[780px] rounded-full will-change-transform"
         style={{
           background:
-            "radial-gradient(circle, rgba(45, 73, 59, 0.11) 0%, rgba(45, 73, 59, 0.04) 40%, rgba(45, 73, 59, 0) 70%)",
+            "radial-gradient(circle, var(--aura-b) 0%, var(--aura-b-mid) 40%, transparent 70%)",
         }}
       />
 
-      {/* Smooth pointer-following soft Coral glow halo */}
+      {/* Smooth pointer-following soft accent halo */}
       <div
         ref={haloRef}
         className="hidden md:block absolute top-0 left-0 h-[440px] w-[440px] rounded-full will-change-transform"
         style={{
           background:
-            "radial-gradient(circle, rgba(255, 127, 80, 0.14) 0%, rgba(255, 176, 103, 0.05) 36%, rgba(255, 127, 80, 0) 68%)",
+            "radial-gradient(circle, var(--aura-halo) 0%, transparent 68%)",
         }}
       />
     </div>

@@ -150,7 +150,7 @@ export default function CardPeelProjects({ onLockScroll }: CardPeelProjectsProps
     <section id="work" className="px-4 sm:px-9 lg:px-12 py-10 lg:py-12 overflow-x-clip">
       <div className="mb-7 velocity-skew will-change-transform">
         <ScrambleEyebrow text="01 / SELECTED DECK" />
-        <h2 className="font-serif font-semibold text-[clamp(2.2rem,3.8vw,3.35rem)] leading-[1.02] tracking-[-0.03em] text-forest">
+        <h2 className="font-serif font-semibold text-[clamp(2.2rem,3.8vw,3.35rem)] leading-[1.02] tracking-[-0.03em] text-ink">
           Physical <em className="italic font-normal text-coralDeep">Card-Peel</em> Works
         </h2>
         <p className="mt-2 max-w-[52ch] text-[14.5px] leading-relaxed text-forestMuted">
@@ -186,14 +186,14 @@ export default function CardPeelProjects({ onLockScroll }: CardPeelProjectsProps
             className="peel-card velocity-skew border-beam-card group md:sticky relative rounded-3xl border border-hairline bg-alabaster p-4 sm:p-6 shadow-[0_24px_60px_-24px_rgba(45,73,59,0.28)] hover:border-coral transition-colors cursor-pointer will-change-transform"
           >
             <CornerBrackets
-              color={idx % 2 === 0 ? "#FF7F50" : "#2D493B"}
+              color={idx % 2 === 0 ? "var(--accent-primary)" : "var(--text-primary)"}
               className="opacity-70 group-hover:opacity-100 transition-opacity"
             />
 
             {/* Card Top Bar */}
             <div className="mb-4 flex items-center justify-between gap-3">
               <span className="inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-coralDeep font-semibold">
-                <span className="rounded-md bg-forest px-2 py-0.5 text-cream">
+                <span className="rounded-md bg-forest px-2 py-0.5 text-onSecondary">
                   {project.index}
                 </span>
                 {project.category}
@@ -212,7 +212,7 @@ export default function CardPeelProjects({ onLockScroll }: CardPeelProjectsProps
 
             {/* Details */}
             <div className="mt-5">
-              <h3 className="font-serif font-semibold text-[clamp(1.6rem,2.4vw,2.2rem)] leading-[1.08] text-forest">
+              <h3 className="font-serif font-semibold text-[clamp(1.6rem,2.4vw,2.2rem)] leading-[1.08] text-ink">
                 {project.title}
               </h3>
               <p className="mt-2 text-[14.5px] leading-[1.62] text-forestMuted">
@@ -223,7 +223,7 @@ export default function CardPeelProjects({ onLockScroll }: CardPeelProjectsProps
                 {project.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="inline-flex items-center gap-1 rounded-full border border-hairline bg-cream px-2.5 py-1 font-mono text-[10px] text-forest"
+                    className="inline-flex items-center gap-1 rounded-full border border-hairline bg-cream px-2.5 py-1 font-mono text-[10px] text-ink"
                   >
                     <Layers size={10} className="text-coralDeep" aria-hidden="true" />
                     {tag}
@@ -241,7 +241,7 @@ export default function CardPeelProjects({ onLockScroll }: CardPeelProjectsProps
                     target="_blank"
                     rel="noopener noreferrer"
                     data-cursor="DEMO ↗"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-coral px-4 py-2 font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-coralInk hover:bg-forest hover:text-cream"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-coral px-4 py-2 font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-coralInk hover:bg-forest hover:text-onSecondary"
                   >
                     Live Demo <ArrowUpRight size={13} aria-hidden="true" />
                   </MagneticCta>
@@ -249,7 +249,7 @@ export default function CardPeelProjects({ onLockScroll }: CardPeelProjectsProps
                     href={project.sourceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-full border border-forest/20 bg-cream px-3.5 py-2 font-mono text-[10.5px] text-forest hover:bg-coral hover:text-coralInk hover:border-coral transition-colors"
+                    className="inline-flex items-center gap-1 rounded-full border border-hairline bg-cream px-3.5 py-2 font-mono text-[10.5px] text-ink hover:bg-coral hover:text-coralInk hover:border-coral transition-colors"
                   >
                     <Github size={13} aria-hidden="true" /> Source
                   </a>
@@ -257,7 +257,7 @@ export default function CardPeelProjects({ onLockScroll }: CardPeelProjectsProps
                 <button
                   type="button"
                   onClick={(e) => openProject(project, e.currentTarget)}
-                  className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-forest hover:text-coralDeep underline underline-offset-4 transition-colors"
+                  className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-ink hover:text-coralDeep underline underline-offset-4 transition-colors"
                 >
                   Case Study →
                 </button>
@@ -298,7 +298,7 @@ export default function CardPeelProjects({ onLockScroll }: CardPeelProjectsProps
                   </span>
                   <h3
                     id="peel-drawer-title"
-                    className="mt-1.5 font-serif font-semibold text-3xl text-forest"
+                    className="mt-1.5 font-serif font-semibold text-3xl text-ink"
                   >
                     {selected.title}
                   </h3>
@@ -308,7 +308,7 @@ export default function CardPeelProjects({ onLockScroll }: CardPeelProjectsProps
                   type="button"
                   onClick={() => setSelected(null)}
                   aria-label="Close case study drawer"
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-hairline bg-cream text-forest hover:bg-coral hover:text-coralInk transition-colors"
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-hairline bg-cream text-ink hover:bg-coral hover:text-coralInk transition-colors"
                 >
                   <X size={18} aria-hidden="true" />
                 </button>
@@ -318,7 +318,7 @@ export default function CardPeelProjects({ onLockScroll }: CardPeelProjectsProps
                 {selected.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full border border-hairline bg-cream px-3 py-1 font-mono text-[10.5px] text-forest"
+                    className="rounded-full border border-hairline bg-cream px-3 py-1 font-mono text-[10.5px] text-ink"
                   >
                     {tag}
                   </span>
@@ -362,7 +362,7 @@ export default function CardPeelProjects({ onLockScroll }: CardPeelProjectsProps
                   href={selected.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-forest px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.1em] text-cream hover:bg-forestDeep transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-forest px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.1em] text-onSecondary hover:bg-forestDeep transition-colors"
                 >
                   Open Live Demo <ArrowUpRight size={14} className="text-coral" aria-hidden="true" />
                 </a>
@@ -370,7 +370,7 @@ export default function CardPeelProjects({ onLockScroll }: CardPeelProjectsProps
                   href={selected.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-forest/25 bg-cream px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.1em] text-forest hover:bg-coral hover:text-coralInk transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-cream px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.1em] text-ink hover:bg-coral hover:text-coralInk transition-colors"
                 >
                   <Github size={14} aria-hidden="true" /> View Source
                 </a>

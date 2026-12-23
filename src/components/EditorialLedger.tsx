@@ -120,7 +120,7 @@ export default function EditorialLedger() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.12 }}
           transition={{ duration: 0.58, ease: [0.22, 1, 0.36, 1] }}
-          className="border-beam-card relative rounded-3xl bg-forest text-cream p-6 sm:p-9 shadow-[0_24px_60px_-28px_rgba(27,46,36,0.52)]"
+          className="border-beam-card relative rounded-3xl bg-forest text-onSecondary p-6 sm:p-9 shadow-[0_24px_60px_-28px_rgba(0,0,0,0.45)]"
         >
           <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl">
             <CompassBadge className="hidden sm:block absolute -top-6 -right-6 h-32 w-32 opacity-45" />
@@ -132,17 +132,17 @@ export default function EditorialLedger() {
                 <BookOpen size={12} aria-hidden="true" />
                 Published Paper
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-cream/25 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-cream/90">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-onSecondary/25 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-onSecondary/90">
                 <ShieldCheck size={12} className="text-coral" aria-hidden="true" />
                 IoT Security
               </span>
             </div>
 
-            <h2 className="font-serif font-semibold text-[clamp(1.75rem,3vw,2.6rem)] leading-[1.08] text-cream">
+            <h2 className="font-serif font-semibold text-[clamp(1.75rem,3vw,2.6rem)] leading-[1.08] text-onSecondary">
               {RESEARCH.title}
             </h2>
 
-            <p className="mt-4 text-[14.5px] sm:text-[15px] leading-[1.7] text-cream/85">
+            <p className="mt-4 text-[14.5px] sm:text-[15px] leading-[1.7] text-onSecondary/85">
               {RESEARCH.summary}
             </p>
 
@@ -159,7 +159,7 @@ export default function EditorialLedger() {
                     className={`rounded-full px-3.5 py-1.5 font-mono text-[10.5px] transition-colors ${
                       open
                         ? "bg-coral text-coralInk font-semibold shadow-[0_0_18px_rgba(255,127,80,0.45)]"
-                        : "border border-cream/25 bg-forestDeep/50 text-cream hover:border-coral"
+                        : "border border-onSecondary/25 bg-forestDeep/50 text-onSecondary hover:border-coral"
                     }`}
                   >
                     {pill.label}
@@ -176,7 +176,7 @@ export default function EditorialLedger() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -4 }}
                   transition={{ duration: 0.2 }}
-                  className="mt-3 rounded-xl border border-cream/15 bg-forestDeep/70 px-4 py-3 text-[13.5px] leading-relaxed text-cream/90"
+                  className="mt-3 rounded-xl border border-onSecondary/15 bg-forestDeep/70 px-4 py-3 text-[13.5px] leading-relaxed text-onSecondary/90"
                 >
                   {selectedPillInfo.detail}
                 </motion.div>
@@ -188,7 +188,7 @@ export default function EditorialLedger() {
                 href={RESEARCH.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="coral-magnetic-glow inline-flex items-center gap-1.5 rounded-full bg-coral px-5 py-2.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-coralInk hover:bg-cream transition-colors"
+                className="coral-magnetic-glow inline-flex items-center gap-1.5 rounded-full bg-coral px-5 py-2.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-coralInk hover:bg-onSecondary transition-colors"
               >
                 Launch App <ArrowUpRight size={13} aria-hidden="true" />
               </a>
@@ -196,7 +196,7 @@ export default function EditorialLedger() {
                 href={RESEARCH.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-cream/30 px-5 py-2.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-cream hover:border-coral hover:text-coral transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-full border border-onSecondary/30 px-5 py-2.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-onSecondary hover:border-coral hover:text-coral transition-colors"
               >
                 Repository <ArrowUpRight size={13} aria-hidden="true" />
               </a>
@@ -211,7 +211,7 @@ export default function EditorialLedger() {
       <section id="journey" className="space-y-7">
         <div className="velocity-skew will-change-transform">
           <ScrambleEyebrow text="04 / EXPERIENCE & EDUCATION" />
-          <h2 className="font-serif font-semibold text-[clamp(1.95rem,3.4vw,3rem)] leading-[1.04] tracking-[-0.03em] text-forest">
+          <h2 className="font-serif font-semibold text-[clamp(1.95rem,3.4vw,3rem)] leading-[1.04] tracking-[-0.03em] text-ink">
             Journey &amp; <em className="italic font-normal text-coralDeep">Stack</em>
           </h2>
         </div>
@@ -236,7 +236,7 @@ export default function EditorialLedger() {
                 {exp.period}
               </span>
             </div>
-            <h3 className="font-serif font-semibold text-2xl sm:text-3xl text-forest group-hover:text-forestDeep transition-colors">
+            <h3 className="font-serif font-semibold text-2xl sm:text-3xl text-ink transition-colors">
               {exp.role}
             </h3>
             <p className="mt-1 font-mono text-xs text-forestMuted">{exp.org}</p>
@@ -301,7 +301,7 @@ export default function EditorialLedger() {
                     {edu.period}
                   </span>
                 </div>
-                <h3 className="font-serif font-semibold text-2xl text-forest">
+                <h3 className="font-serif font-semibold text-2xl text-ink">
                   {edu.degree}
                 </h3>
                 <p className="mt-1 text-sm text-forestMuted">{edu.institution}</p>
@@ -321,7 +321,7 @@ export default function EditorialLedger() {
           <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
             <div className="flex items-center gap-2">
               <Wrench size={15} className="text-coralDeep" aria-hidden="true" />
-              <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-forest">
+              <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">
                 Interactive Tech Stack
               </h3>
             </div>
@@ -345,7 +345,7 @@ export default function EditorialLedger() {
                   aria-selected={active}
                   onClick={() => setTechFilter(tab.key)}
                   className={`relative rounded-xl px-3 py-1.5 font-mono text-[10px] sm:text-[10.5px] uppercase tracking-[0.06em] transition-colors whitespace-nowrap ${
-                    active ? "text-coralInk font-semibold" : "text-forestMuted hover:text-forest"
+                    active ? "text-coralInk font-semibold" : "text-forestMuted hover:text-ink"
                   }`}
                 >
                   {active && (
@@ -384,7 +384,7 @@ export default function EditorialLedger() {
                       className="text-coralDeep shrink-0 group-hover:scale-110 transition-transform"
                       aria-hidden="true"
                     />
-                    <span className="font-mono text-[11px] font-medium text-forest truncate">
+                    <span className="font-mono text-[11px] font-medium text-ink truncate">
                       {skill.name}
                     </span>
                   </motion.div>
@@ -416,7 +416,7 @@ export default function EditorialLedger() {
                 </span>
                 {cred.kind}
               </span>
-              <h3 className="font-serif font-semibold text-xl text-forest leading-snug">
+              <h3 className="font-serif font-semibold text-xl text-ink leading-snug">
                 {cred.title}
               </h3>
               <p className="mt-1 font-mono text-[10.5px] text-forestMuted">

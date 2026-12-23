@@ -12,6 +12,7 @@ import Preloader from "./components/Preloader";
 import AmbientAuras from "./components/AmbientAuras";
 import CustomCursor from "./components/CustomCursor";
 import MobileBottomDock from "./components/MobileBottomDock";
+import ThemeSwitcher from "./components/ThemeSwitcher";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -163,6 +164,7 @@ export default function App() {
         <Preloader />
         <AmbientAuras />
         <CustomCursor />
+        <ThemeSwitcher />
 
         {/* Asymmetric Kinetic Split-Screen: 42% Sticky Left Stage / 58% Lenis Right Stream */}
         <div className="relative z-10 flex flex-col lg:flex-row overflow-x-clip">

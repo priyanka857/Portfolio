@@ -54,7 +54,7 @@ export default function MobileBottomDock({
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Open Resume PDF"
-        className="inline-flex shrink-0 items-center justify-center gap-0.5 rounded-xl bg-forest px-1.5 xs:px-2 py-1 font-mono text-[9px] xs:text-[10px] font-semibold uppercase tracking-tight text-cream whitespace-nowrap hover:bg-coral hover:text-coralInk transition-colors"
+        className="inline-flex shrink-0 items-center justify-center gap-0.5 rounded-xl bg-forest px-1.5 xs:px-2 py-1 font-mono text-[9px] xs:text-[10px] font-semibold uppercase tracking-tight text-onSecondary whitespace-nowrap hover:bg-coral hover:text-coralInk transition-colors"
       >
         Resume <ArrowUpRight size={10} className="text-coral shrink-0" aria-hidden="true" />
       </a>

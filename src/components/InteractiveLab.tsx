@@ -129,14 +129,14 @@ export default function InteractiveLab() {
 
       <div className="mb-6 velocity-skew will-change-transform">
         <ScrambleEyebrow text="02 / INTERACTIVE PLAYGROUND" />
-        <h2 className="font-serif font-semibold text-[clamp(1.95rem,3.4vw,3rem)] leading-[1.04] tracking-[-0.03em] text-forest">
+        <h2 className="font-serif font-semibold text-[clamp(1.95rem,3.4vw,3rem)] leading-[1.04] tracking-[-0.03em] text-ink">
           Live <em className="italic font-normal text-coralDeep">MERN &amp; C++</em> Sandbox
         </h2>
       </div>
 
       {/* Interactive Tabbed Terminal Card with Luminous Border Beam */}
-      <div className="border-beam-card rounded-2xl border border-forest/20 bg-forestDeep text-cream shadow-[0_24px_60px_-28px_rgba(27,46,36,0.55)]">
-        <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-t-2xl border-b border-cream/15 bg-forest/70 px-3.5 sm:px-4 py-3">
+      <div className="border-beam-card rounded-2xl border border-hairline bg-forestDeep text-onSecondary shadow-[0_24px_60px_-28px_rgba(0,0,0,0.45)]">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-t-2xl border-b border-onSecondary/15 bg-forest/70 px-3.5 sm:px-4 py-3">
           <div className="flex flex-wrap gap-2 min-w-0">
             {(Object.values(SNIPPETS) as LabSnippet[]).map((item) => {
               const isActive = tab === item.id;
@@ -148,7 +148,7 @@ export default function InteractiveLab() {
                   className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[10px] sm:text-[10.5px] transition-colors ${
                     isActive
                       ? "bg-coral text-coralInk font-semibold"
-                      : "border border-cream/20 text-cream/80 hover:border-coral hover:text-cream"
+                      : "border border-onSecondary/20 text-onSecondary/80 hover:border-coral hover:text-onSecondary"
                   }`}
                 >
                   <Terminal size={12} aria-hidden="true" />
@@ -184,15 +184,15 @@ export default function InteractiveLab() {
             className="p-4 sm:p-6 space-y-5"
           >
             <div>
-              <div className="mb-3 flex items-center justify-between gap-2 font-mono text-[10px] sm:text-[10.5px] text-cream/65">
+              <div className="mb-3 flex items-center justify-between gap-2 font-mono text-[10px] sm:text-[10.5px] text-onSecondary/65">
                 <span className="truncate">{active.file}</span>
                 <span className="text-coral shrink-0">{active.badge}</span>
               </div>
-              <pre className="overflow-x-auto font-mono text-[11px] sm:text-[12px] leading-[1.7] text-cream/95">
+              <pre className="overflow-x-auto font-mono text-[11px] sm:text-[12px] leading-[1.7] text-onSecondary/95">
                 <code>
                   {active.lines.map((line, i) => (
                     <div key={i} className="flex gap-3">
-                      <span className="select-none w-4 text-right text-cream/35 tabular-nums shrink-0">
+                      <span className="select-none w-4 text-right text-onSecondary/40 tabular-nums shrink-0">
                         {i + 1}
                       </span>
                       <span className="whitespace-pre">{line}</span>
@@ -202,8 +202,8 @@ export default function InteractiveLab() {
               </pre>
             </div>
 
-            <div className="rounded-xl border border-cream/10 bg-[#14221B] p-4 font-mono text-[11px] sm:text-[11.5px] leading-relaxed space-y-1.5 overflow-x-auto">
-              <span className="block text-[10px] uppercase tracking-[0.14em] text-cream/55 mb-2">
+            <div className="rounded-xl border border-onSecondary/15 bg-black/25 p-4 font-mono text-[11px] sm:text-[11.5px] leading-relaxed space-y-1.5 overflow-x-auto">
+              <span className="block text-[10px] uppercase tracking-[0.14em] text-onSecondary/55 mb-2">
                 Simulated Output
               </span>
               {active.output.slice(0, shown).map((out, i) => (
@@ -213,8 +213,8 @@ export default function InteractiveLab() {
                     out.startsWith("HTTP") || out.startsWith("Circle")
                       ? "text-coral font-medium"
                       : out.startsWith("✓")
-                      ? "text-cream"
-                      : "text-cream/75"
+                      ? "text-onSecondary"
+                      : "text-onSecondary/75"
                   }
                 >
                   {out}
@@ -228,7 +228,7 @@ export default function InteractiveLab() {
       {/* 06 Mini Experiments — Crisp Category Icons & Animated Coral Arrow Slide-In */}
       <div className="mt-9 opacity-100">
         <div className="flex flex-wrap items-end justify-between gap-2 mb-5">
-          <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-forest">
+          <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink">
             06 Mini Experiments
           </h3>
           <span className="font-mono text-[10.5px] text-forestMuted">
@@ -250,11 +250,11 @@ export default function InteractiveLab() {
                 className="group opacity-100 flex items-center justify-between gap-3 py-4 px-2.5 -mx-2.5 rounded-xl hover:bg-alabaster hover:shadow-[0_10px_28px_-16px_rgba(45,73,59,0.22)] transition-all duration-200"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-hairline bg-cream text-forest group-hover:bg-coral group-hover:border-coral group-hover:text-coralInk transition-colors">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-hairline bg-cream text-ink group-hover:bg-coral group-hover:border-coral group-hover:text-coralInk transition-colors">
                     <Icon size={15} aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
-                    <span className="block font-sans text-[15px] font-semibold text-forest truncate">
+                    <span className="block font-sans text-[15px] font-semibold text-ink truncate">
                       {item.title}
                     </span>
                     <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-forestMuted">
@@ -263,7 +263,7 @@ export default function InteractiveLab() {
                   </div>
                 </div>
 
-                <span className="inline-flex items-center gap-1 rounded-full bg-cream border border-hairline px-3 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-forest group-hover:bg-coral group-hover:border-coral group-hover:text-coralInk transition-colors shrink-0">
+                <span className="inline-flex items-center gap-1 rounded-full bg-cream border border-hairline px-3 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-ink group-hover:bg-coral group-hover:border-coral group-hover:text-coralInk transition-colors shrink-0">
                   <span>Open</span>
                   <ArrowUpRight
                     size={12}

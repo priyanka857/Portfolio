@@ -27,9 +27,9 @@ const DOCK_LINKS = [
 ] as const;
 
 const STATS = [
-  { value: "10+", label: "Deployed Builds", border: "border-forest", color: "text-forest" },
+  { value: "10+", label: "Deployed Builds", border: "border-ink", color: "text-ink" },
   { value: "01", label: "ISBN Research", border: "border-coral", color: "text-coralDeep" },
-  { value: "8.5", label: "BCA CGPA", border: "border-forest/35", color: "text-forest" },
+  { value: "8.5", label: "BCA CGPA", border: "border-hairline", color: "text-ink" },
 ] as const;
 
 export default function StickyStage({
@@ -60,14 +60,14 @@ export default function StickyStage({
   };
 
   return (
-    <aside className="relative lg:w-[44%] xl:w-[40%] lg:sticky lg:top-0 lg:h-screen bg-cream editorial-dot-bg border-b lg:border-b-0 lg:border-r border-hairline px-4 sm:px-8 lg:px-7 xl:px-10 pt-4 pb-6 lg:py-0 overflow-hidden">
+    <aside className="relative lg:w-[44%] xl:w-[40%] lg:sticky lg:top-0 lg:h-screen bg-cream editorial-dot-bg border-b lg:border-b-0 lg:border-r border-hairline px-4 sm:px-8 lg:px-7 xl:px-10 pt-14 pb-6 lg:py-0 overflow-hidden">
       {/* Subtle sunlit Coral ambient corner wash (pure gradient, zero blur repaint) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full"
         style={{
           background:
-            "radial-gradient(circle, rgba(255, 127, 80, 0.22) 0%, rgba(255, 127, 80, 0.05) 45%, rgba(255, 127, 80, 0) 70%)",
+            "radial-gradient(circle, var(--aura-a) 0%, var(--aura-a-mid) 45%, transparent 70%)",
         }}
       />
 
@@ -84,7 +84,7 @@ export default function StickyStage({
             className="group inline-flex items-center gap-2.5 shrink-0"
           >
             <BrandLogo className="h-10 w-10 sm:h-11 sm:w-11" />
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-forest">
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-ink">
               ED. 2027
             </span>
           </a>
@@ -94,7 +94,7 @@ export default function StickyStage({
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-coral opacity-70" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-coral" />
             </span>
-            <span className="font-mono text-[8.5px] xs:text-[9px] sm:text-[10px] uppercase tracking-[0.04em] text-forest whitespace-nowrap">
+            <span className="font-mono text-[8.5px] xs:text-[9px] sm:text-[10px] uppercase tracking-[0.04em] text-ink whitespace-nowrap">
               Available for Roles &amp; Freelance &bull; Coimbatore
             </span>
           </div>
@@ -106,7 +106,7 @@ export default function StickyStage({
             - >= 1024px (laptop/desktop): stacked headline + full-width grid-[auto_1fr] portrait/stats */}
         <div className="my-5 lg:my-auto grid grid-cols-1 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-6 gap-5 lg:flex lg:flex-col lg:items-stretch lg:gap-5">
           <div className="min-w-0">
-            <h1 className="font-serif font-semibold tracking-[-0.03em] leading-[0.98] text-[clamp(2.25rem,4.2vw,3.95rem)] text-forest">
+            <h1 className="font-serif font-semibold tracking-[-0.03em] leading-[0.98] text-[clamp(2.25rem,4.2vw,3.95rem)] text-ink">
               {IDENTITY.name}
             </h1>
 
@@ -168,7 +168,7 @@ export default function StickyStage({
               {STATS.map((stat) => (
                 <div
                   key={stat.label}
-                  className="flex items-baseline justify-between gap-3 py-2 border-b border-[#2D493B]/12 last:border-b-0"
+                  className="flex items-baseline justify-between gap-3 py-2 border-b border-hairline last:border-b-0"
                 >
                   <strong className={`font-serif text-xl xl:text-2xl font-semibold leading-none ${stat.color}`}>
                     {stat.value}
@@ -217,7 +217,7 @@ export default function StickyStage({
                   animate={{ scale, y: liftY }}
                   transition={{ type: "spring", stiffness: 380, damping: 22 }}
                   className={`relative rounded-xl px-2 py-1 font-mono text-[9.5px] xl:text-[11px] font-medium uppercase tracking-[0.04em] whitespace-nowrap shrink-0 ${
-                    isActive ? "text-coralInk font-semibold" : "text-forestMuted hover:text-forest"
+                    isActive ? "text-coralInk font-semibold" : "text-forestMuted hover:text-ink"
                   }`}
                 >
                   {isActive && (
@@ -235,7 +235,7 @@ export default function StickyStage({
               href={IDENTITY.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-0.5 rounded-xl bg-forest px-2 py-1 font-mono text-[9.5px] xl:text-[11px] font-semibold uppercase tracking-[0.04em] text-cream hover:bg-coral hover:text-coralInk whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-0.5 rounded-xl bg-forest px-2 py-1 font-mono text-[9.5px] xl:text-[11px] font-semibold uppercase tracking-[0.04em] text-onSecondary hover:bg-coral hover:text-coralInk whitespace-nowrap shrink-0"
             >
               Resume <ArrowUpRight size={11} aria-hidden="true" />
             </MagneticCta>

@@ -10,6 +10,20 @@
     />
     <title>Priyanka Pandiyan — MERN Stack Developer &bull; Full-Stack &bull; C++ Tutor &bull; Freelancer</title>
 
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("priyanka-portfolio-theme");
+          if (t === "navy" || t === "forest" || t === "plum") {
+            document.documentElement.setAttribute("data-theme", t);
+          } else {
+            document.documentElement.setAttribute("data-theme", "forest");
+          }
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "forest");
+        }
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

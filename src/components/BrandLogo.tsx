@@ -16,37 +16,37 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ className = "h-11 w-11" })
       className="h-full w-full"
       aria-hidden="true"
     >
-      {/* Deep Forest Green rounded badge matching Preloader.tsx */}
+      {/* Secondary-colored rounded badge */}
       <rect
         x="4"
         y="4"
         width="112"
         height="112"
         rx="28"
-        fill="#2D493B"
-        stroke="rgba(243,234,219,0.22)"
+        style={{ fill: "var(--accent-secondary)" }}
+        stroke="rgba(255,255,255,0.22)"
         strokeWidth="2.5"
       />
-      {/* Warm Cream terminal chevron > */}
+      {/* Light terminal chevron > */}
       <path
         d="M24 38L44 60L24 82"
-        stroke="#F3EADB"
+        style={{ stroke: "var(--on-secondary)" }}
         strokeWidth="9"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      {/* Glowing Coral underscore _ */}
+      {/* Glowing accent underscore _ */}
       <path
         d="M46 82H64"
-        stroke="#FF7F50"
+        style={{ stroke: "var(--accent-primary)" }}
         strokeWidth="8.5"
         strokeLinecap="round"
         className="coral-glow-shape brand-cursor-blink"
       />
-      {/* Glowing Coral geometric P */}
+      {/* Glowing accent geometric P */}
       <path
         d="M72 82V38H88C96 38 101 43 101 51C101 59 96 64 88 64H72"
-        stroke="#FF7F50"
+        style={{ stroke: "var(--accent-primary)" }}
         strokeWidth="9"
         strokeLinecap="round"
         strokeLinejoin="round"

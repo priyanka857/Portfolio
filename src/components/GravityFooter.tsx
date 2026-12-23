@@ -54,7 +54,7 @@ const MagneticCoralButton: React.FC<{ href: string; children: React.ReactNode }>
         y.set(0);
       }}
       style={{ x: sx, y: sy }}
-      className="coral-magnetic-glow w-16 h-16 sm:w-24 sm:h-24 rounded-full bg-coral text-coralInk font-mono text-[8.5px] sm:text-[10px] font-semibold uppercase tracking-[0.06em] flex flex-col items-center justify-center gap-0.5 leading-tight text-center shrink-0 hover:bg-cream shadow-[0_14px_36px_rgba(255,127,80,0.35)]"
+      className="coral-magnetic-glow w-16 h-16 sm:w-24 sm:h-24 rounded-full bg-coral text-coralInk font-mono text-[8.5px] sm:text-[10px] font-semibold uppercase tracking-[0.06em] flex flex-col items-center justify-center gap-0.5 leading-tight text-center shrink-0 hover:bg-onSecondary shadow-[0_14px_36px_rgba(0,0,0,0.28)]"
     >
       {children}
     </motion.a>
@@ -139,7 +139,7 @@ export default function GravityFooter({ onNavigate }: GravityFooterProps) {
   return (
     <footer
       id="contact"
-      className="bg-forest text-cream px-4 sm:px-9 lg:px-12 pt-12 pb-24 lg:pb-10 rounded-t-[28px] lg:rounded-tl-[36px] lg:rounded-tr-none overflow-x-hidden"
+      className="bg-forest text-onSecondary px-4 sm:px-9 lg:px-12 pt-12 pb-24 lg:pb-10 rounded-t-[28px] lg:rounded-tl-[36px] lg:rounded-tr-none overflow-x-hidden"
     >
       {/* Live IST Clock Status Strip */}
       <motion.div
@@ -147,14 +147,14 @@ export default function GravityFooter({ onNavigate }: GravityFooterProps) {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.12 }}
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className="mb-6 inline-flex items-center gap-2 rounded-full border border-cream/20 bg-forestDeep/60 px-3 py-1.5 font-mono text-[9.5px] xs:text-[10.5px] uppercase tracking-[0.06em] text-cream whitespace-nowrap max-w-full"
+        className="mb-6 inline-flex items-center gap-2 rounded-full border border-onSecondary/20 bg-forestDeep/60 px-3 py-1.5 font-mono text-[9.5px] xs:text-[10.5px] uppercase tracking-[0.06em] text-onSecondary whitespace-nowrap max-w-full"
       >
         <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
           <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
         </span>
         <span>Coimbatore, India</span>
-        <span className="text-cream/40" aria-hidden="true">&bull;</span>
+        <span className="text-onSecondary/40" aria-hidden="true">&bull;</span>
         <span className="text-coral tabular-nums">{istTime || "--:--:--"} IST</span>
       </motion.div>
 
@@ -167,7 +167,7 @@ export default function GravityFooter({ onNavigate }: GravityFooterProps) {
       >
         <div className="min-w-0">
           <ScrambleEyebrow text="05 / CONTACT" className="text-coral" />
-          <h2 className="font-serif font-semibold text-[clamp(1.8rem,4vw,3.4rem)] leading-[1.04] text-cream">
+          <h2 className="font-serif font-semibold text-[clamp(1.8rem,4vw,3.4rem)] leading-[1.04] text-onSecondary">
             Let&rsquo;s build <em className="italic font-normal text-coral">together.</em>
           </h2>
         </div>
@@ -191,7 +191,7 @@ export default function GravityFooter({ onNavigate }: GravityFooterProps) {
         className={`w-full flex items-center justify-between gap-2 rounded-xl border px-3 sm:px-4 py-3 text-left font-mono transition-colors mb-6 ${
           copied
             ? "border-coral bg-coral text-coralInk font-semibold"
-            : "border-cream/25 bg-forestDeep/50 text-cream hover:border-coral hover:bg-forestDeep/80"
+            : "border-onSecondary/25 bg-forestDeep/50 text-onSecondary hover:border-coral hover:bg-forestDeep/80"
         }`}
       >
         <span className="inline-flex items-center gap-2 min-w-0">
@@ -235,7 +235,7 @@ export default function GravityFooter({ onNavigate }: GravityFooterProps) {
           whileHover={{ y: -3 }}
           viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.42, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-          className="group flex items-center gap-2 rounded-xl border border-cream/15 bg-forestDeep/30 px-4 py-3 text-cream/90 hover:border-coral hover:bg-forestDeep/70 hover:text-coral transition-colors"
+          className="group flex items-center gap-2 rounded-xl border border-onSecondary/15 bg-forestDeep/30 px-4 py-3 text-onSecondary/90 hover:border-coral hover:bg-forestDeep/70 hover:text-coral transition-colors"
         >
           <Phone size={13} className="text-coral shrink-0 transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
           {IDENTITY.phone}
@@ -246,7 +246,7 @@ export default function GravityFooter({ onNavigate }: GravityFooterProps) {
           whileHover={{ y: -3 }}
           viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.42, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="flex items-center gap-2 rounded-xl border border-cream/15 bg-forestDeep/30 px-4 py-3 text-cream/90 hover:border-cream/35 transition-colors"
+          className="flex items-center gap-2 rounded-xl border border-onSecondary/15 bg-forestDeep/30 px-4 py-3 text-onSecondary/90 hover:border-onSecondary/35 transition-colors"
         >
           <MapPin size={13} className="text-coral shrink-0" aria-hidden="true" />
           {IDENTITY.location}
@@ -260,7 +260,7 @@ export default function GravityFooter({ onNavigate }: GravityFooterProps) {
           whileHover={{ y: -3 }}
           viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.42, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          className="group flex items-center justify-between rounded-xl border border-cream/15 bg-forestDeep/30 px-4 py-3 text-cream/90 hover:border-coral hover:bg-forestDeep/70 hover:text-coral transition-colors"
+          className="group flex items-center justify-between rounded-xl border border-onSecondary/15 bg-forestDeep/30 px-4 py-3 text-onSecondary/90 hover:border-coral hover:bg-forestDeep/70 hover:text-coral transition-colors"
         >
           <span className="inline-flex items-center gap-2">
             <Linkedin size={13} className="text-coral transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
@@ -277,7 +277,7 @@ export default function GravityFooter({ onNavigate }: GravityFooterProps) {
           whileHover={{ y: -3 }}
           viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.42, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="group flex items-center justify-between rounded-xl border border-cream/15 bg-forestDeep/30 px-4 py-3 text-cream/90 hover:border-coral hover:bg-forestDeep/70 hover:text-coral transition-colors"
+          className="group flex items-center justify-between rounded-xl border border-onSecondary/15 bg-forestDeep/30 px-4 py-3 text-onSecondary/90 hover:border-coral hover:bg-forestDeep/70 hover:text-coral transition-colors"
         >
           <span className="inline-flex items-center gap-2">
             <Github size={13} className="text-coral transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
@@ -309,18 +309,18 @@ export default function GravityFooter({ onNavigate }: GravityFooterProps) {
               <span className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-coral/20 text-coralDeep">
                 <CheckCircle2 size={28} aria-hidden="true" />
               </span>
-              <h3 className="font-serif font-semibold text-3xl text-forest">
+              <h3 className="font-serif font-semibold text-3xl text-ink">
                 Message received!
               </h3>
               <p className="mx-auto max-w-sm text-sm leading-relaxed text-forestMuted">
                 Thanks for reaching out about{" "}
-                <strong className="text-forest">{inquiryType}</strong>. I&rsquo;ll
+                <strong className="text-ink">{inquiryType}</strong>. I&rsquo;ll
                 reply from {IDENTITY.email} shortly.
               </p>
               <button
                 type="button"
                 onClick={() => setSubmitted(false)}
-                className="inline-flex items-center gap-1.5 rounded-full bg-forest px-5 py-2.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.1em] text-cream hover:bg-coral hover:text-coralInk transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-full bg-forest px-5 py-2.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.1em] text-onSecondary hover:bg-coral hover:text-coralInk transition-colors"
               >
                 Send Another Message
               </button>
@@ -363,7 +363,7 @@ export default function GravityFooter({ onNavigate }: GravityFooterProps) {
                         className={`relative rounded-full px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.05em] transition-colors ${
                           active
                             ? "text-coralInk font-semibold"
-                            : "border border-hairline bg-cream/60 text-forestMuted hover:text-forest"
+                            : "border border-hairline bg-cream/60 text-forestMuted hover:text-ink"
                         }`}
                       >
                         {active && (
@@ -395,7 +395,7 @@ export default function GravityFooter({ onNavigate }: GravityFooterProps) {
                     autoComplete="name"
                     required
                     placeholder="Your name"
-                    className="w-full rounded-xl border border-hairline bg-cream/60 px-3.5 py-2.5 text-sm text-forest placeholder:text-forestMuted focus:border-coral focus:shadow-[0_0_0_3px_rgba(255,127,80,0.18)] focus:outline-none transition-shadow"
+                    className="w-full rounded-xl border border-hairline bg-cream/60 px-3.5 py-2.5 text-sm text-ink placeholder:text-forestMuted focus:border-coral focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--accent-primary)_22%,transparent)] focus:outline-none transition-shadow"
                   />
                 </div>
                 <div>
@@ -412,7 +412,7 @@ export default function GravityFooter({ onNavigate }: GravityFooterProps) {
                     autoComplete="email"
                     required
                     placeholder="you@example.com"
-                    className="w-full rounded-xl border border-hairline bg-cream/60 px-3.5 py-2.5 text-sm text-forest placeholder:text-forestMuted focus:border-coral focus:shadow-[0_0_0_3px_rgba(255,127,80,0.18)] focus:outline-none transition-shadow"
+                    className="w-full rounded-xl border border-hairline bg-cream/60 px-3.5 py-2.5 text-sm text-ink placeholder:text-forestMuted focus:border-coral focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--accent-primary)_22%,transparent)] focus:outline-none transition-shadow"
                   />
                 </div>
               </div>
@@ -430,7 +430,7 @@ export default function GravityFooter({ onNavigate }: GravityFooterProps) {
                   rows={4}
                   required
                   placeholder={`Tell me about your ${inquiryType.toLowerCase()}...`}
-                  className="w-full rounded-xl border border-hairline bg-cream/60 px-3.5 py-2.5 text-sm text-forest placeholder:text-forestMuted focus:border-coral focus:shadow-[0_0_0_3px_rgba(255,127,80,0.18)] focus:outline-none transition-shadow resize-none"
+                  className="w-full rounded-xl border border-hairline bg-cream/60 px-3.5 py-2.5 text-sm text-ink placeholder:text-forestMuted focus:border-coral focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--accent-primary)_22%,transparent)] focus:outline-none transition-shadow resize-none"
                 />
               </div>
 
@@ -440,7 +440,7 @@ export default function GravityFooter({ onNavigate }: GravityFooterProps) {
                   disabled={sending}
                   whileHover={{ scale: 1.025 }}
                   whileTap={{ scale: 0.97 }}
-                  className="coral-magnetic-glow inline-flex items-center gap-1.5 rounded-full bg-forest px-6 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-cream hover:bg-coral hover:text-coralInk transition-colors disabled:opacity-60"
+                  className="coral-magnetic-glow inline-flex items-center gap-1.5 rounded-full bg-forest px-6 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-onSecondary hover:bg-coral hover:text-coralInk transition-colors disabled:opacity-60"
                 >
                   {sending ? "Sending..." : "Send Message"}
                   <ArrowUpRight size={13} aria-hidden="true" />
@@ -461,13 +461,13 @@ export default function GravityFooter({ onNavigate }: GravityFooterProps) {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.45 }}
-        className="mt-8 pt-5 border-t border-cream/15 flex flex-wrap items-center justify-between gap-3 font-mono text-[10.5px] text-cream/70"
+        className="mt-8 pt-5 border-t border-onSecondary/15 flex flex-wrap items-center justify-between gap-3 font-mono text-[10.5px] text-onSecondary/75"
       >
         <span>&copy; {new Date().getFullYear()} {IDENTITY.name}</span>
         <button
           type="button"
           onClick={() => onNavigate("#top")}
-          className="group inline-flex items-center gap-1 text-cream hover:text-coral transition-colors"
+          className="group inline-flex items-center gap-1 text-onSecondary hover:text-coral transition-colors"
         >
           Back to top <ArrowUp size={12} className="transition-transform duration-200 group-hover:-translate-y-1" aria-hidden="true" />
         </button>

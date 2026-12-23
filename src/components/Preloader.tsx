@@ -70,7 +70,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
               delay: lifting ? i * 0.055 : 0,
               ease: LOUVER_EASE,
             }}
-            className="h-full w-full bg-[#1B3026] border-r border-cream/[0.05] last:border-r-0 will-change-transform"
+            className="h-full w-full bg-forestDeep border-r border-onSecondary/[0.06] last:border-r-0 will-change-transform"
           />
         ))}
       </div>
@@ -84,14 +84,14 @@ export default function Preloader({ onComplete }: PreloaderProps) {
         <div
           className="relative h-28 w-28 sm:h-36 sm:w-36 flex items-center justify-center"
           style={{
-            filter: "drop-shadow(0 0 24px rgba(255,127,80,0.6))",
+            filter: "drop-shadow(0 0 24px color-mix(in srgb, var(--accent-primary) 60%, transparent))",
           }}
         >
           <svg viewBox="0 0 120 120" fill="none" className="h-full w-full">
-            {/* Brushed Warm Cream chevron > drawn via stroke-dashoffset */}
+            {/* Brushed light chevron > drawn via stroke-dashoffset */}
             <motion.path
               d="M24 38L44 60L24 82"
-              stroke="#F3EADB"
+              style={{ stroke: "var(--on-secondary)" }}
               strokeWidth="8"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -102,10 +102,10 @@ export default function Preloader({ onComplete }: PreloaderProps) {
               transition={{ duration: 0.58, ease: [0.22, 1, 0.36, 1] }}
             />
 
-            {/* Luminous Coral underscore _ igniting */}
+            {/* Luminous accent underscore _ igniting */}
             <motion.path
               d="M46 82H64"
-              stroke="#FF7F50"
+              style={{ stroke: "var(--accent-primary)" }}
               strokeWidth="7.5"
               strokeLinecap="round"
               pathLength={1}
@@ -115,10 +115,10 @@ export default function Preloader({ onComplete }: PreloaderProps) {
               transition={{ duration: 0.38, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
             />
 
-            {/* Luminous Coral geometric P igniting */}
+            {/* Luminous accent geometric P igniting */}
             <motion.path
               d="M72 82V38H88C96 38 101 43 101 51C101 59 96 64 88 64H72"
-              stroke="#FF7F50"
+              style={{ stroke: "var(--accent-primary)" }}
               strokeWidth="8"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -138,7 +138,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
         transition={{ duration: 0.24 }}
         className="fixed bottom-7 right-7 sm:bottom-10 sm:right-10 z-10 pointer-events-none flex items-baseline gap-1"
       >
-        <span className="font-serif italic font-semibold text-5xl sm:text-7xl leading-none tracking-[-0.04em] text-cream tabular-nums">
+        <span className="font-serif italic font-semibold text-5xl sm:text-7xl leading-none tracking-[-0.04em] text-onSecondary tabular-nums">
           {String(progress).padStart(2, "0")}
         </span>
         <span className="font-mono text-lg sm:text-2xl text-coral">%</span>
