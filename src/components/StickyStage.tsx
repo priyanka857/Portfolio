@@ -145,7 +145,7 @@ export default function StickyStage({
           >
             <motion.div
               style={{ rotateX: rotX, rotateY: rotY, transformStyle: "preserve-3d" }}
-              className="relative h-28 w-28 sm:h-32 sm:w-32 lg:h-28 lg:w-28 xl:h-36 xl:w-36 shrink-0"
+              className="relative w-44 h-44 sm:w-52 sm:h-52 lg:w-56 lg:h-56 xl:w-64 xl:h-64 shrink-0"
             >
               {/* Outer subtle Coral ring */}
               <div
@@ -158,7 +158,7 @@ export default function StickyStage({
                   alt="Portrait of Priyanka Pandiyan"
                   fetchPriority="high"
                   decoding="async"
-                  className="h-full w-full object-cover object-top"
+                  className="w-full h-full object-cover object-top scale-[1.18] origin-top"
                 />
               </div>
             </motion.div>
