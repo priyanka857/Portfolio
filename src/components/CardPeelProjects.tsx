@@ -98,7 +98,7 @@ export default function CardPeelProjects({ onLockScroll }: CardPeelProjectsProps
   useEffect(() => {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
-      mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+      mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
         const cards = gsap.utils.toArray<HTMLElement>(".peel-card");
         cards.forEach((card, i) => {
           const next = cards[i + 1];
@@ -183,7 +183,7 @@ export default function CardPeelProjects({ onLockScroll }: CardPeelProjectsProps
               zIndex: idx + 1,
               transformOrigin: "center top",
             }}
-            className="peel-card velocity-skew border-beam-card group lg:sticky relative rounded-3xl border border-hairline bg-alabaster p-4 sm:p-6 shadow-[0_24px_60px_-24px_rgba(45,73,59,0.28)] hover:border-coral transition-colors cursor-pointer will-change-transform"
+            className="peel-card velocity-skew border-beam-card group md:sticky relative rounded-3xl border border-hairline bg-alabaster p-4 sm:p-6 shadow-[0_24px_60px_-24px_rgba(45,73,59,0.28)] hover:border-coral transition-colors cursor-pointer will-change-transform"
           >
             <CornerBrackets
               color={idx % 2 === 0 ? "#FF7F50" : "#2D493B"}
@@ -312,14 +312,6 @@ export default function CardPeelProjects({ onLockScroll }: CardPeelProjectsProps
                 >
                   <X size={18} aria-hidden="true" />
                 </button>
-              </div>
-
-              <div className="overflow-hidden rounded-xl border border-hairline aspect-[16/9] bg-cream">
-                <img
-                  src={selected.image}
-                  alt={`${selected.title} screenshot`}
-                  className="h-full w-full object-cover object-top"
-                />
               </div>
 
               <div className="flex flex-wrap gap-1.5">
