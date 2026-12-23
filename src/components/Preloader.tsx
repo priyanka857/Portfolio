@@ -1,34 +1,60 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 
 interface PreloaderProps {
   onComplete?: () => void;
 }
 
-const COUNTER_DURATION_MS = 900;
-const IRIS_DURATION_MS = 880;
+const COUNTER_DURATION_MS = 850;
+const IRIS_EXIT_MS = 750;
+const HARD_SAFETY_TIMEOUT_MS = 2500;
 const RING_RADIUS = 56;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
 export default function Preloader({ onComplete }: PreloaderProps) {
   const [progress, setProgress] = useState(0);
   const [opening, setOpening] = useState(false);
-  const [done, setDone] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+  const onCompleteRef = useRef(onComplete);
+  onCompleteRef.current = onComplete;
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) {
-      setDone(true);
-      onComplete?.();
+      setIsVisible(false);
+      onCompleteRef.current?.();
       return;
     }
 
     document.body.style.overflow = "hidden";
     const start = performance.now();
     let rafId = 0;
-    let finishTimer = 0;
+    let exitTimer = 0;
+    let finished = false;
+    let opened = false;
+
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      document.body.style.overflow = "";
+      setIsVisible(false);
+      onCompleteRef.current?.();
+    };
+
+    const triggerOpen = () => {
+      if (opened) return;
+      opened = true;
+      setProgress(100);
+      setOpening(true);
+      document.body.style.overflow = "";
+      exitTimer = window.setTimeout(finish, IRIS_EXIT_MS);
+    };
+
+    // Hard safety timeout so the preloader can never get stuck at 100%
+    const safetyTimer = window.setTimeout(finish, HARD_SAFETY_TIMEOUT_MS);
 
     const tick = (now: number) => {
+      if (opened || finished) return;
       const t = Math.min((now - start) / COUNTER_DURATION_MS, 1);
       const eased = 1 - Math.pow(1 - t, 2.3);
       setProgress(Math.round(eased * 100));
@@ -36,10 +62,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
       if (t < 1) {
         rafId = window.requestAnimationFrame(tick);
       } else {
-        setOpening(true);
-        document.body.style.overflow = "";
-        onComplete?.();
-        finishTimer = window.setTimeout(() => setDone(true), IRIS_DURATION_MS + 60);
+        triggerOpen();
       }
     };
 
@@ -47,12 +70,13 @@ export default function Preloader({ onComplete }: PreloaderProps) {
 
     return () => {
       window.cancelAnimationFrame(rafId);
-      window.clearTimeout(finishTimer);
+      window.clearTimeout(exitTimer);
+      window.clearTimeout(safetyTimer);
       document.body.style.overflow = "";
     };
-  }, [onComplete]);
+  }, []);
 
-  if (done) return null;
+  if (!isVisible) return null;
 
   const dashOffset = RING_CIRCUMFERENCE * (1 - progress / 100);
 
@@ -68,8 +92,11 @@ export default function Preloader({ onComplete }: PreloaderProps) {
         className={`iris-curtain absolute inset-0 bg-forestDeep ${
           opening ? "iris-open" : ""
         }`}
+        style={{
+          transitionDuration: "0.7s",
+          transitionTimingFunction: "cubic-bezier(0.76, 0, 0.24, 1)",
+        }}
       >
-        {/* Subtle radial accent backlight behind emblem */}
         <div
           className="absolute inset-0"
           style={{
@@ -79,35 +106,14 @@ export default function Preloader({ onComplete }: PreloaderProps) {
         />
       </div>
 
-      {/* Expanding glowing accent iris edge ring */}
+      {/* Centered Inline SVG >_P Emblem with ONE Clean Glowing Progress Ring */}
       <motion.div
-        initial={{ scale: 0.4, opacity: 0 }}
-        animate={
-          opening
-            ? { scale: 18, opacity: [0.95, 0.5, 0] }
-            : { scale: 1, opacity: 0.85 }
-        }
-        transition={
-          opening
-            ? { duration: 0.85, ease: [0.76, 0, 0.24, 1] }
-            : { duration: 0.4 }
-        }
-        className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-36 w-36 sm:h-44 sm:w-44 rounded-full pointer-events-none"
-        style={{
-          border: "2px solid var(--accent-primary)",
-          boxShadow:
-            "0 0 28px color-mix(in srgb, var(--accent-primary) 65%, transparent), inset 0 0 18px color-mix(in srgb, var(--accent-primary) 35%, transparent)",
-        }}
-      />
-
-      {/* Centered Inline SVG >_P Emblem + Glowing Progress Ring */}
-      <motion.div
-        animate={opening ? { opacity: 0, scale: 1.18 } : { opacity: 1, scale: 1 }}
-        transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+        animate={opening ? { opacity: 0, scale: 1.15 } : { opacity: 1, scale: 1 }}
+        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
         className="fixed inset-0 z-10 flex items-center justify-center pointer-events-none"
       >
         <div className="relative h-36 w-36 sm:h-44 sm:w-44 flex items-center justify-center">
-          {/* Glowing accent progress ring */}
+          {/* Single perfectly centered glowing accent ring */}
           <svg
             viewBox="0 0 120 120"
             className="absolute inset-0 h-full w-full -rotate-90"
@@ -188,7 +194,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
       {/* Bottom-Right Kinetic Fraunces Italic Counter */}
       <motion.div
         animate={opening ? { opacity: 0, y: 14 } : { opacity: 1, y: 0 }}
-        transition={{ duration: 0.24 }}
+        transition={{ duration: 0.22 }}
         className="fixed bottom-7 right-7 sm:bottom-10 sm:right-10 z-10 pointer-events-none flex items-baseline gap-1"
       >
         <span className="font-serif italic font-semibold text-5xl sm:text-7xl leading-none tracking-[-0.04em] text-onSecondary tabular-nums">
