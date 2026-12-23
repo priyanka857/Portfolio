@@ -12,11 +12,6 @@ const PALETTES: Record<string, ThemePaletteRgb> = {
     secondary: [0.176, 0.286, 0.231], // #2D493B Forest Green
     accent: [1.0, 0.498, 0.314],      // #FF7F50 Coral
   },
-  navy: {
-    bg: [0.906, 0.843, 0.729],        // #E7D7BA Sandal
-    secondary: [0.106, 0.153, 0.290], // #1B274A Navy
-    accent: [0.953, 0.549, 0.169],    // #F38C2B Orange
-  },
   plum: {
     bg: [0.173, 0.157, 0.188],        // #2C2830 Charcoal
     secondary: [0.420, 0.345, 0.486], // #6B587C Dusty Purple

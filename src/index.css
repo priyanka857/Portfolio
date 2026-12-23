@@ -31,35 +31,7 @@
   --beam-b: rgba(255, 186, 102, 0.92);
 }
 
-/* Palette 1: Navy & Sandal */
-[data-theme="navy"] {
-  color-scheme: light;
-  --bg-primary: #E7D7BA;
-  --bg-card: #F2E6D0;
-  --text-primary: #1B274A;
-  --text-secondary: #3E4C6E;
-  --accent-primary: #F38C2B;
-  --accent-secondary: #1B274A;
-
-  /* Supporting derived tokens */
-  --surface-deep: #111A33;
-  --body-ink: #1B274A;
-  --on-accent: #141E3B;
-  --on-secondary: #F2E6D0;
-  --accent-text: #C85A08;
-  --hairline: rgba(27, 39, 74, 0.16);
-  --dot-color: rgba(27, 39, 74, 0.12);
-  --scroll-thumb: rgba(27, 39, 74, 0.28);
-  --aura-a: rgba(243, 140, 43, 0.18);
-  --aura-a-mid: rgba(243, 140, 43, 0.06);
-  --aura-b: rgba(27, 39, 74, 0.12);
-  --aura-b-mid: rgba(27, 39, 74, 0.04);
-  --aura-halo: rgba(243, 140, 43, 0.15);
-  --beam-a: rgba(243, 140, 43, 0.95);
-  --beam-b: rgba(255, 198, 120, 0.92);
-}
-
-/* Palette 3: Plum & Gold (Dark) */
+/* Palette 2 (Dark Mode): Plum & Gold */
 [data-theme="plum"] {
   color-scheme: dark;
   --bg-primary: #2C2830;
