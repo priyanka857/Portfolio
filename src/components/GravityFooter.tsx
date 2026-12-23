@@ -54,7 +54,7 @@ const MagneticCoralButton: React.FC<{ href: string; children: React.ReactNode }>
         y.set(0);
       }}
       style={{ x: sx, y: sy }}
-      className="coral-magnetic-glow h-28 w-28 sm:h-32 sm:w-32 rounded-full bg-coral text-coralInk font-mono text-[11px] font-semibold uppercase tracking-[0.1em] flex flex-col items-center justify-center gap-1 shrink-0 hover:bg-cream shadow-[0_14px_36px_rgba(255,127,80,0.35)]"
+      className="coral-magnetic-glow w-16 h-16 sm:w-24 sm:h-24 rounded-full bg-coral text-coralInk font-mono text-[8.5px] sm:text-[10px] font-semibold uppercase tracking-[0.06em] flex flex-col items-center justify-center gap-0.5 leading-tight text-center shrink-0 hover:bg-cream shadow-[0_14px_36px_rgba(255,127,80,0.35)]"
     >
       {children}
     </motion.a>
@@ -147,14 +147,14 @@ export default function GravityFooter({ onNavigate }: GravityFooterProps) {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.12 }}
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className="mb-6 inline-flex flex-wrap items-center gap-2.5 rounded-full border border-cream/20 bg-forestDeep/60 px-3.5 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-cream"
+        className="mb-6 inline-flex items-center gap-2 rounded-full border border-cream/20 bg-forestDeep/60 px-3 py-1.5 font-mono text-[9.5px] xs:text-[10.5px] uppercase tracking-[0.06em] text-cream whitespace-nowrap max-w-full"
       >
         <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
           <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
         </span>
         <span>Coimbatore, India</span>
-        <span className="text-cream/40">&bull;</span>
+        <span className="text-cream/40" aria-hidden="true">&bull;</span>
         <span className="text-coral tabular-nums">{istTime || "--:--:--"} IST</span>
       </motion.div>
 
@@ -163,18 +163,18 @@ export default function GravityFooter({ onNavigate }: GravityFooterProps) {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.12 }}
         transition={{ duration: 0.55, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-        className="velocity-skew will-change-transform flex flex-wrap items-start sm:items-end justify-between gap-6 mb-7"
+        className="velocity-skew will-change-transform flex items-center justify-between gap-4 mb-7"
       >
-        <div>
+        <div className="min-w-0">
           <ScrambleEyebrow text="05 / CONTACT" className="text-coral" />
-          <h2 className="font-serif font-semibold text-[clamp(2.15rem,4vw,3.4rem)] leading-[1] text-cream">
+          <h2 className="font-serif font-semibold text-[clamp(1.8rem,4vw,3.4rem)] leading-[1.04] text-cream">
             Let&rsquo;s build <em className="italic font-normal text-coral">together.</em>
           </h2>
         </div>
 
         <MagneticCoralButton href={`mailto:${IDENTITY.email}`}>
-          <span>Say Hello</span>
-          <ArrowUpRight size={16} aria-hidden="true" />
+          <span>Say<br />Hello</span>
+          <ArrowUpRight size={13} aria-hidden="true" />
         </MagneticCoralButton>
       </motion.div>
 
@@ -188,17 +188,17 @@ export default function GravityFooter({ onNavigate }: GravityFooterProps) {
         whileTap={{ scale: 0.99 }}
         viewport={{ once: true, amount: 0.12 }}
         transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-        className={`w-full flex items-center justify-between gap-3 rounded-xl border px-4 py-3.5 text-left font-mono text-xs sm:text-sm transition-colors mb-6 ${
+        className={`w-full flex items-center justify-between gap-2 rounded-xl border px-3 sm:px-4 py-3 text-left font-mono transition-colors mb-6 ${
           copied
             ? "border-coral bg-coral text-coralInk font-semibold"
             : "border-cream/25 bg-forestDeep/50 text-cream hover:border-coral hover:bg-forestDeep/80"
         }`}
       >
-        <span className="inline-flex items-center gap-2.5 min-w-0">
-          <Mail size={15} className={copied ? "text-coralInk shrink-0" : "text-coral shrink-0"} aria-hidden="true" />
-          <span className="break-all text-xs sm:text-sm">{IDENTITY.email}</span>
+        <span className="inline-flex items-center gap-2 min-w-0">
+          <Mail size={14} className={copied ? "text-coralInk shrink-0" : "text-coral shrink-0"} aria-hidden="true" />
+          <span className="text-[10.5px] xs:text-xs sm:text-sm whitespace-nowrap">{IDENTITY.email}</span>
         </span>
-        <span className="inline-flex items-center gap-1.5 text-[11px] uppercase shrink-0">
+        <span className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] uppercase shrink-0">
           <AnimatePresence mode="wait" initial={false}>
             {copied ? (
               <motion.span

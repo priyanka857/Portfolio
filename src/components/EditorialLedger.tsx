@@ -273,7 +273,7 @@ export default function EditorialLedger() {
                 alt="Priyanka Pandiyan in Coimbatore"
                 loading="lazy"
                 decoding="async"
-                className="h-44 sm:h-52 w-full rounded-xl object-cover object-[50%_30%] transition-transform duration-500 ease-out group-hover:scale-105"
+                className="object-cover object-top w-full h-full min-h-[220px] max-h-[280px] rounded-xl transition-transform duration-500 ease-out group-hover:scale-105"
               />
             </div>
           </motion.div>
@@ -286,7 +286,7 @@ export default function EditorialLedger() {
                 whileHover={{ y: -4 }}
                 viewport={{ once: true, amount: 0.12 }}
                 transition={{ duration: 0.52, delay: eduIdx * 0.11, ease: [0.22, 1, 0.36, 1] }}
-                className="border-beam-card group relative flex-1 overflow-hidden rounded-2xl border border-hairline bg-alabaster p-5 shadow-[0_12px_30px_-22px_rgba(45,73,59,0.24)] hover:border-coral/70 transition-colors"
+                className="border-beam-card group relative overflow-hidden rounded-2xl border border-hairline bg-alabaster p-5 flex flex-col justify-center shadow-[0_12px_30px_-22px_rgba(45,73,59,0.24)] hover:border-coral/70 transition-colors"
               >
                 <span
                   aria-hidden="true"

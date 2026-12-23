@@ -22,7 +22,7 @@ export default function MobileBottomDock({
   return (
     <nav
       aria-label="Mobile navigation dock"
-      className="lg:hidden fixed bottom-3 inset-x-0 z-[120] mx-auto w-fit max-w-[94vw] flex items-center gap-1 overflow-x-auto isolate rounded-2xl border border-forest/20 bg-alabaster/95 backdrop-blur-xl px-2 py-1.5 shadow-[0_14px_38px_-12px_rgba(27,46,36,0.38)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      className="lg:hidden fixed bottom-3 inset-x-0 z-[120] mx-auto w-[95vw] max-w-md flex items-center justify-between gap-0.5 isolate rounded-2xl border border-forest/20 bg-alabaster/95 backdrop-blur-xl px-1.5 py-1.5 shadow-[0_14px_38px_-12px_rgba(27,46,36,0.38)]"
     >
       {ITEMS.map((item) => {
         const active = activeSection === item.id;
@@ -34,7 +34,7 @@ export default function MobileBottomDock({
               e.preventDefault();
               onNavigate(item.href);
             }}
-            className={`relative shrink-0 rounded-xl px-2.5 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.04em] whitespace-nowrap transition-colors ${
+            className={`relative shrink-0 rounded-xl px-1.5 xs:px-2 py-1 font-mono text-[9px] xs:text-[10px] font-medium uppercase tracking-tight whitespace-nowrap transition-colors ${
               active ? "text-coralInk font-semibold" : "text-forestMuted"
             }`}
           >
@@ -54,9 +54,9 @@ export default function MobileBottomDock({
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Open Resume PDF"
-        className="inline-flex shrink-0 items-center justify-center gap-0.5 rounded-xl bg-forest px-2.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.04em] text-cream whitespace-nowrap hover:bg-coral hover:text-coralInk transition-colors"
+        className="inline-flex shrink-0 items-center justify-center gap-0.5 rounded-xl bg-forest px-1.5 xs:px-2 py-1 font-mono text-[9px] xs:text-[10px] font-semibold uppercase tracking-tight text-cream whitespace-nowrap hover:bg-coral hover:text-coralInk transition-colors"
       >
-        Resume <ArrowUpRight size={11} className="text-coral" aria-hidden="true" />
+        Resume <ArrowUpRight size={10} className="text-coral shrink-0" aria-hidden="true" />
       </a>
     </nav>
   );

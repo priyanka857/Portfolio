@@ -152,7 +152,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div id="top" className="min-h-screen bg-cream text-bodyInk">
+      <div id="top" className="min-h-screen bg-cream text-bodyInk pb-24 lg:pb-0">
         <a
           href="#main-stream"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:rounded-full focus:bg-coral focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-coralInk"
